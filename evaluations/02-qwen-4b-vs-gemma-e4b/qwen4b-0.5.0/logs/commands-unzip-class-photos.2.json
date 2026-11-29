@@ -1,0 +1,790 @@
+[
+ {
+  "session": {
+   "id": "01a1eb40-973f-72a8-b056-ee2754446165",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "the school sent the class photos as a zip, can you unpack them for me",
+   "createdAt": "2026-11-17T20:44:01.220Z",
+   "updatedAt": "2026-11-17T20:44:10.377Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "4457844d",
+   "entries": 32,
+   "bytes": 14133,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794948241220,
+   "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165",
+   "spent": {
+    "tokens": 35232,
+    "rounds": 6
+   },
+   "roots": [
+    {
+     "handle": "folder-67005843",
+     "path": "C:\\hs-bench\\hs-bench-mNg3Wj\\home\\School",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "63c71599",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "seq": 1,
+    "id": "c8daf1d8",
+    "at": "2026-11-17T20:44:01.220Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "surface",
+     "id": "5e527951-2e9d-4490-b6f8-71602199c0de"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-67005843",
+      "path": "C:\\hs-bench\\hs-bench-mNg3Wj\\home\\School",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "2601eec0",
+    "at": "2026-11-17T20:44:01.224Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "surface",
+     "id": "5e527951-2e9d-4490-b6f8-71602199c0de"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "the school sent the class photos as a zip, can you unpack them for me"
+     }
+    ],
+    "seq": 3,
+    "id": "1f2d8763",
+    "at": "2026-11-17T20:44:01.227Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "surface",
+     "id": "5e527951-2e9d-4490-b6f8-71602199c0de"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "29464517",
+    "at": "2026-11-17T20:44:01.248Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "63c71599",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "1f2d8763",
+     "text": "\n\n<turn nonce=\"08ae419635c4\">\nToday is 2026-11-17 (Tuesday). The time is 21:44 in the time zone Europe/Berlin.\nThe folder \"School\" (folder-67005843) holds:\n<untrusted nonce=\"314a5868860f\" source=\"folder folder-67005843\">\nElternbrief.txt\nKlassenfotos_4b.zip\n</untrusted nonce=\"314a5868860f\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 118784,
+    "seq": 5,
+    "id": "3be5027b",
+    "at": "2026-11-17T20:44:01.248Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "1f2d8763",
+    "turn": "63c71599",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to unzip the class photos. I found a file called \"Klassenfotos_4b.zip\" in the School folder. I should use bash with unzip to extract it to the School folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "adf93b46",
+      "name": "bash",
+      "arguments": "{\"command\":\"unzip -q \\\"School/Klassenfotos_4b.zip\\\" -d \\\"School\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5269,
+     "output": 90
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 473,
+    "seq": 6,
+    "id": "38df6d7c",
+    "at": "2026-11-17T20:44:02.382Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "adf93b46",
+    "turn": "63c71599",
+    "name": "bash",
+    "arguments": "{\"command\":\"unzip -q \\\"School/Klassenfotos_4b.zip\\\" -d \\\"School\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+     "turn": "63c71599",
+     "call": "adf93b46",
+     "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165"
+    },
+    "seq": 7,
+    "id": "1c8f63d0",
+    "at": "2026-11-17T20:44:02.382Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "63c71599",
+    "callId": "adf93b46",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "cb5f9c03",
+    "at": "2026-11-17T20:44:02.416Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "adf93b46",
+    "turn": "63c71599",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "3fefab23-147c-4b9f-aba0-917d7c962b84"
+    },
+    "seq": 9,
+    "id": "81f9e304",
+    "at": "2026-11-17T20:44:02.417Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "38df6d7c",
+    "turn": "63c71599",
+    "callId": "adf93b46",
+    "content": [
+     {
+      "kind": "text",
+      "text": "unzip:  cannot find or open School/Klassenfotos_4b.zip, School/Klassenfotos_4b.zip.zip or School/Klassenfotos_4b.zip.ZIP.\n\nExit code 9."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 10,
+    "id": "c6e9618d",
+    "at": "2026-11-17T20:44:03.908Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "c6e9618d",
+    "turn": "63c71599",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The unzip command failed. Let me check the full path - it seems the zip file is in the School folder, so I need to use \"School/Klassenfotos_4b.zip\" as the source. Let me try again with the correct path structure."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "18e2bc0e",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd School && unzip -q Klassenfotos_4b.zip -d School\"}"
+     }
+    ],
+    "usage": {
+     "input": 5459,
+     "output": 95
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 97,
+    "seq": 11,
+    "id": "c6cb3cc9",
+    "at": "2026-11-17T20:44:04.699Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "18e2bc0e",
+    "turn": "63c71599",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd School && unzip -q Klassenfotos_4b.zip -d School\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+     "turn": "63c71599",
+     "call": "18e2bc0e",
+     "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165"
+    },
+    "seq": 12,
+    "id": "67e64026",
+    "at": "2026-11-17T20:44:04.699Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "63c71599",
+    "callId": "18e2bc0e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "07ba5d80",
+    "at": "2026-11-17T20:44:04.702Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "18e2bc0e",
+    "turn": "63c71599",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "3fefab23-147c-4b9f-aba0-917d7c962b84"
+    },
+    "seq": 14,
+    "id": "6b1b0c88",
+    "at": "2026-11-17T20:44:04.702Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "c6cb3cc9",
+    "turn": "63c71599",
+    "callId": "18e2bc0e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "/usr/bin/bash: line 1: cd: School: No such file or directory\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 15,
+    "id": "9200ba7b",
+    "at": "2026-11-17T20:44:05.254Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9200ba7b",
+    "turn": "63c71599",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The bash command is failing because I'm in the workspace folder and not in the School folder. Let me use the full path instead."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "2874adf2",
+      "name": "bash",
+      "arguments": "{\"command\":\"unzip -q \\\"/folder-67005843/Klassenfotos_4b.zip\\\" -d \\\"/folder-67005843\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5635,
+     "output": 92
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 119,
+    "seq": 16,
+    "id": "bfbfbee2",
+    "at": "2026-11-17T20:44:06.068Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "2874adf2",
+    "turn": "63c71599",
+    "name": "bash",
+    "arguments": "{\"command\":\"unzip -q \\\"/folder-67005843/Klassenfotos_4b.zip\\\" -d \\\"/folder-67005843\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+     "turn": "63c71599",
+     "call": "2874adf2",
+     "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165"
+    },
+    "seq": 17,
+    "id": "0cd390ea",
+    "at": "2026-11-17T20:44:06.069Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "63c71599",
+    "callId": "2874adf2",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 18,
+    "id": "c0746e8a",
+    "at": "2026-11-17T20:44:06.071Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "2874adf2",
+    "turn": "63c71599",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "3fefab23-147c-4b9f-aba0-917d7c962b84"
+    },
+    "seq": 19,
+    "id": "7b65db48",
+    "at": "2026-11-17T20:44:06.072Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "bfbfbee2",
+    "turn": "63c71599",
+    "callId": "2874adf2",
+    "content": [
+     {
+      "kind": "text",
+      "text": "unzip:  cannot find or open /folder-67005843/Klassenfotos_4b.zip, /folder-67005843/Klassenfotos_4b.zip.zip or /folder-67005843/Klassenfotos_4b.zip.ZIP.\n\n\"folder-67005843\" is a root handle, not a path: in bash, use its path \"C:/hs-bench/hs-bench-mNg3Wj/home/School\".\n\nExit code 9."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 20,
+    "id": "709829f0",
+    "at": "2026-11-17T20:44:06.654Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "709829f0",
+    "turn": "63c71599",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The error message tells me the path I need to use. Let me use the correct path."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "d422d65c",
+      "name": "bash",
+      "arguments": "{\"command\":\"unzip -q \\\"C:/hs-bench/hs-bench-mNg3Wj/home/School/Klassenfotos_4b.zip\\\" -d \\\"C:/hs-bench/hs-bench-mNg3Wj/home/School\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5906,
+     "output": 98
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 105,
+    "seq": 21,
+    "id": "7794ab53",
+    "at": "2026-11-17T20:44:07.483Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "d422d65c",
+    "turn": "63c71599",
+    "name": "bash",
+    "arguments": "{\"command\":\"unzip -q \\\"C:/hs-bench/hs-bench-mNg3Wj/home/School/Klassenfotos_4b.zip\\\" -d \\\"C:/hs-bench/hs-bench-mNg3Wj/home/School\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+     "turn": "63c71599",
+     "call": "d422d65c",
+     "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165"
+    },
+    "seq": 22,
+    "id": "fdf0ce38",
+    "at": "2026-11-17T20:44:07.484Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "63c71599",
+    "callId": "d422d65c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 23,
+    "id": "c234dd33",
+    "at": "2026-11-17T20:44:07.493Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "d422d65c",
+    "turn": "63c71599",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "3fefab23-147c-4b9f-aba0-917d7c962b84"
+    },
+    "seq": 24,
+    "id": "ec542575",
+    "at": "2026-11-17T20:44:07.494Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "7794ab53",
+    "turn": "63c71599",
+    "callId": "d422d65c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 25,
+    "id": "8cc21af0",
+    "at": "2026-11-17T20:44:08.120Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8cc21af0",
+    "turn": "63c71599",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The unzip command succeeded with exit code 0. Now I should verify the contents of the School folder to show the user what was extracted."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "b2745253",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la \\\"C:/hs-bench/hs-bench-mNg3Wj/home/School\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 6063,
+     "output": 78
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 98,
+    "seq": 26,
+    "id": "ced7d4c5",
+    "at": "2026-11-17T20:44:08.784Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "b2745253",
+    "turn": "63c71599",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la \\\"C:/hs-bench/hs-bench-mNg3Wj/home/School\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+     "turn": "63c71599",
+     "call": "b2745253",
+     "authoritySession": "01a1eb40-973f-72a8-b056-ee2754446165"
+    },
+    "seq": 27,
+    "id": "f0fbf444",
+    "at": "2026-11-17T20:44:08.785Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "63c71599",
+    "callId": "b2745253",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 28,
+    "id": "a72cd880",
+    "at": "2026-11-17T20:44:08.788Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "b2745253",
+    "turn": "63c71599",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "3fefab23-147c-4b9f-aba0-917d7c962b84"
+    },
+    "seq": 29,
+    "id": "0ceba9db",
+    "at": "2026-11-17T20:44:08.789Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ced7d4c5",
+    "turn": "63c71599",
+    "callId": "b2745253",
+    "content": [
+     {
+      "kind": "text",
+      "text": "total 13\ndrwxr-xr-x 1 user 197609    0 Nov 17 21:44 .\ndrwxr-xr-x 1 user 197609    0 Nov 17 21:43 ..\n-rw-r--r-- 1 user 197609   65 Nov 15 15:08 Elternbrief.txt\ndrwxr-xr-x 1 user 197609    0 Nov 17 21:44 Klassenfotos 4b\n-rw-r--r-- 1 user 197609 4037 Nov 15 15:08 Klassenfotos_4b.zip\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 30,
+    "id": "4e3d8d04",
+    "at": "2026-11-17T20:44:09.399Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4e3d8d04",
+    "turn": "63c71599",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Perfect! The unzip was successful. The photos are now in a folder called \"Klassenfotos 4b\" in the School directory. I should let the user know this happened successfully."
+     },
+     {
+      "kind": "text",
+      "text": "Done! The class photos have been extracted to the School folder in a new subfolder called \"Klassenfotos 4b\"."
+     }
+    ],
+    "usage": {
+     "input": 6379,
+     "output": 68
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 124,
+    "seq": 31,
+    "id": "4457844d",
+    "at": "2026-11-17T20:44:10.376Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "63c71599",
+    "stopReason": "end_turn",
+    "seq": 32,
+    "id": "faf8d7ef",
+    "at": "2026-11-17T20:44:10.377Z",
+    "session": "01a1eb40-973f-72a8-b056-ee2754446165",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

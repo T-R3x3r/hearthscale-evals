@@ -1,0 +1,1127 @@
+[
+ {
+  "session": {
+   "id": "01a1cb96-923a-7000-944c-09a82c94d571",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-11T17:10:05.118Z",
+   "updatedAt": "2026-11-11T17:10:30.949Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "ffef35ea",
+   "entries": 46,
+   "bytes": 19049,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794417005118,
+   "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571",
+   "spent": {
+    "tokens": 97673,
+    "rounds": 9
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "3a9eda2a",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-9b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "seq": 1,
+    "id": "c3b0a00e",
+    "at": "2026-11-11T17:10:05.118Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "surface",
+     "id": "433ac7af-220d-43ec-a1a3-fabf3eb0951e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "c1a0903d",
+    "at": "2026-11-11T17:10:05.121Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "surface",
+     "id": "433ac7af-220d-43ec-a1a3-fabf3eb0951e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "98284db4",
+    "at": "2026-11-11T17:10:05.138Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "3a9eda2a",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "c1a0903d",
+     "text": "\n\n<turn nonce=\"a3132a824558\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "7f86ea8a",
+    "at": "2026-11-11T17:10:05.139Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "c1a0903d",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Ich muss die aktuelle Zeit in Tokio herausfinden. Da Tokio in der Japan Standard Time (JST) liegt, die 9 Stunden vor Berlin liegt, und es heute 2026-11-11 ist, kann ich berechnen, dass es in Tokio 15 Uhr ist (da Berlin jetzt Mittag hat). Ich sollte aber einen Web-Check machen, um sicherzugehen, dass ich die genaue Zeitzone und eventuelle Sommerzeitregeln richtig verstanden habe."
+     },
+     {
+      "kind": "text",
+      "text": "Ich suche gerade die aktuelle Zeit in Tokio."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "e93a765e",
+      "name": "bash",
+      "arguments": "{\"command\":\"date -d \\\"2026-11-11\\\" -t \\\"2026-11-11\\\" +TZ=Asia/Tokyo \\\"%Y-%m-%d %H:%M:%S %Z\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10378,
+     "output": 190
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 356,
+    "seq": 5,
+    "id": "93a4ce5c",
+    "at": "2026-11-11T17:10:09.757Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "e93a765e",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"date -d \\\"2026-11-11\\\" -t \\\"2026-11-11\\\" +TZ=Asia/Tokyo \\\"%Y-%m-%d %H:%M:%S %Z\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "e93a765e",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 6,
+    "id": "63118209",
+    "at": "2026-11-11T17:10:09.758Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "e93a765e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "d99e6d0a",
+    "at": "2026-11-11T17:10:09.765Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "e93a765e",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 8,
+    "id": "dfc0908e",
+    "at": "2026-11-11T17:10:09.765Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "93a4ce5c",
+    "turn": "3a9eda2a",
+    "callId": "e93a765e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "date: unknown option -- t\nTry 'date --help' for more information.\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 9,
+    "id": "3b95fcf0",
+    "at": "2026-11-11T17:10:10.282Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "3b95fcf0",
+    "turn": "3a9eda2a",
+    "parts": [],
+    "toolCalls": [
+     {
+      "id": "2099d322",
+      "name": "bash",
+      "arguments": "{\"command\":\"date -d \\\"2026-11-11\\\" --date=\\\"Asia/Tokyo\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10504,
+     "output": 51
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 412,
+    "seq": 10,
+    "id": "f5b43e4c",
+    "at": "2026-11-11T17:10:11.603Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "2099d322",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"date -d \\\"2026-11-11\\\" --date=\\\"Asia/Tokyo\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "2099d322",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 11,
+    "id": "74ba312f",
+    "at": "2026-11-11T17:10:11.603Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "2099d322",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "15fd9d5d",
+    "at": "2026-11-11T17:10:11.610Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "2099d322",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 13,
+    "id": "a84618a8",
+    "at": "2026-11-11T17:10:11.610Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "f5b43e4c",
+    "turn": "3a9eda2a",
+    "callId": "2099d322",
+    "content": [
+     {
+      "kind": "text",
+      "text": "date: invalid date 'Asia/Tokyo'\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 14,
+    "id": "70f38c70",
+    "at": "2026-11-11T17:10:12.115Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "70f38c70",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me try a different approach to get the current time in Tokyo."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "93c7a154",
+      "name": "bash",
+      "arguments": "{\"command\":\"TZ=Asia/Tokyo date\"}"
+     }
+    ],
+    "usage": {
+     "input": 10585,
+     "output": 49
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 149,
+    "seq": 15,
+    "id": "e94a98d2",
+    "at": "2026-11-11T17:10:13.340Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "93c7a154",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"TZ=Asia/Tokyo date\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "93c7a154",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 16,
+    "id": "38eed9f2",
+    "at": "2026-11-11T17:10:13.340Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "93c7a154",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "0e4f858b",
+    "at": "2026-11-11T17:10:13.342Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "93c7a154",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 18,
+    "id": "6cac6ea3",
+    "at": "2026-11-11T17:10:13.343Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e94a98d2",
+    "turn": "3a9eda2a",
+    "callId": "93c7a154",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Wed Nov 11 17:10:13 GMT 2026\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "5a142362",
+    "at": "2026-11-11T17:10:13.860Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5a142362",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Hmm, that shows 17:10:13 GMT, but I need to convert this to Tokyo time. Tokyo is UTC+9, so I need to add 9 hours. But the command should show the correct time if TZ is set properly. Let me try a different approach."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "053864f7",
+      "name": "bash",
+      "arguments": "{\"command\":\"TZ=Asia/Tokyo date +\\\"%Y-%m-%d %H:%M:%S %Z\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10660,
+     "output": 112
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 168,
+    "seq": 20,
+    "id": "34179d11",
+    "at": "2026-11-11T17:10:16.508Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "053864f7",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"TZ=Asia/Tokyo date +\\\"%Y-%m-%d %H:%M:%S %Z\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "053864f7",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 21,
+    "id": "f5d5faa5",
+    "at": "2026-11-11T17:10:16.509Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "053864f7",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "bffb81ad",
+    "at": "2026-11-11T17:10:16.515Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "053864f7",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 23,
+    "id": "c5cecb32",
+    "at": "2026-11-11T17:10:16.516Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "34179d11",
+    "turn": "3a9eda2a",
+    "callId": "053864f7",
+    "content": [
+     {
+      "kind": "text",
+      "text": "2026-11-11 17:10:16 GMT\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 24,
+    "id": "2336a78f",
+    "at": "2026-11-11T17:10:17.020Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "2336a78f",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The output shows \"GMT\" but Tokyo should be JST (Japan Standard Time), which is UTC+9. Let me check the actual time properly."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "ef75b89e",
+      "name": "bash",
+      "arguments": "{\"command\":\"TZ=Asia/Tokyo date +\\\"%Y-%m-%d %H:%M:%S %Z %z\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10751,
+     "output": 84
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 169,
+    "seq": 25,
+    "id": "61365944",
+    "at": "2026-11-11T17:10:19.042Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "ef75b89e",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"TZ=Asia/Tokyo date +\\\"%Y-%m-%d %H:%M:%S %Z %z\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "ef75b89e",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 26,
+    "id": "99353862",
+    "at": "2026-11-11T17:10:19.043Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "ef75b89e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "26d1c6a8",
+    "at": "2026-11-11T17:10:19.049Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "ef75b89e",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 28,
+    "id": "a0df35bd",
+    "at": "2026-11-11T17:10:19.049Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "61365944",
+    "turn": "3a9eda2a",
+    "callId": "ef75b89e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "2026-11-11 17:10:19 GMT +0000\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 29,
+    "id": "11b39d60",
+    "at": "2026-11-11T17:10:19.559Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "11b39d60",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Das ist seltsam - Tokio sollte nicht GMT sein. Tokio ist UTC+9. Das TZ-Setting funktioniert nicht richtig auf diesem System. Lass mich einen anderen Ansatz versuchen."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "3fea2a2a",
+      "name": "bash",
+      "arguments": "{\"command\":\"curl -s \\\"http://worldtimeapi.org/api/timezone/Asia/Tokyo\\\" | head -c 200\"}"
+     }
+    ],
+    "usage": {
+     "input": 10849,
+     "output": 91
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 160,
+    "seq": 30,
+    "id": "7d437d47",
+    "at": "2026-11-11T17:10:21.784Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "3fea2a2a",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"curl -s \\\"http://worldtimeapi.org/api/timezone/Asia/Tokyo\\\" | head -c 200\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "3fea2a2a",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 31,
+    "id": "a9fa057e",
+    "at": "2026-11-11T17:10:21.785Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "3fea2a2a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 32,
+    "id": "b5c83f2e",
+    "at": "2026-11-11T17:10:21.791Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "3fea2a2a",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 33,
+    "id": "4a9f1c27",
+    "at": "2026-11-11T17:10:21.792Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "7d437d47",
+    "turn": "3a9eda2a",
+    "callId": "3fea2a2a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Upstream Error\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 34,
+    "id": "5586727e",
+    "at": "2026-11-11T17:10:22.539Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5586727e",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me try a different approach to get the Tokyo time."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bb4dca10",
+      "name": "bash",
+      "arguments": "{\"command\":\"TZ=Asia/Tokyo date +\\\"%A, %Y-%m-%d %H:%M:%S %Z\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10927,
+     "output": 66
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 183,
+    "seq": 35,
+    "id": "05e7d7b3",
+    "at": "2026-11-11T17:10:24.233Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bb4dca10",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"TZ=Asia/Tokyo date +\\\"%A, %Y-%m-%d %H:%M:%S %Z\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "bb4dca10",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 36,
+    "id": "3570e362",
+    "at": "2026-11-11T17:10:24.234Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "bb4dca10",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 37,
+    "id": "d82a27b1",
+    "at": "2026-11-11T17:10:24.240Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bb4dca10",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 38,
+    "id": "b2efdb5f",
+    "at": "2026-11-11T17:10:24.240Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "05e7d7b3",
+    "turn": "3a9eda2a",
+    "callId": "bb4dca10",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Wednesday, 2026-11-11 17:10:24 GMT\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 39,
+    "id": "ff6f08b1",
+    "at": "2026-11-11T17:10:24.757Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ff6f08b1",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Hmm, the timezone seems to be showing GMT instead of Tokyo time. Let me try a different approach to get the actual Tokyo time."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "110aa141",
+      "name": "bash",
+      "arguments": "{\"command\":\"date -u +\\\"%A, %Y-%m-%d %H:%M:%S %Z\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 11024,
+     "output": 77
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 172,
+    "seq": 40,
+    "id": "788b91b7",
+    "at": "2026-11-11T17:10:26.674Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "110aa141",
+    "turn": "3a9eda2a",
+    "name": "bash",
+    "arguments": "{\"command\":\"date -u +\\\"%A, %Y-%m-%d %H:%M:%S %Z\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+     "turn": "3a9eda2a",
+     "call": "110aa141",
+     "authoritySession": "01a1cb96-923a-7000-944c-09a82c94d571"
+    },
+    "seq": 41,
+    "id": "23ae6c56",
+    "at": "2026-11-11T17:10:26.675Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3a9eda2a",
+    "callId": "110aa141",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 42,
+    "id": "877c36fb",
+    "at": "2026-11-11T17:10:26.681Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "110aa141",
+    "turn": "3a9eda2a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "19162cd3-c2ce-42fc-ba53-edc3e1d2112b"
+    },
+    "seq": 43,
+    "id": "7fd8aa95",
+    "at": "2026-11-11T17:10:26.682Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "788b91b7",
+    "turn": "3a9eda2a",
+    "callId": "110aa141",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Wednesday, 2026-11-11 17:10:27 UTC\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 44,
+    "id": "a485d66e",
+    "at": "2026-11-11T17:10:27.208Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "a485d66e",
+    "turn": "3a9eda2a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to convert the time from UTC (GMT) to Japan Standard Time (JST), which is UTC+9. So I need to add 9 hours to 17:10:24 UTC.\n\n17:10 + 9 hours = 02:10 (next day)\n\nSo it would be Thursday, November 12, 02:10:24 JST."
+     },
+     {
+      "kind": "text",
+      "text": "Gerade ist in Tokio:\n\n**Donnerstag, 12. November 2026, 02:10:24 JST (Japan Standard Time)**\n\nTokio liegt 9 Stunden voraus gegenüber der UTC-Zeit (die gerade 17:10 Uhr zeigt)."
+     }
+    ],
+    "usage": {
+     "input": 11117,
+     "output": 158
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 167,
+    "seq": 45,
+    "id": "ffef35ea",
+    "at": "2026-11-11T17:10:30.948Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "3a9eda2a",
+    "stopReason": "end_turn",
+    "seq": 46,
+    "id": "e1651979",
+    "at": "2026-11-11T17:10:30.949Z",
+    "session": "01a1cb96-923a-7000-944c-09a82c94d571",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

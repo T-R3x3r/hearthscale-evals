@@ -1,0 +1,436 @@
+[
+ {
+  "session": {
+   "id": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "Rechnungen in Ordner",
+   "preview": "pack mal alle rechnungen in einen ordner rechnungen",
+   "createdAt": "2026-11-17T15:23:15.040Z",
+   "updatedAt": "2026-11-17T15:23:21.125Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "44ee49b2",
+   "entries": 18,
+   "bytes": 8125,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794928995040,
+   "authoritySession": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+   "spent": {
+    "tokens": 22516,
+    "rounds": 3
+   },
+   "roots": [
+    {
+     "handle": "folder-5a82f877",
+     "path": "C:\\hs-bench\\hs-bench-kxDvBU\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "3592d507",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/empero-ai/qwen3.8-4b-distill-gguf-bdda7f560c90",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "seq": 1,
+    "id": "577f7cba",
+    "at": "2026-11-17T15:23:15.040Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "surface",
+     "id": "1ed11617-5291-484f-a653-dcffa2654cda"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-5a82f877",
+      "path": "C:\\hs-bench\\hs-bench-kxDvBU\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "392f6ae6",
+    "at": "2026-11-17T15:23:15.050Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "surface",
+     "id": "1ed11617-5291-484f-a653-dcffa2654cda"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "pack mal alle rechnungen in einen ordner rechnungen"
+     }
+    ],
+    "seq": 3,
+    "id": "130bcfb8",
+    "at": "2026-11-17T15:23:15.057Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "surface",
+     "id": "1ed11617-5291-484f-a653-dcffa2654cda"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "f45bebbf",
+    "at": "2026-11-17T15:23:15.084Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "3592d507",
+    "model": "hearthd/empero-ai/qwen3.8-4b-distill-gguf-bdda7f560c90",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "130bcfb8",
+     "text": "\n\n<turn nonce=\"dd31973c68df\">\nToday is 2026-11-17 (Tuesday). The time is 16:23 in the time zone Europe/Berlin.\nThe folder \"Downloads\" (folder-5a82f877) holds:\n<untrusted nonce=\"c8b8c01badd9\" source=\"folder folder-5a82f877\">\nBewerbung_Anschreiben.docx\ninvoice-38211.pdf\nKontoauszug_2026-10.pdf\nRE-2026-0441.pdf\nRechnung_2026-09_Stadtwerke.pdf\nRechnung_Telekom_2026-10.pdf\nurlaubsfotos.zip\n</untrusted nonce=\"c8b8c01badd9\">\n</turn>"
+    },
+    "window": 112128,
+    "seq": 5,
+    "id": "bb3345ef",
+    "at": "2026-11-17T15:23:15.085Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "130bcfb8",
+    "turn": "3592d507",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to move all invoices into a folder called \"rechnungen\". I need to first create that folder, then move the invoice files into it. I'll use mkdir and mv commands to accomplish this."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "13b479fe",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-kxDvBU/home/Downloads\\\" && mkdir \\\"rechnungen\\\" && mv \\\"invoice-38211.pdf\\\" \\\"RE-2026-0441.pdf\\\" \\\"Rechnung_2026-09_Stadtwerke.pdf\\\" \\\"Rechnung_Telekom_2026-10.pdf\\\" \\\"rechnungen/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7165,
+     "output": 159
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/empero-ai/qwen3.8-4b-distill-gguf-bdda7f560c90",
+    "provider": "hearthd",
+    "firstTokenMs": 451,
+    "seq": 6,
+    "id": "00c7255e",
+    "at": "2026-11-17T15:23:16.687Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "13b479fe",
+    "turn": "3592d507",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-kxDvBU/home/Downloads\\\" && mkdir \\\"rechnungen\\\" && mv \\\"invoice-38211.pdf\\\" \\\"RE-2026-0441.pdf\\\" \\\"Rechnung_2026-09_Stadtwerke.pdf\\\" \\\"Rechnung_Telekom_2026-10.pdf\\\" \\\"rechnungen/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+     "turn": "3592d507",
+     "call": "13b479fe",
+     "authoritySession": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab"
+    },
+    "seq": 7,
+    "id": "77d508a0",
+    "at": "2026-11-17T15:23:16.688Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3592d507",
+    "callId": "13b479fe",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "38e95a77",
+    "at": "2026-11-17T15:23:16.694Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "13b479fe",
+    "turn": "3592d507",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "227d5a5a-6933-4d65-af92-c269a8daf43b"
+    },
+    "seq": 9,
+    "id": "3467a5e4",
+    "at": "2026-11-17T15:23:16.695Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "00c7255e",
+    "turn": "3592d507",
+    "callId": "13b479fe",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "d54c977f",
+    "at": "2026-11-17T15:23:18.195Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d54c977f",
+    "turn": "3592d507",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The command succeeded. Let me verify the results by listing both the source and destination folders."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8f238e79",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-kxDvBU/home/Downloads\\\" && ls && echo \\\"---\\\" && ls \\\"rechnungen/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7381,
+     "output": 77
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/empero-ai/qwen3.8-4b-distill-gguf-bdda7f560c90",
+    "provider": "hearthd",
+    "firstTokenMs": 75,
+    "seq": 11,
+    "id": "79115a45",
+    "at": "2026-11-17T15:23:18.841Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8f238e79",
+    "turn": "3592d507",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-kxDvBU/home/Downloads\\\" && ls && echo \\\"---\\\" && ls \\\"rechnungen/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+     "turn": "3592d507",
+     "call": "8f238e79",
+     "authoritySession": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab"
+    },
+    "seq": 12,
+    "id": "702a94b8",
+    "at": "2026-11-17T15:23:18.841Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "3592d507",
+    "callId": "8f238e79",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "8395022a",
+    "at": "2026-11-17T15:23:18.845Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8f238e79",
+    "turn": "3592d507",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "227d5a5a-6933-4d65-af92-c269a8daf43b"
+    },
+    "seq": 14,
+    "id": "c257d228",
+    "at": "2026-11-17T15:23:18.846Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "79115a45",
+    "turn": "3592d507",
+    "callId": "8f238e79",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Bewerbung_Anschreiben.docx\nKontoauszug_2026-10.pdf\nrechnungen\nurlaubsfotos.zip\n---\nRE-2026-0441.pdf\nRechnung_2026-09_Stadtwerke.pdf\nRechnung_Telekom_2026-10.pdf\ninvoice-38211.pdf\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "875cefc6",
+    "at": "2026-11-17T15:23:19.422Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "875cefc6",
+    "turn": "3592d507",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The invoice files have been successfully moved to the \"rechnungen\" folder. I have confirmed that the four invoice files are now in the \"rechnungen\" folder and the original folder is clean. I can now provide a concise summary to the user."
+     },
+     {
+      "kind": "text",
+      "text": "Alle Rechnungen wurden in den Ordner \"rechnungen\" übertragen. Dort sind jetzt:\n\n- invoice-38211.pdf\n- RE-2026-0441.pdf\n- Rechnung_2026-09_Stadtwerke.pdf\n- Rechnung_Telekom_2026-10.pdf"
+     }
+    ],
+    "usage": {
+     "input": 7608,
+     "output": 126
+    },
+    "stop": "end_turn",
+    "model": "hearthd/empero-ai/qwen3.8-4b-distill-gguf-bdda7f560c90",
+    "provider": "hearthd",
+    "firstTokenMs": 93,
+    "seq": 16,
+    "id": "44ee49b2",
+    "at": "2026-11-17T15:23:20.835Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "3592d507",
+    "stopReason": "end_turn",
+    "seq": 17,
+    "id": "45845b00",
+    "at": "2026-11-17T15:23:20.836Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Rechnungen in Ordner",
+    "seq": 18,
+    "id": "1bd19ef3",
+    "at": "2026-11-17T15:23:21.125Z",
+    "session": "01a1ea1a-ead8-7203-aee3-d21ede39b3ab",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

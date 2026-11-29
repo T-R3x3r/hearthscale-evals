@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What changed in step 1</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<h1>What changed in step 1</h1>
+<div class="cards">
+  <div class="card">
+    <h2>Working folder</h2>
+    <div class="k">Before</div>
+    <p>Commands started in the agent's own workspace. The prompt listed four folders and did not say which one held your files.</p>
+    <div class="k">After</div>
+    <p class="after">The folder you attach is listed first, and commands start in it.</p>
+  </div>
+  <div class="card">
+    <h2>Context window</h2>
+    <div class="k">Before</div>
+    <p>The harness used its own estimate of the window and counted 4 characters per token. Qwen uses about one token per digit, so one CSV file could fill the window.</p>
+    <div class="k">After</div>
+    <p class="after">The harness uses the window the Server loaded, counts digits correctly, and shortens a tool result to fit.</p>
+  </div>
+  <div class="card">
+    <h2>Office files</h2>
+    <div class="k">Before</div>
+    <p>The read tool answered "binary file" for Word, Excel and PowerPoint files.</p>
+    <div class="k">After</div>
+    <p class="after">The read tool returns the text of these files.</p>
+  </div>
+</div>
+<footer>
+  <div class="brand">Hearthscale</div>
+  <div class="note">Step 1 raised Qwen 3.5 4B from 47% to 63% of tasks done right.</div>
+</footer>
+<script src="chart.js"></script>
+<script>
+document.fonts.ready.then(brand);
+</script>
+</body>
+</html>

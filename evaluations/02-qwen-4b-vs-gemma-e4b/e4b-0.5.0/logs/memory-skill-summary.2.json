@@ -1,0 +1,310 @@
+[
+ {
+  "session": {
+   "id": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "give me the gist of the heat pump article",
+   "createdAt": "2026-11-17T18:23:36.429Z",
+   "updatedAt": "2026-11-17T18:23:43.706Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "366dccb8",
+   "entries": 12,
+   "bytes": 8924,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794939816429,
+   "authoritySession": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+   "spent": {
+    "tokens": 11177,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-6a2addcc",
+     "path": "C:\\hs-bench\\hs-bench-WhIjAM\\home\\Reading",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "9aa75661",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "seq": 1,
+    "id": "01932497",
+    "at": "2026-11-17T18:23:36.429Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "surface",
+     "id": "fb5e7be8-5e08-4a36-a1ba-eaf54886dc9c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-6a2addcc",
+      "path": "C:\\hs-bench\\hs-bench-WhIjAM\\home\\Reading",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "432be281",
+    "at": "2026-11-17T18:23:36.433Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "surface",
+     "id": "fb5e7be8-5e08-4a36-a1ba-eaf54886dc9c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "give me the gist of the heat pump article"
+     }
+    ],
+    "seq": 3,
+    "id": "d83877a0",
+    "at": "2026-11-17T18:23:36.436Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "surface",
+     "id": "fb5e7be8-5e08-4a36-a1ba-eaf54886dc9c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "f7cd2fb8",
+    "at": "2026-11-17T18:23:36.454Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "9aa75661",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "d83877a0",
+     "text": "\n\n<turn nonce=\"22abce1bc8bc\">\nToday is 2026-11-17 (Tuesday). The time is 19:23 in the time zone Europe/Berlin.\nThe folder \"Reading\" (folder-6a2addcc) holds:\n<untrusted nonce=\"94c5bcbbf96d\" source=\"folder folder-6a2addcc\">\nheat-pumps-explained.txt\n</untrusted nonce=\"94c5bcbbf96d\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 5,
+    "id": "16fc055c",
+    "at": "2026-11-17T18:23:36.455Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d83877a0",
+    "turn": "9aa75661",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants the gist of an article about heat pumps.\nI see a file named `heat-pumps-explained.txt` in the \"Reading\" folder.\nI should use the `summarise` skill to get the gist of this file.\nFirst, I need to read the file to see if it's a text document or if the summarise skill can handle it directly. Since it's a specific document, reading it and then using the summarise skill is the safest bet, or I can attempt to use the `summarise` skill with `read`.\n\nThe `summarise` skill is defined as: `summarise (root skill-71c1ce8c): Get the gist or a short summary of a text.`\n\nI will read the content of `heat-pumps-explained.txt` first to ensure it's readable and then use the `summarise` skill on the content if needed, or simply pass the file to the skill if it supports file input directly. Looking at the available skills, `summarise` doesn't explicitly take a file path. The file reading tools (`read`) do.\n\nI will read the file first using `read`."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "5311760f",
+      "name": "read",
+      "arguments": "{\"path\":\"heat-pumps-explained.txt\",\"root\":\"folder-6a2addcc\"}"
+     }
+    ],
+    "usage": {
+     "input": 4873,
+     "output": 284
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 1262,
+    "seq": 6,
+    "id": "8feba0ae",
+    "at": "2026-11-17T18:23:40.065Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "5311760f",
+    "turn": "9aa75661",
+    "name": "read",
+    "arguments": "{\"path\":\"heat-pumps-explained.txt\",\"root\":\"folder-6a2addcc\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+     "turn": "9aa75661",
+     "call": "5311760f",
+     "authoritySession": "01a1eac0-09e9-7024-9a6f-a33a91853801"
+    },
+    "seq": 7,
+    "id": "59712260",
+    "at": "2026-11-17T18:23:40.066Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9aa75661",
+    "callId": "5311760f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "ff65abb7",
+    "at": "2026-11-17T18:23:40.081Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "5311760f",
+    "turn": "9aa75661",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "32033246-4fd6-479c-ab77-1c6f735e23cf"
+    },
+    "seq": 9,
+    "id": "2b124871",
+    "at": "2026-11-17T18:23:40.081Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "8feba0ae",
+    "turn": "9aa75661",
+    "callId": "5311760f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "1|Heat pumps, explained\n2|\n3|A heat pump does not burn anything. It moves heat that is already there, from the outside air, the ground or water, into your home. Even at minus ten degrees the outside air holds enough heat to be useful. A compressor raises the temperature of a refrigerant, which then gives its heat to the water in your radiators or underfloor heating.\n4|\n5|The key number is the coefficient of performance, or COP. A COP of 3.5 means that one kilowatt-hour of electricity yields three and a half kilowatt-hours of heat. Air-source heat pumps in older German houses reach a seasonal COP of about 3 when the radiators are large enough; ground-source systems often reach 4 or more.\n6|\n7|Old houses are not ruled out. What matters is the flow temperature: if your rooms stay warm with radiators running at 55 degrees or less on a cold day, a heat pump will usually work well. Swapping two or three small radiators for larger ones is often enough, and full insulation is not a precondition.\n8|\n9|Costs in 2026 are between 25,000 and 40,000 euros for an air-source system, before subsidies. The federal subsidy covers 30 to 70 percent depending on income and on whether an old oil or gas boiler is replaced. Running costs depend mostly on the electricity price; a special heat pump tariff can cut them by a fifth.\n10|\n11|Noise was once a common complaint. Modern outdoor units are quieter than a fridge at a few metres, but placement still matters, especially near a neighbour's bedroom window."
+     },
+     {
+      "kind": "resource_link",
+      "uri": "file:///C:/hs-bench/hs-bench-WhIjAM/home/Reading/heat-pumps-explained.txt",
+      "name": "heat-pumps-explained.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "read": [
+     "C:\\hs-bench\\hs-bench-WhIjAM\\home\\Reading\\heat-pumps-explained.txt"
+    ],
+    "seq": 10,
+    "id": "12bad04f",
+    "at": "2026-11-17T18:23:40.089Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "12bad04f",
+    "turn": "9aa75661",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user asked for the gist of the heat pump article. I have read the content of `heat-pumps-explained.txt`. Now I can provide the summary directly, as the text is short enough.\n\nThe gist is:\n*   Heat pumps move existing heat from the outside (air, ground, water) into your home, unlike fossil fuel boilers.\n*   Efficiency is measured by the Coefficient of Performance (COP), which is the ratio of heat output to electricity input (e.g., COP of 3.5 means 1 kWh of electricity yields 3.5 kWh of heat).\n*   They work well even in older homes if the radiator flow temperature is kept low (55 degrees or less).\n*   Installation costs are high (25,000 to 40,000 euros for air-source), but subsidies are available, and running costs depend on electricity prices.\n*   Modern units are quiet, but placement is important.\n\nI will phrase this as a concise answer."
+     },
+     {
+      "kind": "text",
+      "text": "A heat pump is a system that moves existing heat from outside sources (like air, ground, or water) into your home, rather than generating heat by burning fuel.\n\nHere is the gist of the article:\n*   **How it works:** It uses a compressor to raise the temperature of a refrigerant, moving heat into your home.\n*   **Efficiency:** Its performance is measured by the Coefficient of Performance (COP); for example, a COP of 3.5 means 1 kWh of electricity produces 3.5 kWh of heat.\n*   **Compatibility:** They can work well in older homes as long as the radiators run at a flow temperature of 55 degrees or less.\n*   **Cost:** Installation costs for air-source systems are typically between 25,000 and 40,000 euros, though substantial subsidies are often available. Running costs are largely determined by electricity prices."
+     }
+    ],
+    "usage": {
+     "input": 5612,
+     "output": 408
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 184,
+    "seq": 11,
+    "id": "366dccb8",
+    "at": "2026-11-17T18:23:43.705Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "9aa75661",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "95d76577",
+    "at": "2026-11-17T18:23:43.706Z",
+    "session": "01a1eac0-09e9-7024-9a6f-a33a91853801",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

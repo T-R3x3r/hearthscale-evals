@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harness tuning put a 4B model ahead of a 9B model</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<h1 class="big">Harness tuning put a 4B model<br>ahead of a 9B model.</h1>
+<div class="chart" id="c"></div>
+<footer>
+  <div class="brand">Hearthscale</div>
+  <div class="note">Agentic tasks done right. 60 tasks, 3 tries each, on one RTX 3080 with 10 GB. No fine-tuning.</div>
+</footer>
+<script src="chart.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  brand();
+  bars('c', [
+    { label: 'Qwen 3.5 4B', sub: 'Before tuning', value: 47.2, strong: true },
+    { label: 'Qwen 3.5 9B', sub: 'Before tuning', value: 53.3, strong: true },
+    { label: 'Qwen 3.5 4B', sub: 'After tuning', value: 71.7, strong: true, gold: true },
+  ], {
+    labelWidth: 300, valueRoom: 190, max: 100, bar: 72, track: true,
+    labelSize: 34, valueSize: 60, fmt: (v) => `${Math.round(v)}%`,
+  });
+});
+</script>
+</body>
+</html>

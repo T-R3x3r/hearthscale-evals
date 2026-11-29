@@ -1,0 +1,590 @@
+[
+ {
+  "session": {
+   "id": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wo hab ich nochmal omas apfelkuchen rezept gespeichert?",
+   "createdAt": "2026-11-12T16:56:20.822Z",
+   "updatedAt": "2026-11-12T16:56:34.421Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "e66045cb",
+   "entries": 24,
+   "bytes": 9761,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794502580822,
+   "authoritySession": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+   "spent": {
+    "tokens": 18705,
+    "rounds": 3
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "7a52a7e1",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-9b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "seq": 1,
+    "id": "fda91f3e",
+    "at": "2026-11-12T16:56:20.822Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "surface",
+     "id": "6a0bc810-4e4a-4d08-bc0b-3412d527cb00"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wo hab ich nochmal omas apfelkuchen rezept gespeichert?"
+     }
+    ],
+    "seq": 2,
+    "id": "68f7e468",
+    "at": "2026-11-12T16:56:20.825Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "surface",
+     "id": "6a0bc810-4e4a-4d08-bc0b-3412d527cb00"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "4830f88a",
+    "at": "2026-11-12T16:56:20.844Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "7a52a7e1",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "68f7e468",
+     "text": "\n\n<turn nonce=\"46ec8e5ba84b\">\nToday is 2026-11-12 (Thursday). The time is 17:56 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 12288,
+    "seq": 4,
+    "id": "d2a61259",
+    "at": "2026-11-12T16:56:20.844Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "68f7e468",
+    "turn": "7a52a7e1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Der Nutzer fragt nach dem Rezept für Omas Apfelkuchen. Ich sollte im Dateisystem nach suchen, ob es ein Rezept gibt. Ich werde im home-Verzeichnis nach relevanten Dateien suchen."
+     },
+     {
+      "kind": "text",
+      "text": "Ich suche nach dem Rezept für Omas Apfelkuchen. Lass mich im Dateisystem nachschauen."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "938386be",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/*apfel*kuchen*\"}"
+     },
+     {
+      "id": "f0b3954a",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/*oma*\"}"
+     },
+     {
+      "id": "0b8a3677",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/*rezept*\"}"
+     }
+    ],
+    "usage": {
+     "input": 5791,
+     "output": 188
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 305,
+    "seq": 5,
+    "id": "f6a7261c",
+    "at": "2026-11-12T16:56:27.034Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "938386be",
+    "turn": "7a52a7e1",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/*apfel*kuchen*\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+     "turn": "7a52a7e1",
+     "call": "938386be",
+     "authoritySession": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea"
+    },
+    "seq": 6,
+    "id": "bcbd3022",
+    "at": "2026-11-12T16:56:27.034Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "f0b3954a",
+    "turn": "7a52a7e1",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/*oma*\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+     "turn": "7a52a7e1",
+     "call": "f0b3954a",
+     "authoritySession": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea"
+    },
+    "seq": 7,
+    "id": "df450faf",
+    "at": "2026-11-12T16:56:27.040Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "0b8a3677",
+    "turn": "7a52a7e1",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/*rezept*\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+     "turn": "7a52a7e1",
+     "call": "0b8a3677",
+     "authoritySession": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea"
+    },
+    "seq": 8,
+    "id": "7a5b7794",
+    "at": "2026-11-12T16:56:27.042Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "7a52a7e1",
+    "callId": "938386be",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 9,
+    "id": "b624a89d",
+    "at": "2026-11-12T16:56:27.055Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "7a52a7e1",
+    "callId": "f0b3954a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 10,
+    "id": "23665d43",
+    "at": "2026-11-12T16:56:27.066Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "7a52a7e1",
+    "callId": "0b8a3677",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 11,
+    "id": "5e226a10",
+    "at": "2026-11-12T16:56:27.078Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "938386be",
+    "turn": "7a52a7e1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "e0b06dbc-35f6-4cec-a837-c6efd93207a2"
+    },
+    "seq": 12,
+    "id": "f8e79284",
+    "at": "2026-11-12T16:56:27.078Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "f0b3954a",
+    "turn": "7a52a7e1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "e0b06dbc-35f6-4cec-a837-c6efd93207a2"
+    },
+    "seq": 13,
+    "id": "3c5bfc10",
+    "at": "2026-11-12T16:56:27.087Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "0b8a3677",
+    "turn": "7a52a7e1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "e0b06dbc-35f6-4cec-a837-c6efd93207a2"
+    },
+    "seq": 14,
+    "id": "0b3890d4",
+    "at": "2026-11-12T16:56:27.099Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "f6a7261c",
+    "turn": "7a52a7e1",
+    "callId": "938386be",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Documents/Rezepte/Apfelkuchen_Blech.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "97fa8892",
+    "at": "2026-11-12T16:56:27.112Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "97fa8892",
+    "turn": "7a52a7e1",
+    "callId": "f0b3954a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"**/*oma*\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 16,
+    "id": "bbe03993",
+    "at": "2026-11-12T16:56:27.113Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "bbe03993",
+    "turn": "7a52a7e1",
+    "callId": "0b8a3677",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Documents/Rezepte/"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 17,
+    "id": "68c04ea6",
+    "at": "2026-11-12T16:56:27.114Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "68c04ea6",
+    "turn": "7a52a7e1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Gut, es gibt eine Datei Apf elkuchen_Blech.txt im Verzeichnis Documents/Rezepte/. Ich sollte diese Datei lesen, um das Rezept anzuzeigen."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "d2178c33",
+      "name": "read",
+      "arguments": "{\"path\":\"Documents/Rezepte/Apfelkuchen_Blech.txt\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 6148,
+     "output": 87
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 248,
+    "seq": 18,
+    "id": "283095eb",
+    "at": "2026-11-12T16:56:30.010Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "d2178c33",
+    "turn": "7a52a7e1",
+    "name": "read",
+    "arguments": "{\"path\":\"Documents/Rezepte/Apfelkuchen_Blech.txt\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+     "turn": "7a52a7e1",
+     "call": "d2178c33",
+     "authoritySession": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea"
+    },
+    "seq": 19,
+    "id": "407cb5a0",
+    "at": "2026-11-12T16:56:30.010Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "7a52a7e1",
+    "callId": "d2178c33",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 20,
+    "id": "6d2ab345",
+    "at": "2026-11-12T16:56:30.028Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "d2178c33",
+    "turn": "7a52a7e1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "e0b06dbc-35f6-4cec-a837-c6efd93207a2"
+    },
+    "seq": 21,
+    "id": "d8703e66",
+    "at": "2026-11-12T16:56:30.029Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "283095eb",
+    "turn": "7a52a7e1",
+    "callId": "d2178c33",
+    "content": [
+     {
+      "kind": "text",
+      "text": "1|Apfelkuchen vom Blech (aus der Landlust 09/2025)\n2|\n3|Hefeteig: 500 g Mehl, 1 Würfel Hefe, 250 ml Milch\n4|2 kg Äpfel, Streusel"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "read": [
+     "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-NnwQ2t\\home\\Documents\\Rezepte\\Apfelkuchen_Blech.txt"
+    ],
+    "seq": 22,
+    "id": "3c61e234",
+    "at": "2026-11-12T16:56:30.032Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "3c61e234",
+    "turn": "7a52a7e1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Ich habe das Rezept gefunden und gelesen. Ich sollte es dem Nutzer in übersichtlicher Form präsentieren."
+     },
+     {
+      "kind": "text",
+      "text": "Hier ist das Rezept für Omas Apfelkuchen vom Blech:\n\n**Apfelkuchen vom Blech** (aus der Landlust 09/2025)\n\n**Hefeteig:**\n- 500 g Mehl\n- 1 Würfel Hefe\n- 250 ml Milch\n\n**Belag:**\n- 2 kg Äpfel\n- Streusel\n\nDas Rezept ist gespeichert unter: `Documents/Rezepte/Apfelkuchen_Blech.txt`"
+     }
+    ],
+    "usage": {
+     "input": 6358,
+     "output": 133
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 216,
+    "seq": 23,
+    "id": "e66045cb",
+    "at": "2026-11-12T16:56:34.420Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "7a52a7e1",
+    "stopReason": "end_turn",
+    "seq": 24,
+    "id": "84836fb4",
+    "at": "2026-11-12T16:56:34.421Z",
+    "session": "01a1d0b0-5a54-7272-9a8f-81e3a76b33ea",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gain from each tuning step on Qwen 3.5 4B</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<h1>Gain from each tuning step on Qwen 3.5 4B</h1>
+<div class="chart" id="c"></div>
+<footer>
+  <div class="brand">Hearthscale</div>
+  <div class="note">Hatched bars are within the run-to-run noise, by a 95% bootstrap interval over tasks.</div>
+</footer>
+<script src="chart.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  brand();
+  const cols = [
+    { name: 'Before tuning', from: 0, to: 47.2, value: '47.2%' },
+    { name: 'Step 1', lines: ['Working folder', 'Context window', 'Office files'], from: 47.2, to: 63.3, value: '+16.1', gold: true },
+    { name: 'Step 2', lines: ['Malformed calls repaired', 'Early stops sent back'], from: 63.3, to: 69.4, value: '+6.1', gold: true, noise: true },
+    { name: 'Step 3', lines: ['Shorter tool definitions', 'New lines in the prompt', 'Fixes from code review'], from: 69.4, to: 71.7, value: '+2.2', gold: true, noise: true },
+    { name: 'After tuning', from: 0, to: 71.7, value: '71.7%', gold: true },
+  ];
+  const { svg, width, height } = canvas('c');
+  const left = 90, top = 56, bottom = height - 128;
+  const colW = (width - left) / cols.length, barW = 136;
+  const y = (v) => bottom - ((bottom - top) * v) / 80;
+  for (const v of [0, 20, 40, 60, 80]) {
+    el(svg, 'line', { x1: left, x2: width, y1: y(v), y2: y(v), stroke: css('--line'), 'stroke-width': 2 });
+    el(svg, 'text', { x: left - 18, y: y(v), 'text-anchor': 'end', 'dominant-baseline': 'middle', 'font-size': 19, fill: css('--dim') }, `${v}%`);
+  }
+  cols.forEach((c, i) => {
+    const cx = left + colW * i + colW / 2;
+    const x0 = cx - barW / 2;
+    if (i > 0) {
+      const prev = cols[i - 1];
+      el(svg, 'line', { x1: cx - colW + barW / 2, x2: x0, y1: y(prev.to), y2: y(prev.to), stroke: css('--dim'), 'stroke-width': 2, 'stroke-dasharray': '5 6' });
+    }
+    const h = Math.max(y(c.from) - y(c.to), 4);
+    const box = { x: x0, y: y(c.to), width: barW, height: h, rx: 4 };
+    if (c.noise) {
+      el(svg, 'rect', { ...box, fill: FADE, mask: 'url(#hatch)' });
+      el(svg, 'rect', { ...box, fill: 'none', stroke: FADE, 'stroke-width': 2 });
+    } else {
+      el(svg, 'rect', { ...box, fill: c.gold ? FADE : css('--old') });
+    }
+    el(svg, 'text', { x: cx, y: y(c.to) - 20, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 680, fill: css('--text') }, c.value);
+    el(svg, 'text', { x: cx, y: bottom + 42, 'text-anchor': 'middle', 'font-size': 25, 'font-weight': 640, fill: css('--text') }, c.name);
+    (c.lines ?? []).forEach((line, j) => {
+      el(svg, 'text', { x: cx, y: bottom + 74 + j * 25, 'text-anchor': 'middle', 'font-size': 19, fill: css('--mut') }, line);
+    });
+  });
+});
+</script>
+</body>
+</html>

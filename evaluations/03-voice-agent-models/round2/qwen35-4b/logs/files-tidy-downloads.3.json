@@ -1,0 +1,668 @@
+[
+ {
+  "session": {
+   "id": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can you tidy up my downloads? the photos are all over the place, put them in one folder",
+   "createdAt": "2026-11-17T19:26:24.462Z",
+   "updatedAt": "2026-11-17T19:26:36.231Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "b81f4e97",
+   "entries": 27,
+   "bytes": 14410,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794943584462,
+   "authoritySession": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+   "spent": {
+    "tokens": 41629,
+    "rounds": 5
+   },
+   "roots": [
+    {
+     "handle": "folder-4c97f999",
+     "path": "C:\\hs-bench\\hs-bench-xkzEJe\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "84bf6fde",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "seq": 1,
+    "id": "b904bdd8",
+    "at": "2026-11-17T19:26:24.462Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "surface",
+     "id": "ea941e7d-02e0-46ba-8ade-29e44b47b907"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-4c97f999",
+      "path": "C:\\hs-bench\\hs-bench-xkzEJe\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "e5d46161",
+    "at": "2026-11-17T19:26:24.467Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "surface",
+     "id": "ea941e7d-02e0-46ba-8ade-29e44b47b907"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can you tidy up my downloads? the photos are all over the place, put them in one folder"
+     }
+    ],
+    "seq": 3,
+    "id": "cc142319",
+    "at": "2026-11-17T19:26:24.470Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "surface",
+     "id": "ea941e7d-02e0-46ba-8ade-29e44b47b907"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "192ca1af",
+    "at": "2026-11-17T19:26:24.491Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "84bf6fde",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "cc142319",
+     "text": "\n\n<turn nonce=\"862696f00541\">\nToday is 2026-11-17 (Tuesday). The time is 20:26 in the time zone Europe/Berlin.\nThe folder \"Downloads\" (folder-4c97f999) holds:\n<untrusted nonce=\"519a8f8405b5\" source=\"folder folder-4c97f999\">\nbeach-sunset.jpg\ndog_park.png\nIMG_20261003_141522.jpg\nIMG_20261003_141530.jpg\nIMG_4471.HEIC\npacking list.txt\npodcast-episode-12.mp3\nRechnung_Oktober.pdf\nScreenshot 2026-10-28 093012.png\n</untrusted nonce=\"519a8f8405b5\">\n</turn>"
+    },
+    "window": 109056,
+    "seq": 5,
+    "id": "b79bbd30",
+    "at": "2026-11-17T19:26:24.491Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "cc142319",
+    "turn": "84bf6fde",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to tidy up their Downloads folder by organizing photos. I need to identify which files are photos (based on extensions like .jpg, .png, .heic) and move them to a new folder. Let me first check what's in the Downloads folder to confirm the files, then create a photos folder and move the image files there."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "f544af0c",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads\\\" && ls -la\"}"
+     }
+    ],
+    "usage": {
+     "input": 7200,
+     "output": 123
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 496,
+    "seq": 6,
+    "id": "32913ae6",
+    "at": "2026-11-17T19:26:25.862Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "f544af0c",
+    "turn": "84bf6fde",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads\\\" && ls -la\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+     "turn": "84bf6fde",
+     "call": "f544af0c",
+     "authoritySession": "01a1eaf9-88cb-7305-9c13-fbb522f710a2"
+    },
+    "seq": 7,
+    "id": "823a44a9",
+    "at": "2026-11-17T19:26:25.863Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "84bf6fde",
+    "callId": "f544af0c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "0af88244",
+    "at": "2026-11-17T19:26:25.867Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "f544af0c",
+    "turn": "84bf6fde",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2856ec21-e6b7-4371-8934-1577baed841b"
+    },
+    "seq": 9,
+    "id": "007414c0",
+    "at": "2026-11-17T19:26:25.868Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "32913ae6",
+    "turn": "84bf6fde",
+    "callId": "f544af0c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "total 17\ndrwxr-xr-x 1 user 197609   0 Nov 17 20:26 .\ndrwxr-xr-x 1 user 197609   0 Nov 17 20:26 ..\n-rw-r--r-- 1 user 197609 167 Nov 15 16:45 IMG_20261003_141522.jpg\n-rw-r--r-- 1 user 197609 167 Nov 15 16:45 IMG_20261003_141530.jpg\n-rw-r--r-- 1 user 197609  47 Nov 15 16:45 IMG_4471.HEIC\n-rw-r--r-- 1 user 197609 456 Nov 15 16:45 Rechnung_Oktober.pdf\n-rw-r--r-- 1 user 197609 112 Nov 15 16:45 Screenshot 2026-10-28 093012.png\n-rw-r--r-- 1 user 197609 160 Nov 15 16:45 beach-sunset.jpg\n-rw-r--r-- 1 user 197609  92 Nov 15 16:45 dog_park.png\n-rw-r--r-- 1 user 197609  75 Nov 15 16:45 packing list.txt\n-rw-r--r-- 1 user 197609  43 Nov 15 16:45 podcast-episode-12.mp3\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "3be05df7",
+    "at": "2026-11-17T19:26:27.086Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "3be05df7",
+    "turn": "84bf6fde",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I've confirmed the files. I need to:\n1. Create a new folder called \"Photos\" in Downloads\n2. Move the photo files (beach-sunset.jpg, dog_park.png, IMG_20261003_141522.jpg, IMG_20261003_141530.jpg, IMG_4471.HEIC, Screenshot 2026-10-28 093012.png) into it\n3. Keep the rest (packing list.txt, podcast-episode-12.mp3, Rechnung_Oktober.pdf) in Downloads\n\nLet me create the folder and move the photos."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "d2db32c1",
+      "name": "bash",
+      "arguments": "{\"command\":\"mkdir \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7830,
+     "output": 202
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 165,
+    "seq": 11,
+    "id": "979ace53",
+    "at": "2026-11-17T19:26:28.700Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "d2db32c1",
+    "turn": "84bf6fde",
+    "name": "bash",
+    "arguments": "{\"command\":\"mkdir \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+     "turn": "84bf6fde",
+     "call": "d2db32c1",
+     "authoritySession": "01a1eaf9-88cb-7305-9c13-fbb522f710a2"
+    },
+    "seq": 12,
+    "id": "df5e1224",
+    "at": "2026-11-17T19:26:28.701Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "84bf6fde",
+    "callId": "d2db32c1",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "e92c2a87",
+    "at": "2026-11-17T19:26:28.703Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "d2db32c1",
+    "turn": "84bf6fde",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2856ec21-e6b7-4371-8934-1577baed841b"
+    },
+    "seq": 14,
+    "id": "1be6c360",
+    "at": "2026-11-17T19:26:28.703Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "979ace53",
+    "turn": "84bf6fde",
+    "callId": "d2db32c1",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "d379246f",
+    "at": "2026-11-17T19:26:29.214Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d379246f",
+    "turn": "84bf6fde",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Good, the Photos folder was created. Now I need to move the photo files into it. The photos are:\n- beach-sunset.jpg\n- dog_park.png\n- IMG_20261003_141522.jpg\n- IMG_20261003_141530.jpg\n- IMG_4471.HEIC\n- Screenshot 2026-10-28 093012.png"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "4e2a2f88",
+      "name": "bash",
+      "arguments": "{\"command\":\"mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/beach-sunset.jpg\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/dog_park.png\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/IMG_20261003_141522.jpg\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/IMG_20261003_141530.jpg\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/IMG_4471.HEIC\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Screenshot 2026-10-28 093012.png\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 8093,
+     "output": 465
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 85,
+    "seq": 16,
+    "id": "2efc7fa5",
+    "at": "2026-11-17T19:26:32.675Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "4e2a2f88",
+    "turn": "84bf6fde",
+    "name": "bash",
+    "arguments": "{\"command\":\"mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/beach-sunset.jpg\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/dog_park.png\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/IMG_20261003_141522.jpg\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/IMG_20261003_141530.jpg\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/IMG_4471.HEIC\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\" && mv \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Screenshot 2026-10-28 093012.png\\\" \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+     "turn": "84bf6fde",
+     "call": "4e2a2f88",
+     "authoritySession": "01a1eaf9-88cb-7305-9c13-fbb522f710a2"
+    },
+    "seq": 17,
+    "id": "8c2d2fd5",
+    "at": "2026-11-17T19:26:32.676Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "84bf6fde",
+    "callId": "4e2a2f88",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 18,
+    "id": "b49eb4d7",
+    "at": "2026-11-17T19:26:32.678Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "4e2a2f88",
+    "turn": "84bf6fde",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2856ec21-e6b7-4371-8934-1577baed841b"
+    },
+    "seq": 19,
+    "id": "7020c7ab",
+    "at": "2026-11-17T19:26:32.678Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "2efc7fa5",
+    "turn": "84bf6fde",
+    "callId": "4e2a2f88",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 20,
+    "id": "bc857e45",
+    "at": "2026-11-17T19:26:33.361Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "bc857e45",
+    "turn": "84bf6fde",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Great, all the photo files have been moved successfully. Now let me verify the result by listing both folders."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "5e2f05f3",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos\\\" && ls \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 8619,
+     "output": 93
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 78,
+    "seq": 21,
+    "id": "8c89939c",
+    "at": "2026-11-17T19:26:34.116Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "5e2f05f3",
+    "turn": "84bf6fde",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads/Photos\\\" && ls \\\"C:/hs-bench/hs-bench-xkzEJe/home/Downloads\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+     "turn": "84bf6fde",
+     "call": "5e2f05f3",
+     "authoritySession": "01a1eaf9-88cb-7305-9c13-fbb522f710a2"
+    },
+    "seq": 22,
+    "id": "9c7d474d",
+    "at": "2026-11-17T19:26:34.117Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "84bf6fde",
+    "callId": "5e2f05f3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 23,
+    "id": "69a74af6",
+    "at": "2026-11-17T19:26:34.120Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "5e2f05f3",
+    "turn": "84bf6fde",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2856ec21-e6b7-4371-8934-1577baed841b"
+    },
+    "seq": 24,
+    "id": "593e3238",
+    "at": "2026-11-17T19:26:34.121Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "8c89939c",
+    "turn": "84bf6fde",
+    "callId": "5e2f05f3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "IMG_20261003_141522.jpg\nIMG_20261003_141530.jpg\nIMG_4471.HEIC\nScreenshot 2026-10-28 093012.png\nbeach-sunset.jpg\ndog_park.png\nPhotos\nRechnung_Oktober.pdf\npacking list.txt\npodcast-episode-12.mp3\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 25,
+    "id": "4ce46524",
+    "at": "2026-11-17T19:26:34.590Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4ce46524",
+    "turn": "84bf6fde",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The photos are now in a Photos folder, and the non-photo files remain in Downloads. Let me present the final state clearly to the person."
+     },
+     {
+      "kind": "text",
+      "text": "I've created a Photos folder and moved 6 image files (the beach-sunset.jpg, dog_park.png, two IMG_*.jpg, IMG_4471.HEIC, and Screenshot 2026-10-28 093012.png) into it. Your Downloads folder now has only 3 non-image files: Rechnung_Oktober.pdf, packing list.txt, and podcast-episode-12.mp3."
+     }
+    ],
+    "usage": {
+     "input": 8874,
+     "output": 130
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 96,
+    "seq": 26,
+    "id": "b81f4e97",
+    "at": "2026-11-17T19:26:36.230Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "84bf6fde",
+    "stopReason": "end_turn",
+    "seq": 27,
+    "id": "387d5c2b",
+    "at": "2026-11-17T19:26:36.231Z",
+    "session": "01a1eaf9-88cb-7305-9c13-fbb522f710a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

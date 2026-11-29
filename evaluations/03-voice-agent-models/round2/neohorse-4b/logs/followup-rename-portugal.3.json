@@ -1,0 +1,772 @@
+[
+ {
+  "session": {
+   "id": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "Renaming holiday photos",
+   "preview": "rename the holiday pics to lisbon_01.jpg, lisbon_02.jpg and so on",
+   "createdAt": "2026-11-17T20:02:25.994Z",
+   "updatedAt": "2026-11-17T20:02:38.093Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "95cb80db",
+   "entries": 32,
+   "bytes": 15052,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794945745994,
+   "authoritySession": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+   "spent": {
+    "tokens": 47401,
+    "rounds": 6
+   },
+   "roots": [
+    {
+     "handle": "folder-6ff346cb",
+     "path": "C:\\hs-bench\\hs-bench-bhJ6RO\\home\\Lisbon",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "e4772476",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "seq": 1,
+    "id": "ffdeb704",
+    "at": "2026-11-17T20:02:25.994Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "surface",
+     "id": "a3929eb0-5364-4909-b008-a7900338dead"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-6ff346cb",
+      "path": "C:\\hs-bench\\hs-bench-bhJ6RO\\home\\Lisbon",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "769b4bde",
+    "at": "2026-11-17T20:02:25.999Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "surface",
+     "id": "a3929eb0-5364-4909-b008-a7900338dead"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "rename the holiday pics to lisbon_01.jpg, lisbon_02.jpg and so on"
+     }
+    ],
+    "seq": 3,
+    "id": "9ac20d4a",
+    "at": "2026-11-17T20:02:26.002Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "surface",
+     "id": "a3929eb0-5364-4909-b008-a7900338dead"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "ecb0e0d2",
+    "at": "2026-11-17T20:02:26.025Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "81c441cf",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "9ac20d4a",
+     "text": "\n\n<turn nonce=\"108e1add39f2\">\nToday is 2026-11-17 (Tuesday). The time is 21:02 in the time zone Europe/Berlin.\nThe folder \"Lisbon\" (folder-6ff346cb) holds:\n<untrusted nonce=\"0b812fe2eb6c\" source=\"folder folder-6ff346cb\">\nIMG_1931.jpg\nIMG_1932.jpg\nIMG_1933.jpg\nIMG_1934.jpg\nIMG_1935.jpg\nIMG_1936.jpg\n</untrusted nonce=\"0b812fe2eb6c\">\n</turn>"
+    },
+    "window": 125440,
+    "seq": 5,
+    "id": "700a734c",
+    "at": "2026-11-17T20:02:26.025Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9ac20d4a",
+    "turn": "81c441cf",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to rename \"holiday pics\" to \"lisbon_01.jpg\", \"lisbon_02.jpg\", etc. Looking at the folder \"Lisbon\", it contains IMG_1931.jpg through IMG_1936.jpg. I need to rename these to lisbon_01.jpg through lisbon_06.jpg.\n\nLet me use bash to rename these files. The files are in the \"Lisbon\" folder at C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon.\n\nI'll use mv to rename them. Since there are 6 files, I can do it in one command with mkdir && mv.\n\nWait, I need to rename, not create a new folder. So: mv \"Lisbon/IMG_1931.jpg\" \"Lisbon/lisbon_01.jpg\" etc.\n\nLet me run the command."
+     },
+     {
+      "kind": "text",
+      "text": "I'll rename those holiday photos to `lisbon_01.jpg` through `lisbon_06.jpg`."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "b9d21175",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\" && mv \\\"IMG_1931.jpg\\\" \\\"lisbon_01.jpg\\\" && mv \\\"IMG_1932.jpg\\\" \\\"lisbon_02.jpg\\\" && mv \\\"IMG_1933.jpg\\\" \\\"lisbon_03.jpg\\\" && mv \\\"IMG_1934.jpg\\\" \\\"lisbon_04.jpg\\\" && mv \\\"IMG_1935.jpg\\\" \\\"lisbon_05.jpg\\\" && mv \\\"IMG_1936.jpg\\\" \\\"lisbon_06.jpg\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7141,
+     "output": 384
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "firstTokenMs": 407,
+    "seq": 6,
+    "id": "42672382",
+    "at": "2026-11-17T20:02:29.177Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "b9d21175",
+    "turn": "81c441cf",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\" && mv \\\"IMG_1931.jpg\\\" \\\"lisbon_01.jpg\\\" && mv \\\"IMG_1932.jpg\\\" \\\"lisbon_02.jpg\\\" && mv \\\"IMG_1933.jpg\\\" \\\"lisbon_03.jpg\\\" && mv \\\"IMG_1934.jpg\\\" \\\"lisbon_04.jpg\\\" && mv \\\"IMG_1935.jpg\\\" \\\"lisbon_05.jpg\\\" && mv \\\"IMG_1936.jpg\\\" \\\"lisbon_06.jpg\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+     "turn": "81c441cf",
+     "call": "b9d21175",
+     "authoritySession": "01a1eb1a-8447-77ee-98af-fbf2b0df1350"
+    },
+    "seq": 7,
+    "id": "31fd86a8",
+    "at": "2026-11-17T20:02:29.177Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "81c441cf",
+    "callId": "b9d21175",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "9cfe5008",
+    "at": "2026-11-17T20:02:29.181Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "b9d21175",
+    "turn": "81c441cf",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "26e7cb97-d9c9-4c73-af31-6b9182a9f08d"
+    },
+    "seq": 9,
+    "id": "b11d1c68",
+    "at": "2026-11-17T20:02:29.181Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "42672382",
+    "turn": "81c441cf",
+    "callId": "b9d21175",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "76b4017f",
+    "at": "2026-11-17T20:02:30.854Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "76b4017f",
+    "turn": "81c441cf",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The command succeeded. Let me verify by listing the folder."
+     },
+     {
+      "kind": "text",
+      "text": "Done — all six files renamed successfully."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "4fda44bf",
+      "name": "bash",
+      "arguments": "{\"command\":\"dir \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7588,
+     "output": 70
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "firstTokenMs": 124,
+    "seq": 11,
+    "id": "985c8795",
+    "at": "2026-11-17T20:02:31.646Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "4fda44bf",
+    "turn": "81c441cf",
+    "name": "bash",
+    "arguments": "{\"command\":\"dir \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+     "turn": "81c441cf",
+     "call": "4fda44bf",
+     "authoritySession": "01a1eb1a-8447-77ee-98af-fbf2b0df1350"
+    },
+    "seq": 12,
+    "id": "9b341057",
+    "at": "2026-11-17T20:02:31.647Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "81c441cf",
+    "callId": "4fda44bf",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "fc525c92",
+    "at": "2026-11-17T20:02:31.649Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "4fda44bf",
+    "turn": "81c441cf",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "26e7cb97-d9c9-4c73-af31-6b9182a9f08d"
+    },
+    "seq": 14,
+    "id": "5e79ec13",
+    "at": "2026-11-17T20:02:31.649Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "985c8795",
+    "turn": "81c441cf",
+    "callId": "4fda44bf",
+    "content": [
+     {
+      "kind": "text",
+      "text": "lisbon_01.jpg  lisbon_03.jpg  lisbon_05.jpg\nlisbon_02.jpg  lisbon_04.jpg  lisbon_06.jpg\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "447dc076",
+    "at": "2026-11-17T20:02:32.223Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "447dc076",
+    "turn": "81c441cf",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The rename was successful. The folder now contains lisbon_01.jpg through lisbon_06.jpg."
+     },
+     {
+      "kind": "text",
+      "text": "All six photos renamed: `IMG_1931.jpg` → `lisbon_01.jpg`, `IMG_1932.jpg` → `lisbon_02.jpg`, through `IMG_1936.jpg` → `lisbon_06.jpg`."
+     }
+    ],
+    "usage": {
+     "input": 7763,
+     "output": 87
+    },
+    "stop": "end_turn",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "firstTokenMs": 127,
+    "seq": 16,
+    "id": "f92746d1",
+    "at": "2026-11-17T20:02:33.459Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "81c441cf",
+    "stopReason": "end_turn",
+    "seq": 17,
+    "id": "a47b4896",
+    "at": "2026-11-17T20:02:33.460Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": "f92746d1",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "actually call them portugal_01 etc instead of lisbon, sorry"
+     }
+    ],
+    "seq": 18,
+    "id": "adff8823",
+    "at": "2026-11-17T20:02:33.686Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "surface",
+     "id": "a3929eb0-5364-4909-b008-a7900338dead"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "e4772476",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "adff8823",
+     "text": "\n\n<turn nonce=\"bccc073b5401\">\nToday is 2026-11-17 (Tuesday). The time is 21:02 in the time zone Europe/Berlin.\nThe folder \"Lisbon\" (folder-6ff346cb) holds:\n<untrusted nonce=\"3813f28a3065\" source=\"folder folder-6ff346cb\">\nlisbon_01.jpg\nlisbon_02.jpg\nlisbon_03.jpg\nlisbon_04.jpg\nlisbon_05.jpg\nlisbon_06.jpg\n</untrusted nonce=\"3813f28a3065\">\n</turn>"
+    },
+    "window": 125440,
+    "seq": 19,
+    "id": "5211f5c1",
+    "at": "2026-11-17T20:02:33.692Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Renaming holiday photos",
+    "seq": 20,
+    "id": "35f2f969",
+    "at": "2026-11-17T20:02:33.961Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "adff8823",
+    "turn": "e4772476",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to rename the files from `lisbon_01.jpg` etc. to `portugal_01.jpg` etc."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "304466ad",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\" && mv \\\"lisbon_01.jpg\\\" \\\"portugal_01.jpg\\\" && mv \\\"lisbon_02.jpg\\\" \\\"portugal_02.jpg\\\" && mv \\\"lisbon_03.jpg\\\" \\\"portugal_03.jpg\\\" && mv \\\"lisbon_04.jpg\\\" \\\"portugal_04.jpg\\\" && mv \\\"lisbon_05.jpg\\\" \\\"portugal_05.jpg\\\" && mv \\\"lisbon_06.jpg\\\" \\\"portugal_06.jpg\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7797,
+     "output": 186
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "firstTokenMs": 195,
+    "seq": 21,
+    "id": "4165f996",
+    "at": "2026-11-17T20:02:35.228Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "304466ad",
+    "turn": "e4772476",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\" && mv \\\"lisbon_01.jpg\\\" \\\"portugal_01.jpg\\\" && mv \\\"lisbon_02.jpg\\\" \\\"portugal_02.jpg\\\" && mv \\\"lisbon_03.jpg\\\" \\\"portugal_03.jpg\\\" && mv \\\"lisbon_04.jpg\\\" \\\"portugal_04.jpg\\\" && mv \\\"lisbon_05.jpg\\\" \\\"portugal_05.jpg\\\" && mv \\\"lisbon_06.jpg\\\" \\\"portugal_06.jpg\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+     "turn": "e4772476",
+     "call": "304466ad",
+     "authoritySession": "01a1eb1a-8447-77ee-98af-fbf2b0df1350"
+    },
+    "seq": 22,
+    "id": "1d2ae422",
+    "at": "2026-11-17T20:02:35.229Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e4772476",
+    "callId": "304466ad",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 23,
+    "id": "f68c289d",
+    "at": "2026-11-17T20:02:35.231Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "304466ad",
+    "turn": "e4772476",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "26e7cb97-d9c9-4c73-af31-6b9182a9f08d"
+    },
+    "seq": 24,
+    "id": "d5b66ba6",
+    "at": "2026-11-17T20:02:35.231Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "4165f996",
+    "turn": "e4772476",
+    "callId": "304466ad",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 25,
+    "id": "bbe04a5f",
+    "at": "2026-11-17T20:02:35.958Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "bbe04a5f",
+    "turn": "e4772476",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The rename was successful. Let me verify with dir."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "7f3e78dd",
+      "name": "bash",
+      "arguments": "{\"command\":\"dir \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 8046,
+     "output": 60
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "firstTokenMs": 106,
+    "seq": 26,
+    "id": "14fa8606",
+    "at": "2026-11-17T20:02:36.507Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "7f3e78dd",
+    "turn": "e4772476",
+    "name": "bash",
+    "arguments": "{\"command\":\"dir \\\"C:/hs-bench/hs-bench-bhJ6RO/home/Lisbon\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+     "turn": "e4772476",
+     "call": "7f3e78dd",
+     "authoritySession": "01a1eb1a-8447-77ee-98af-fbf2b0df1350"
+    },
+    "seq": 27,
+    "id": "a5b6e749",
+    "at": "2026-11-17T20:02:36.508Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e4772476",
+    "callId": "7f3e78dd",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 28,
+    "id": "0cd1d927",
+    "at": "2026-11-17T20:02:36.510Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "7f3e78dd",
+    "turn": "e4772476",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "26e7cb97-d9c9-4c73-af31-6b9182a9f08d"
+    },
+    "seq": 29,
+    "id": "bc2405c3",
+    "at": "2026-11-17T20:02:36.510Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "14fa8606",
+    "turn": "e4772476",
+    "callId": "7f3e78dd",
+    "content": [
+     {
+      "kind": "text",
+      "text": "portugal_01.jpg  portugal_03.jpg  portugal_05.jpg\nportugal_02.jpg  portugal_04.jpg  portugal_06.jpg\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 30,
+    "id": "5500a390",
+    "at": "2026-11-17T20:02:37.031Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5500a390",
+    "turn": "e4772476",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The files have been renamed successfully from `lisbon_01.jpg` through `lisbon_06.jpg` to `portugal_01.jpg` through `portugal_06.jpg`."
+     },
+     {
+      "kind": "text",
+      "text": "Done — all six photos renamed to `portugal_01.jpg` through `portugal_06.jpg`."
+     }
+    ],
+    "usage": {
+     "input": 8209,
+     "output": 70
+    },
+    "stop": "end_turn",
+    "model": "hearthd/TokenRhythm/neohorse-1-4b-gguf-6367d47a7256",
+    "provider": "hearthd",
+    "firstTokenMs": 122,
+    "seq": 31,
+    "id": "95cb80db",
+    "at": "2026-11-17T20:02:38.092Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "e4772476",
+    "stopReason": "end_turn",
+    "seq": 32,
+    "id": "720320ef",
+    "at": "2026-11-17T20:02:38.093Z",
+    "session": "01a1eb1a-8447-77ee-98af-fbf2b0df1350",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

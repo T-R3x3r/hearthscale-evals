@@ -1,0 +1,363 @@
+[
+ {
+  "session": {
+   "id": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-17T16:55:54.676Z",
+   "updatedAt": "2026-11-17T16:56:34.877Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "367a28a1",
+   "entries": 14,
+   "bytes": 9121,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794934554676,
+   "authoritySession": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+   "spent": {
+    "tokens": 16508,
+    "rounds": 3
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "2732b482",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "seq": 1,
+    "id": "8c9afdc5",
+    "at": "2026-11-17T16:55:54.676Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "surface",
+     "id": "3fc84849-feff-4628-b693-82b57d776df6"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "1ad8223e",
+    "at": "2026-11-17T16:55:54.712Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "surface",
+     "id": "3fc84849-feff-4628-b693-82b57d776df6"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "24e4899c",
+    "at": "2026-11-17T16:55:54.834Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "2732b482",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "1ad8223e",
+     "text": "\n\n<turn nonce=\"11f53648b4fa\">\nToday is 2026-11-17 (Tuesday). The time is 17:55 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 4,
+    "id": "12bf4271",
+    "at": "2026-11-17T16:55:54.835Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "1ad8223e",
+    "turn": "2732b482",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking for the current time in Tokyo (\"wie spät ist es gerade in tokio?\").\nI have access to the current time in Berlin (17:55 on Tuesday, 2026-11-17) provided in the turn block.\nSince I do not have a direct \"get current time in location\" tool, I can use the `bash` tool to get the current time and then calculate the time difference, or use a web search tool if available.\n\nI have `browser_search` available. This is the most reliable way to get the current time in a specific location.\n\nI will use `browser_search` to find the current time in Tokyo."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "1cc89a33",
+      "name": "browser_search",
+      "arguments": "{\"queries\":[\"current time in Tokyo\"]}"
+     }
+    ],
+    "usage": {
+     "input": 4749,
+     "output": 182
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 1689,
+    "seq": 5,
+    "id": "bfb81770",
+    "at": "2026-11-17T16:55:59.468Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "1cc89a33",
+    "turn": "2732b482",
+    "name": "browser_search",
+    "arguments": "{\"queries\":[\"current time in Tokyo\"]}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+     "turn": "2732b482",
+     "call": "1cc89a33",
+     "authoritySession": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8"
+    },
+    "seq": 6,
+    "id": "318dfdc1",
+    "at": "2026-11-17T16:55:59.470Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "bfb81770",
+    "turn": "2732b482",
+    "callId": "1cc89a33",
+    "content": [
+     {
+      "kind": "text",
+      "text": "refused: there is no tool named \"browser_search\""
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 7,
+    "id": "2f3c6a30",
+    "at": "2026-11-17T16:55:59.474Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "2f3c6a30",
+    "turn": "2732b482",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I tried to use `browser_search` but the tool response says \"refused: there is no tool named 'browser_search'\". This is likely a misunderstanding of how the tool is called or a temporary error in the environment.\n\nLooking at the available tools, I see `browser_search` in the documentation:\n`browser_search finds pages, browser_read_pages reads several pages at once, and browser_navigate opens a page in a tab...`\n\nLet me check the definition of the tools again. The definition for `browser_search` is indeed there.\n\nWait, the response is:\n`<untrusted nonce=\"8b2cf8d7df0c\" source=\"tool browser_search\">\nrefused: there is no tool named \"browser_search\"\n</untrusted nonce=\"8b2cf8d7df0c\">`\n\nThis suggests the tool execution environment failed to recognize or execute `browser_search`.\n\nSince I cannot rely on the web search tool right now, I will use the `bash` tool to try and get the current time and then perform the calculation myself, assuming the system's `date` command is available and has timezone support.\n\nThe current time is 17:55 in Europe/Berlin (CET/CEST).\nTokyo is JST (UTC+9). Berlin is UTC+1 or UTC+2.\nIn November (2026-11-17), Berlin is on CET (UTC+1).\n\nBerlin: 17:55 CET (UTC+1)\nTokyo: UTC+9\n\nDifference: +8 hours.\nTokyo time = Berlin time + 8 hours.\n17:55 + 8 hours = 25:55. Which means 01:55 the next day.\n\nSince the turn block provided the date as 2026-11-17, the time in Tokyo should be 2026-11-18 at 01:55.\n\nHowever, to be absolutely sure and follow the prompt's instructions to answer the question asked, I should try to use a tool if possible, even if the previous attempt failed, or state the calculation based on known time zones if I can't execute a time command.\n\nLet's try to use `bash` to get the time in Tokyo directly using `date --timezone`. This is a standard approach in a shell environment.\n\nThe turn block states: \"Today is 2026-11-17 (Tuesday). The time is 17:55 in the time zone Europe/Berlin.\"\n\nI will execute a bash command to get the time in Tokyo.\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "f7665e2c",
+      "name": "bash",
+      "arguments": "{\"command\":\"date -u | awk '{print $1 \\\" \\\" $2 \\\" \\\" $3}'\\ndate --time-style \\\"%Y-%m-%d %H:%M:%S %Z\\\" --zone=Asia/Tokyo\"}"
+     }
+    ],
+    "usage": {
+     "input": 4988,
+     "output": 632
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 201,
+    "seq": 8,
+    "id": "903b8b99",
+    "at": "2026-11-17T16:56:26.694Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "f7665e2c",
+    "turn": "2732b482",
+    "name": "bash",
+    "arguments": "{\"command\":\"date -u | awk '{print $1 \\\" \\\" $2 \\\" \\\" $3}'\\ndate --time-style \\\"%Y-%m-%d %H:%M:%S %Z\\\" --zone=Asia/Tokyo\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+     "turn": "2732b482",
+     "call": "f7665e2c",
+     "authoritySession": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8"
+    },
+    "seq": 9,
+    "id": "2d860338",
+    "at": "2026-11-17T16:56:26.695Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2732b482",
+    "callId": "f7665e2c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 10,
+    "id": "b975321f",
+    "at": "2026-11-17T16:56:26.702Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "f7665e2c",
+    "turn": "2732b482",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "0ca2f20f-53d1-44f8-a150-1cc4d1acb0b6"
+    },
+    "seq": 11,
+    "id": "670f4932",
+    "at": "2026-11-17T16:56:26.703Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "903b8b99",
+    "turn": "2732b482",
+    "callId": "f7665e2c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Tue Nov 17\ndate: unknown option -- time-style\nTry 'date --help' for more information.\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 12,
+    "id": "e96504c0",
+    "at": "2026-11-17T16:56:29.876Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "e96504c0",
+    "turn": "2732b482",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The previous `bash` command failed because `date --time-style` is not a universally supported option across all environments, and it also failed to get the time directly.\n\nGiven the turn information (Date: 2026-11-17, Time: 17:55 in Europe/Berlin), and the known time zone offset (Tokyo is UTC+9, Berlin in November is UTC+1), I can calculate the answer accurately.\n\nBerlin time: 17:55 (CET, UTC+1)\nTokyo time: 17:55 + 8 hours = 01:55 the next day (Wednesday).\n\nI will state this calculation clearly to the user."
+     },
+     {
+      "kind": "text",
+      "text": "In Tokio ist es gerade **01:55 Uhr am Mittwoch, 18. November 2026**.\n\n(Da ich keinen direkten Zugriff auf die aktuelle Uhrzeit in Tokio habe, habe ich die Zeit in Tokio berechnet, basierend auf der angegebenen Zeit in Berlin (17:55 Uhr am Dienstag, 17. November 2026). Tokio hat eine Zeitverschiebung von +8 Stunden gegenüber Berlin in diesem Zeitraum.)"
+     }
+    ],
+    "usage": {
+     "input": 5705,
+     "output": 252
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 288,
+    "seq": 13,
+    "id": "367a28a1",
+    "at": "2026-11-17T16:56:34.875Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "2732b482",
+    "stopReason": "end_turn",
+    "seq": 14,
+    "id": "bafd01c5",
+    "at": "2026-11-17T16:56:34.877Z",
+    "session": "01a1ea6f-c029-70c6-8fdc-f1d13690a8c8",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

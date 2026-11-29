@@ -1,0 +1,578 @@
+[
+ {
+  "session": {
+   "id": "01a1eaf6-2440-7791-833a-4b37b2788874",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "Tokio Uhrzeit",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-17T19:22:42.115Z",
+   "updatedAt": "2026-11-17T19:22:50.776Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "8931ad40",
+   "entries": 25,
+   "bytes": 13437,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794943362115,
+   "authoritySession": "01a1eaf6-2440-7791-833a-4b37b2788874",
+   "spent": {
+    "tokens": 31270,
+    "rounds": 4
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "ceeddc10",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "seq": 1,
+    "id": "7d0c5e9f",
+    "at": "2026-11-17T19:22:42.115Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "surface",
+     "id": "dd3652c9-d6a9-4266-bbf8-85e260476555"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "1b263453",
+    "at": "2026-11-17T19:22:42.119Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "surface",
+     "id": "dd3652c9-d6a9-4266-bbf8-85e260476555"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "5d97f5c3",
+    "at": "2026-11-17T19:22:42.138Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "ceeddc10",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "1b263453",
+     "text": "\n\n<turn nonce=\"076e479e82aa\">\nToday is 2026-11-17 (Tuesday). The time is 20:22 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 109056,
+    "seq": 4,
+    "id": "9baf952c",
+    "at": "2026-11-17T19:22:42.138Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "1b263453",
+    "turn": "ceeddc10",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking what time it is in Tokyo right now. I need to get the current time for Tokyo time zone. I can use the exec tool to run a JavaScript program that calculates the time difference or I can use a web search tool. Let me check what tools I have available for getting the time.\n\nActually, I can use the exec tool to run a JavaScript program that calculates the time. Or I could use tool_search to find a time-related tool. Let me think about this - I need to get the current UTC time and then calculate the offset for Tokyo time zone.\n\nActually, the simplest approach would be to use exec to run a JavaScript program that gets the current time and converts it to Tokyo time. But I don't know if there's a direct time tool available.\n\nLet me use exec to run a quick JavaScript program that calculates the time difference. I'll need to get the current UTC time and add the appropriate offset for Tokyo (UTC+9).\n\nActually, a simpler approach is to use tool_search to see if there are any time-related tools available, or I can just use exec to calculate the time.\n\nLet me just use exec to calculate the Tokyo time. The offset for Tokyo is UTC+9. I'll"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "9c21b081",
+      "name": "exec",
+      "arguments": "{\"code\":\"const now = new Date();\\nconst tokyoOffset = 9; // Tokyo is UTC+9\\nconst tokyoTime = new Date(now.getTime() + tokyoOffset * 60 * 60 * 1000);\\nconst hours = tokyoTime.getHours();\\nconst minutes = tokyoTime.getMinutes();\\nconst ampm = hours >= 12 ? 'PM' : 'AM';\\nconst displayHours = hours % 12 || 12;\\nconst displayMinutes = minutes < 10 ? '0' + minutes : minutes;\\nconst timeString = `${displayHours}:${displayMinutes} ${ampm}`;\\nconsole.log(timeString);\"}"
+     }
+    ],
+    "usage": {
+     "input": 6952,
+     "output": 432
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 341,
+    "seq": 5,
+    "id": "dd0a15a5",
+    "at": "2026-11-17T19:22:45.571Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "9c21b081",
+    "turn": "ceeddc10",
+    "name": "exec",
+    "arguments": "{\"code\":\"const now = new Date();\\nconst tokyoOffset = 9; // Tokyo is UTC+9\\nconst tokyoTime = new Date(now.getTime() + tokyoOffset * 60 * 60 * 1000);\\nconst hours = tokyoTime.getHours();\\nconst minutes = tokyoTime.getMinutes();\\nconst ampm = hours >= 12 ? 'PM' : 'AM';\\nconst displayHours = hours % 12 || 12;\\nconst displayMinutes = minutes < 10 ? '0' + minutes : minutes;\\nconst timeString = `${displayHours}:${displayMinutes} ${ampm}`;\\nconsole.log(timeString);\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+     "turn": "ceeddc10",
+     "call": "9c21b081",
+     "authoritySession": "01a1eaf6-2440-7791-833a-4b37b2788874"
+    },
+    "seq": 6,
+    "id": "35b345e1",
+    "at": "2026-11-17T19:22:45.572Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "ceeddc10",
+    "callId": "9c21b081",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "63654ad4",
+    "at": "2026-11-17T19:22:45.574Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "9c21b081",
+    "turn": "ceeddc10",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "c3767c6d-e6bd-436d-9dc5-ed567134d098"
+    },
+    "seq": 8,
+    "id": "aec2264d",
+    "at": "2026-11-17T19:22:45.575Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "cell.ended",
+    "cell": 1,
+    "callId": "9c21b081",
+    "outcome": "failed",
+    "error": "ReferenceError: console is not defined (at hearthscale:program:10:1)",
+    "output": "",
+    "seq": 9,
+    "id": "cad143aa",
+    "at": "2026-11-17T19:22:45.586Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "dd0a15a5",
+    "turn": "ceeddc10",
+    "callId": "9c21b081",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Program failed after 0.0 s: ReferenceError: console is not defined (at hearthscale:program:10:1)."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "fbb32ffc",
+    "at": "2026-11-17T19:22:45.611Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "fbb32ffc",
+    "turn": "ceeddc10",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The console is not available in exec. Let me try a different approach - I'll write the output to a variable or use a different method."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "af3d3d69",
+      "name": "exec",
+      "arguments": "{\"code\":\"const now = new Date();\\nconst tokyoOffset = 9; // Tokyo is UTC+9\\nconst tokyoTime = new Date(now.getTime() + tokyoOffset * 60 * 60 * 1000);\\nconst hours = tokyoTime.getHours();\\nconst minutes = tokyoTime.getMinutes();\\nconst ampm = hours >= 12 ? 'PM' : 'AM';\\nconst displayHours = hours % 12 || 12;\\nconst displayMinutes = minutes < 10 ? '0' + minutes : minutes;\\nconst timeString = `${displayHours}:${displayMinutes} ${ampm}`;\\nprocess.stdout.write(timeString + '\\\\n');\"}"
+     }
+    ],
+    "usage": {
+     "input": 7471,
+     "output": 210
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 96,
+    "seq": 11,
+    "id": "4357344e",
+    "at": "2026-11-17T19:22:47.198Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "af3d3d69",
+    "turn": "ceeddc10",
+    "name": "exec",
+    "arguments": "{\"code\":\"const now = new Date();\\nconst tokyoOffset = 9; // Tokyo is UTC+9\\nconst tokyoTime = new Date(now.getTime() + tokyoOffset * 60 * 60 * 1000);\\nconst hours = tokyoTime.getHours();\\nconst minutes = tokyoTime.getMinutes();\\nconst ampm = hours >= 12 ? 'PM' : 'AM';\\nconst displayHours = hours % 12 || 12;\\nconst displayMinutes = minutes < 10 ? '0' + minutes : minutes;\\nconst timeString = `${displayHours}:${displayMinutes} ${ampm}`;\\nprocess.stdout.write(timeString + '\\\\n');\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+     "turn": "ceeddc10",
+     "call": "af3d3d69",
+     "authoritySession": "01a1eaf6-2440-7791-833a-4b37b2788874"
+    },
+    "seq": 12,
+    "id": "6fcd1bb4",
+    "at": "2026-11-17T19:22:47.199Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "ceeddc10",
+    "callId": "af3d3d69",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "d20883d6",
+    "at": "2026-11-17T19:22:47.200Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "af3d3d69",
+    "turn": "ceeddc10",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "c3767c6d-e6bd-436d-9dc5-ed567134d098"
+    },
+    "seq": 14,
+    "id": "f831966e",
+    "at": "2026-11-17T19:22:47.201Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "cell.ended",
+    "cell": 2,
+    "callId": "af3d3d69",
+    "outcome": "failed",
+    "error": "ReferenceError: process is not defined (at hearthscale:program:10:1)",
+    "output": "",
+    "seq": 15,
+    "id": "63d11d40",
+    "at": "2026-11-17T19:22:47.211Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "4357344e",
+    "turn": "ceeddc10",
+    "callId": "af3d3d69",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Program failed after 0.0 s: ReferenceError: process is not defined (at hearthscale:program:10:1)."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 16,
+    "id": "e91a68f8",
+    "at": "2026-11-17T19:22:47.227Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "e91a68f8",
+    "turn": "ceeddc10",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Both console and process are not available. Let me try to return the result from the tool directly by using text() function or just output it in a different way. Let me try using text()."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "baf3aa62",
+      "name": "exec",
+      "arguments": "{\"code\":\"const now = new Date();\\nconst tokyoOffset = 9; // Tokyo is UTC+9\\nconst tokyoTime = new Date(now.getTime() + tokyoOffset * 60 * 60 * 1000);\\nconst hours = tokyoTime.getHours();\\nconst minutes = tokyoTime.getMinutes();\\nconst ampm = hours >= 12 ? 'PM' : 'AM';\\nconst displayHours = hours % 12 || 12;\\nconst displayMinutes = minutes < 10 ? '0' + minutes : minutes;\\nconst timeString = `${displayHours}:${displayMinutes} ${ampm}`;\\nconst result = { time: timeString, date: tokyoTime.toDateString() };\\ntext(result);\"}"
+     }
+    ],
+    "usage": {
+     "input": 7766,
+     "output": 234
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 76,
+    "seq": 17,
+    "id": "532779da",
+    "at": "2026-11-17T19:22:49.027Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "baf3aa62",
+    "turn": "ceeddc10",
+    "name": "exec",
+    "arguments": "{\"code\":\"const now = new Date();\\nconst tokyoOffset = 9; // Tokyo is UTC+9\\nconst tokyoTime = new Date(now.getTime() + tokyoOffset * 60 * 60 * 1000);\\nconst hours = tokyoTime.getHours();\\nconst minutes = tokyoTime.getMinutes();\\nconst ampm = hours >= 12 ? 'PM' : 'AM';\\nconst displayHours = hours % 12 || 12;\\nconst displayMinutes = minutes < 10 ? '0' + minutes : minutes;\\nconst timeString = `${displayHours}:${displayMinutes} ${ampm}`;\\nconst result = { time: timeString, date: tokyoTime.toDateString() };\\ntext(result);\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+     "turn": "ceeddc10",
+     "call": "baf3aa62",
+     "authoritySession": "01a1eaf6-2440-7791-833a-4b37b2788874"
+    },
+    "seq": 18,
+    "id": "c2965665",
+    "at": "2026-11-17T19:22:49.028Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "ceeddc10",
+    "callId": "baf3aa62",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 19,
+    "id": "ce3ba843",
+    "at": "2026-11-17T19:22:49.030Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "baf3aa62",
+    "turn": "ceeddc10",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "c3767c6d-e6bd-436d-9dc5-ed567134d098"
+    },
+    "seq": 20,
+    "id": "f54626aa",
+    "at": "2026-11-17T19:22:49.031Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "cell.ended",
+    "cell": 3,
+    "callId": "baf3aa62",
+    "outcome": "finished",
+    "output": "{\n  \"time\": \"5:22 AM\",\n  \"date\": \"Wed Nov 18 2026\"\n}",
+    "seq": 21,
+    "id": "fd6babbd",
+    "at": "2026-11-17T19:22:49.050Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "532779da",
+    "turn": "ceeddc10",
+    "callId": "baf3aa62",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Program finished in 0.0 s.\n{\n  \"time\": \"5:22 AM\",\n  \"date\": \"Wed Nov 18 2026\"\n}"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 22,
+    "id": "414e3414",
+    "at": "2026-11-17T19:22:49.081Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "414e3414",
+    "turn": "ceeddc10",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I got the result. Tokyo time is 5:22 AM on Wednesday, November 18, 2026. Now I need to respond to the user in a simple, direct way as per the instructions.\n\nThe person is asking in German, so I should respond in German. The answer should be short and direct - just a few sentences."
+     },
+     {
+      "kind": "text",
+      "text": "In Tokio sind es gerade 05:22 Uhr morgens am Mittwoch, den 18. November 2026."
+     }
+    ],
+    "usage": {
+     "input": 8098,
+     "output": 107
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 87,
+    "seq": 23,
+    "id": "8931ad40",
+    "at": "2026-11-17T19:22:50.483Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "ceeddc10",
+    "stopReason": "end_turn",
+    "seq": 24,
+    "id": "9b2e181c",
+    "at": "2026-11-17T19:22:50.484Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Tokio Uhrzeit",
+    "seq": 25,
+    "id": "772fe7b5",
+    "at": "2026-11-17T19:22:50.776Z",
+    "session": "01a1eaf6-2440-7791-833a-4b37b2788874",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

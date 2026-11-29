@@ -1,0 +1,706 @@
+[
+ {
+  "session": {
+   "id": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-11T16:07:01.097Z",
+   "updatedAt": "2026-11-11T16:07:12.248Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "1e93a0a9",
+   "entries": 28,
+   "bytes": 13125,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794413221097,
+   "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+   "spent": {
+    "tokens": 53489,
+    "rounds": 5
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "38bfe455",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "seq": 1,
+    "id": "8f1b95f5",
+    "at": "2026-11-11T16:07:01.097Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "surface",
+     "id": "e6239824-f9fb-4114-83e1-8e8cb7ccc3d0"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "ec8a2342",
+    "at": "2026-11-11T16:07:01.100Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "surface",
+     "id": "e6239824-f9fb-4114-83e1-8e8cb7ccc3d0"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "b777e8f0",
+    "at": "2026-11-11T16:07:01.117Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "38bfe455",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "ec8a2342",
+     "text": "\n\n<turn nonce=\"0750ccb26a54\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "bf5f1c51",
+    "at": "2026-11-11T16:07:01.117Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ec8a2342",
+    "turn": "38bfe455",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking what time it is in Tokyo right now, but I don't have direct access to real-time clocks or time zone information. I should use the tool_search or browser_search to find out the current time in Tokyo.\n\nI'll use browser_search to search for the current time in Tokyo, or I could use exec with a JavaScript program that checks the time. Let me try browser_search first to see if there's a way to get this information.\n\nActually, I realize I don't have direct access to time APIs. The best approach would be to use browser_search to search for \"current time in Tokyo\" or I could ask the user what information they need and explain my limitations.\n\nLet me try browser_search first to see if I can find a reliable time source."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8ef54d32",
+      "name": "bash",
+      "arguments": "{\"command\":\"curl -s \\\"https://timeapi.io/api/Time/Local/tokyo.json\\\" | python3 -m json.tool 2>/dev/null || curl -s \\\"https://worldtimeapi.org/api/timezone/Asia/Tokyo\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10378,
+     "output": 239
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 282,
+    "seq": 5,
+    "id": "81b15bb3",
+    "at": "2026-11-11T16:07:03.200Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8ef54d32",
+    "turn": "38bfe455",
+    "name": "bash",
+    "arguments": "{\"command\":\"curl -s \\\"https://timeapi.io/api/Time/Local/tokyo.json\\\" | python3 -m json.tool 2>/dev/null || curl -s \\\"https://worldtimeapi.org/api/timezone/Asia/Tokyo\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+     "turn": "38bfe455",
+     "call": "8ef54d32",
+     "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760"
+    },
+    "seq": 6,
+    "id": "bb4bfac9",
+    "at": "2026-11-11T16:07:03.200Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "38bfe455",
+    "callId": "8ef54d32",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "df93d9d4",
+    "at": "2026-11-11T16:07:03.207Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8ef54d32",
+    "turn": "38bfe455",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "add4bc7b-2df6-4561-be06-e411f6872aec"
+    },
+    "seq": 8,
+    "id": "59b868f1",
+    "at": "2026-11-11T16:07:03.207Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "81b15bb3",
+    "turn": "38bfe455",
+    "callId": "8ef54d32",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 35."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 9,
+    "id": "3cbd8578",
+    "at": "2026-11-11T16:07:06.557Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "3cbd8578",
+    "turn": "38bfe455",
+    "parts": [],
+    "toolCalls": [
+     {
+      "id": "f0b49386",
+      "name": "bash",
+      "arguments": "{\"command\":\"curl -s \\\"https://worldtimeapi.org/api/timezone/Asia/Tokyo\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10477,
+     "output": 46
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 412,
+    "seq": 10,
+    "id": "bc151d4e",
+    "at": "2026-11-11T16:07:07.255Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "f0b49386",
+    "turn": "38bfe455",
+    "name": "bash",
+    "arguments": "{\"command\":\"curl -s \\\"https://worldtimeapi.org/api/timezone/Asia/Tokyo\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+     "turn": "38bfe455",
+     "call": "f0b49386",
+     "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760"
+    },
+    "seq": 11,
+    "id": "9977fa38",
+    "at": "2026-11-11T16:07:07.256Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "38bfe455",
+    "callId": "f0b49386",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "af8a71cb",
+    "at": "2026-11-11T16:07:07.261Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "f0b49386",
+    "turn": "38bfe455",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "add4bc7b-2df6-4561-be06-e411f6872aec"
+    },
+    "seq": 13,
+    "id": "a800a2c4",
+    "at": "2026-11-11T16:07:07.262Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "bc151d4e",
+    "turn": "38bfe455",
+    "callId": "f0b49386",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 35."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 14,
+    "id": "007d9066",
+    "at": "2026-11-11T16:07:07.856Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "007d9066",
+    "turn": "38bfe455",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to check the current time in Tokyo. Let me try a different approach using a web search or another time API."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "809e8e79",
+      "name": "bash",
+      "arguments": "{\"command\":\"curl -s \\\"https://api.timeanddate.org/time/current/zone/Asia/Tokyo\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10544,
+     "output": 74
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 125,
+    "seq": 15,
+    "id": "48d8da12",
+    "at": "2026-11-11T16:07:08.528Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "809e8e79",
+    "turn": "38bfe455",
+    "name": "bash",
+    "arguments": "{\"command\":\"curl -s \\\"https://api.timeanddate.org/time/current/zone/Asia/Tokyo\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+     "turn": "38bfe455",
+     "call": "809e8e79",
+     "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760"
+    },
+    "seq": 16,
+    "id": "aae124dc",
+    "at": "2026-11-11T16:07:08.529Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "38bfe455",
+    "callId": "809e8e79",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "b6483a26",
+    "at": "2026-11-11T16:07:08.535Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "809e8e79",
+    "turn": "38bfe455",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "add4bc7b-2df6-4561-be06-e411f6872aec"
+    },
+    "seq": 18,
+    "id": "1a1db3d4",
+    "at": "2026-11-11T16:07:08.535Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "48d8da12",
+    "turn": "38bfe455",
+    "callId": "809e8e79",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 7."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 19,
+    "id": "591df734",
+    "at": "2026-11-11T16:07:09.048Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "591df734",
+    "turn": "38bfe455",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The network access seems to be limited or restricted. I should ask the person to help me with this or try a different approach. Since I know Tokyo is 9 hours ahead of Berlin (Europe/Berlin), I can calculate it:\n\nCurrent time in Berlin: 2026-11-11 (Wednesday) - but I don't know the exact time in Berlin.\n\nLet me ask the person for the current time in Berlin so I can calculate Tokyo's time.\n\nActually, wait - I should just ask the person directly since I need a fact they know."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "64ffed3f",
+      "name": "ask",
+      "arguments": "{\"question\":\"What is the current time in Berlin so I can calculate Tokyo's time (Tokyo is 9 hours ahead)?\",\"choices\":[\"I don't know\", \"Around 10-11 AM\", \"Around 2-3 PM\", \"Around 6-7 PM\"]}"
+     }
+    ],
+    "usage": {
+     "input": 10612,
+     "output": 214
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 117,
+    "seq": 20,
+    "id": "57225b84",
+    "at": "2026-11-11T16:07:10.789Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "64ffed3f",
+    "turn": "38bfe455",
+    "name": "ask",
+    "arguments": "{\"question\":\"What is the current time in Berlin so I can calculate Tokyo's time (Tokyo is 9 hours ahead)?\",\"choices\":[\"I don't know\", \"Around 10-11 AM\", \"Around 2-3 PM\", \"Around 6-7 PM\"]}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+     "turn": "38bfe455",
+     "call": "64ffed3f",
+     "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760"
+    },
+    "seq": 21,
+    "id": "1b036923",
+    "at": "2026-11-11T16:07:10.789Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "38bfe455",
+    "callId": "64ffed3f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "e23981a6",
+    "at": "2026-11-11T16:07:10.791Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "64ffed3f",
+    "turn": "38bfe455",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "add4bc7b-2df6-4561-be06-e411f6872aec"
+    },
+    "seq": 23,
+    "id": "a0764638",
+    "at": "2026-11-11T16:07:10.791Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "ask.opened",
+    "ask": {
+     "id": "dea319a5-bf05-41d1-92ed-f4762ff1e3fb",
+     "kind": "question",
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+     "authoritySession": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+     "turn": "38bfe455",
+     "callId": "64ffed3f",
+     "facts": {
+      "question": "What is the current time in Berlin so I can calculate Tokyo's time (Tokyo is 9 hours ahead)?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "label": "I don't know"
+      },
+      {
+       "id": "2",
+       "label": "Around 10-11 AM"
+      },
+      {
+       "id": "3",
+       "label": "Around 2-3 PM"
+      },
+      {
+       "id": "4",
+       "label": "Around 6-7 PM"
+      }
+     ],
+     "openedAt": "2026-11-11T16:07:10.792Z"
+    },
+    "seq": 24,
+    "id": "03bc4118",
+    "at": "2026-11-11T16:07:10.792Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "ask.closed",
+    "ask": "dea319a5-bf05-41d1-92ed-f4762ff1e3fb",
+    "outcome": "answered",
+    "answeredBy": {
+     "kind": "surface",
+     "id": "e6239824-f9fb-4114-83e1-8e8cb7ccc3d0"
+    },
+    "option": "1",
+    "allow": true,
+    "seq": 25,
+    "id": "f04147a3",
+    "at": "2026-11-11T16:07:10.812Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "surface",
+     "id": "e6239824-f9fb-4114-83e1-8e8cb7ccc3d0"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "57225b84",
+    "turn": "38bfe455",
+    "callId": "64ffed3f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "The person chose: I don't know"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 26,
+    "id": "21bca417",
+    "at": "2026-11-11T16:07:10.813Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "21bca417",
+    "turn": "38bfe455",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I know from the turn block that today is 2026-11-11 (Wednesday) in Europe/Berlin. Tokyo is 9 hours ahead of Berlin, so if it's any time in Berlin today, it would be 9 hours later in Tokyo.\n\nHowever, I don't know the exact time in Berlin right now, so I can't give an exact time for Tokyo. Let me try to get the current time."
+     },
+     {
+      "kind": "text",
+      "text": "I can see today is 2026-11-11 (Wednesday) in Berlin. Tokyo is 9 hours ahead of Berlin.\n\nWithout knowing the exact current time in Berlin, I can't give you the precise time in Tokyo. If you tell me what time it is in Berlin right now, I can calculate Tokyo's time for you (just add 9 hours)."
+     }
+    ],
+    "usage": {
+     "input": 10728,
+     "output": 177
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 123,
+    "seq": 27,
+    "id": "1e93a0a9",
+    "at": "2026-11-11T16:07:12.247Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "38bfe455",
+    "stopReason": "end_turn",
+    "seq": 28,
+    "id": "a6bdc4af",
+    "at": "2026-11-11T16:07:12.248Z",
+    "session": "01a1cb5c-d4e6-72d1-aa53-92beb504b760",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

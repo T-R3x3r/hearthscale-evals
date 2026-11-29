@@ -1,0 +1,279 @@
+[
+ {
+  "session": {
+   "id": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie viel platz hab ich noch auf der festplatte?",
+   "createdAt": "2026-11-17T20:39:05.657Z",
+   "updatedAt": "2026-11-17T20:39:10.225Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "aefc7834",
+   "entries": 11,
+   "bytes": 4935,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794947945657,
+   "authoritySession": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+   "spent": {
+    "tokens": 10734,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "01a0b419",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "seq": 1,
+    "id": "9a0f6933",
+    "at": "2026-11-17T20:39:05.657Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "surface",
+     "id": "b5429cdc-565e-47ee-bce2-843b15ed52d8"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie viel platz hab ich noch auf der festplatte?"
+     }
+    ],
+    "seq": 2,
+    "id": "d8da8513",
+    "at": "2026-11-17T20:39:05.660Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "surface",
+     "id": "b5429cdc-565e-47ee-bce2-843b15ed52d8"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "e2d71572",
+    "at": "2026-11-17T20:39:05.681Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "01a0b419",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "d8da8513",
+     "text": "\n\n<turn nonce=\"f8910e57ab78\">\nToday is 2026-11-17 (Tuesday). The time is 21:39 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 122368,
+    "seq": 4,
+    "id": "487e5315",
+    "at": "2026-11-17T20:39:05.682Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d8da8513",
+    "turn": "01a0b419",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking about how much free space they have on their hard drive. This is a system-level question that requires running a command to check disk usage. I should use bash to run a command that shows available disk space.\n\nOn Linux systems, I can use `df -h` to show disk usage in human-readable format, or `du -sh` for a specific path. Let me check the disk usage."
+     },
+     {
+      "kind": "text",
+      "text": "Ich kann dir die freie Speicherplatzmenge auf deiner Festplatte anzeigen. Lass mich das prüfen:"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "76e794bf",
+      "name": "bash",
+      "arguments": "{\"command\":\"df -h /\"}"
+     }
+    ],
+    "usage": {
+     "input": 5118,
+     "output": 138
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 1041,
+    "seq": 5,
+    "id": "41d2bde8",
+    "at": "2026-11-17T20:39:07.706Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "76e794bf",
+    "turn": "01a0b419",
+    "name": "bash",
+    "arguments": "{\"command\":\"df -h /\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+     "turn": "01a0b419",
+     "call": "76e794bf",
+     "authoritySession": "01a1eb3c-14b6-722a-aca3-5feef830faa2"
+    },
+    "seq": 6,
+    "id": "b4799b3e",
+    "at": "2026-11-17T20:39:07.707Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "01a0b419",
+    "callId": "76e794bf",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "47512b46",
+    "at": "2026-11-17T20:39:07.708Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "76e794bf",
+    "turn": "01a0b419",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "d6ce8711-d7c5-4f8f-b083-7b7f1588000d"
+    },
+    "seq": 8,
+    "id": "a8c98814",
+    "at": "2026-11-17T20:39:07.709Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "41d2bde8",
+    "turn": "01a0b419",
+    "callId": "76e794bf",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Filesystem                                                         Size  Used Avail Use% Mounted on\nE:/Coding_Projects/Hearthscale/apps/platform/target/release/shell  1.9T 1012G  852G  55% /\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "cdbd5203",
+    "at": "2026-11-17T20:39:09.025Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "cdbd5203",
+    "turn": "01a0b419",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Die Ausgabe zeigt, dass auf dem Root-Dateisystem (E:/Coding_Projects/Hearthscale/apps/platform/target/release/shell) 852GB verfügbar sind, von insgesamt 1.9TB. Das entspricht 55% Auslastung.\n\nIch sollte dem Nutzer diese Information klar und verständlich in deutscher Sprache geben."
+     },
+     {
+      "kind": "text",
+      "text": "Du hast noch **852 GB** freien Speicherplatz auf deiner Festplatte. Von den insgesamt 1,9 TB sind noch etwa 55% ungenutzt."
+     }
+    ],
+    "usage": {
+     "input": 5368,
+     "output": 110
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 86,
+    "seq": 10,
+    "id": "aefc7834",
+    "at": "2026-11-17T20:39:10.224Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "01a0b419",
+    "stopReason": "end_turn",
+    "seq": 11,
+    "id": "3299c324",
+    "at": "2026-11-17T20:39:10.225Z",
+    "session": "01a1eb3c-14b6-722a-aca3-5feef830faa2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

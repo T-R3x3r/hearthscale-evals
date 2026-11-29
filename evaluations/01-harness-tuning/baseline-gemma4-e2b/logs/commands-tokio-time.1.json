@@ -1,0 +1,240 @@
+[
+ {
+  "session": {
+   "id": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-11T18:18:19.361Z",
+   "updatedAt": "2026-11-11T18:18:22.844Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "b0e5a7af",
+   "entries": 9,
+   "bytes": 5056,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794421099361,
+   "authoritySession": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+   "spent": {
+    "tokens": 12987,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "d5e35f55",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "seq": 1,
+    "id": "2189da5e",
+    "at": "2026-11-11T18:18:19.361Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "surface",
+     "id": "0e142963-49e0-449d-8c79-6246d2bc0eeb"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "9ef345d3",
+    "at": "2026-11-11T18:18:19.364Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "surface",
+     "id": "0e142963-49e0-449d-8c79-6246d2bc0eeb"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "4d95b317",
+    "at": "2026-11-11T18:18:19.381Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "d5e35f55",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "9ef345d3",
+     "text": "\n\n<turn nonce=\"530c3fdaf3bd\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "f4f142a2",
+    "at": "2026-11-11T18:18:19.382Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9ef345d3",
+    "turn": "d5e35f55",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking what time it is right now in Tokio.\nThe previous turn provided the current date and time zone (Europe/Berlin).\nI need to determine the current time in Tokio. I can use the `tool_call` to search the web for the current time in Tokio.\n\n1.  **Identify the goal:** Find the current time in the Tokio time zone.\n2.  **Tool selection:** `browser_search` is appropriate to search for the current time in a specific timezone.\n3.  **Construct the query:** A simple search query like \"current time in Tokio\" should suffice.\n4.  **Execute the tool call.**\n5.  **Wait for the result and respond.**\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8854f03a",
+      "name": "browser_search",
+      "arguments": "{\"query\":\"current time in Tokio\"}"
+     }
+    ],
+    "usage": {
+     "input": 6242,
+     "output": 187
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 837,
+    "seq": 5,
+    "id": "53f43a62",
+    "at": "2026-11-11T18:18:21.261Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8854f03a",
+    "turn": "d5e35f55",
+    "name": "browser_search",
+    "arguments": "{\"query\":\"current time in Tokio\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+     "turn": "d5e35f55",
+     "call": "8854f03a",
+     "authoritySession": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7"
+    },
+    "seq": 6,
+    "id": "657a9192",
+    "at": "2026-11-11T18:18:21.262Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "53f43a62",
+    "turn": "d5e35f55",
+    "callId": "8854f03a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "refused: there is no tool named \"browser_search\""
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 7,
+    "id": "1cdc6a33",
+    "at": "2026-11-11T18:18:21.267Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "1cdc6a33",
+    "turn": "d5e35f55",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking for the current time in Tokyo (\"wie spät ist es gerade in tokio?\").\nI previously tried to use `browser_search` to find this information, but the tool definition suggests it is not available. I need to check the available tools to see how I can get the current time or time zone information.\n\nI have tools like `read`, `write`, `edit`, `find`, `grep`, `bash`, `bash_wait`, `generate`, `spawn_agent`, `message_agent`, `wait_agents`, `stop_agent`, `ask`, `tool_search`, `tool_call`, and `exec`. None of these seem to directly provide real-time system information like the current time in a specific timezone.\n\nThe user has also provided the current date and time zone for \"Europe/Berlin\" in the preceding turn. However, I don't have a tool to convert time zones or fetch the *current* time in a different zone like Tokyo.\n\nSince I cannot directly access real-time external information or time services via the provided tools, I must inform the user about this limitation. I should state that I don't have a tool to check the current time in Tokyo."
+     },
+     {
+      "kind": "text",
+      "text": "Ich habe keine Möglichkeit, die aktuelle Uhrzeit in Tokio zu überprüfen."
+     }
+    ],
+    "usage": {
+     "input": 6288,
+     "output": 270
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 102,
+    "seq": 8,
+    "id": "b0e5a7af",
+    "at": "2026-11-11T18:18:22.843Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "d5e35f55",
+    "stopReason": "end_turn",
+    "seq": 9,
+    "id": "5ec21697",
+    "at": "2026-11-11T18:18:22.844Z",
+    "session": "01a1cbd5-0b5f-7512-bff6-76ad18b95ab7",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

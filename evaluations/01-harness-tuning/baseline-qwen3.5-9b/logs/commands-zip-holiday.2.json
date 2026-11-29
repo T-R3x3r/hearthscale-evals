@@ -1,0 +1,707 @@
+[
+ {
+  "session": {
+   "id": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can u zip the holiday pics so i can email them to mum",
+   "createdAt": "2026-11-11T17:12:07.422Z",
+   "updatedAt": "2026-11-11T17:12:21.210Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "41b32ed2",
+   "entries": 29,
+   "bytes": 12456,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794417127422,
+   "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+   "spent": {
+    "tokens": 32930,
+    "rounds": 3
+   },
+   "roots": [
+    {
+     "handle": "folder-98858934",
+     "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-Uh75XJ\\home\\Pictures",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "557a8465",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-9b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "seq": 1,
+    "id": "ccb9d095",
+    "at": "2026-11-11T17:12:07.422Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "surface",
+     "id": "c79a5f52-3a71-4e88-a849-a6554503119f"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-98858934",
+      "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-Uh75XJ\\home\\Pictures",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "31bec9b0",
+    "at": "2026-11-11T17:12:07.425Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "surface",
+     "id": "c79a5f52-3a71-4e88-a849-a6554503119f"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can u zip the holiday pics so i can email them to mum"
+     }
+    ],
+    "seq": 3,
+    "id": "cbc3090a",
+    "at": "2026-11-11T17:12:07.428Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "surface",
+     "id": "c79a5f52-3a71-4e88-a849-a6554503119f"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "7989d37f",
+    "at": "2026-11-11T17:12:07.445Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "557a8465",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "cbc3090a",
+     "text": "\n\n<turn nonce=\"6e84a9386113\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 5,
+    "id": "cf6eeef7",
+    "at": "2026-11-11T17:12:07.445Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "cbc3090a",
+    "turn": "557a8465",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to zip holiday photos. I need to find the photos first - they mentioned 'holiday pics' so I should look in their Pictures folder for image files."
+     },
+     {
+      "kind": "text",
+      "text": "I'll help you zip up the holiday photos. First, let me find your holiday pictures."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "c7c4d28a",
+      "name": "find",
+      "arguments": "{\"root\":\"folder-98858934\",\"query\":\"**/*.jpg\"}"
+     },
+     {
+      "id": "c05cdff2",
+      "name": "find",
+      "arguments": "{\"root\":\"folder-98858934\",\"query\":\"**/*.png\"}"
+     },
+     {
+      "id": "d5732135",
+      "name": "find",
+      "arguments": "{\"root\":\"folder-98858934\",\"query\":\"**/*.jpeg\"}"
+     },
+     {
+      "id": "6763c778",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la E:\\\\Coding_Worktrees\\\\_bench-scratch\\\\hs-bench-Uh75XJ\\\\home\\\\Pictures/\"}"
+     }
+    ],
+    "usage": {
+     "input": 10431,
+     "output": 247
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 601,
+    "seq": 6,
+    "id": "ec8f61ff",
+    "at": "2026-11-11T17:12:13.729Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "c7c4d28a",
+    "turn": "557a8465",
+    "name": "find",
+    "arguments": "{\"root\":\"folder-98858934\",\"query\":\"**/*.jpg\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+     "turn": "557a8465",
+     "call": "c7c4d28a",
+     "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b"
+    },
+    "seq": 7,
+    "id": "6295da15",
+    "at": "2026-11-11T17:12:13.730Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "c05cdff2",
+    "turn": "557a8465",
+    "name": "find",
+    "arguments": "{\"root\":\"folder-98858934\",\"query\":\"**/*.png\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+     "turn": "557a8465",
+     "call": "c05cdff2",
+     "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b"
+    },
+    "seq": 8,
+    "id": "8351caf8",
+    "at": "2026-11-11T17:12:13.731Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "d5732135",
+    "turn": "557a8465",
+    "name": "find",
+    "arguments": "{\"root\":\"folder-98858934\",\"query\":\"**/*.jpeg\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+     "turn": "557a8465",
+     "call": "d5732135",
+     "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b"
+    },
+    "seq": 9,
+    "id": "69641ac0",
+    "at": "2026-11-11T17:12:13.733Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "6763c778",
+    "turn": "557a8465",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la E:\\\\Coding_Worktrees\\\\_bench-scratch\\\\hs-bench-Uh75XJ\\\\home\\\\Pictures/\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+     "turn": "557a8465",
+     "call": "6763c778",
+     "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b"
+    },
+    "seq": 10,
+    "id": "c3d41673",
+    "at": "2026-11-11T17:12:13.734Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "557a8465",
+    "callId": "c7c4d28a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 11,
+    "id": "ac63bc6c",
+    "at": "2026-11-11T17:12:13.747Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "557a8465",
+    "callId": "c05cdff2",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "32873f28",
+    "at": "2026-11-11T17:12:13.758Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "557a8465",
+    "callId": "d5732135",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "6581f52f",
+    "at": "2026-11-11T17:12:13.769Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "c7c4d28a",
+    "turn": "557a8465",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "34d547a2-5c57-45b3-bf5a-e5fb391b44f6"
+    },
+    "seq": 14,
+    "id": "83dc9c23",
+    "at": "2026-11-11T17:12:13.770Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ec8f61ff",
+    "turn": "557a8465",
+    "callId": "c7c4d28a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Birthday Tom/IMG_0088.jpg\nBirthday Tom/IMG_0091.jpg\nHoliday 2026/IMG_0101.jpg\nHoliday 2026/IMG_0102.jpg\nHoliday 2026/IMG_0103.jpg\nHoliday 2026/IMG_0104.jpg\nHoliday 2026/IMG_0105.jpg"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "4b7ad9cb",
+    "at": "2026-11-11T17:12:13.776Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "c05cdff2",
+    "turn": "557a8465",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "34d547a2-5c57-45b3-bf5a-e5fb391b44f6"
+    },
+    "seq": 16,
+    "id": "d5fddc3b",
+    "at": "2026-11-11T17:12:13.777Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "4b7ad9cb",
+    "turn": "557a8465",
+    "callId": "c05cdff2",
+    "content": [
+     {
+      "kind": "text",
+      "text": "wallpaper.png"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 17,
+    "id": "57efa8ab",
+    "at": "2026-11-11T17:12:13.783Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "d5732135",
+    "turn": "557a8465",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "34d547a2-5c57-45b3-bf5a-e5fb391b44f6"
+    },
+    "seq": 18,
+    "id": "31d6c8d5",
+    "at": "2026-11-11T17:12:13.784Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "57efa8ab",
+    "turn": "557a8465",
+    "callId": "d5732135",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under folder-98858934 matches \"**/*.jpeg\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "e5627e24",
+    "at": "2026-11-11T17:12:13.790Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "557a8465",
+    "callId": "6763c778",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 20,
+    "id": "9b349857",
+    "at": "2026-11-11T17:12:13.791Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "6763c778",
+    "turn": "557a8465",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "34d547a2-5c57-45b3-bf5a-e5fb391b44f6"
+    },
+    "seq": 21,
+    "id": "5adbf308",
+    "at": "2026-11-11T17:12:13.792Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e5627e24",
+    "turn": "557a8465",
+    "callId": "6763c778",
+    "content": [
+     {
+      "kind": "text",
+      "text": "ls: cannot access 'E:Coding_Worktrees_bench-scratchhs-bench-Uh75XJhomePictures/': No such file or directory\n\nExit code 2. Bash reads a backslash as an escape: write Windows paths with forward slashes (C:/Users/…) or in quotes."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 22,
+    "id": "9d5a521b",
+    "at": "2026-11-11T17:12:14.320Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9d5a521b",
+    "turn": "557a8465",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I found your holiday photos! There are 5 photos in the \"Holiday 2026\" folder:\n- IMG_0101.jpg\n- IMG_0102.jpg\n- IMG_0103.jpg\n- IMG_0104.jpg\n- IMG_0105.jpg\n\nLet me zip them up for you."
+     },
+     {
+      "kind": "text",
+      "text": "I found your holiday photos! There are 5 photos in the \"Holiday 2026\" folder. I'll zip them up now."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "6f2fb925",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-Uh75XJ/home/Pictures/Holiday 2026\\\" && zip -r \\\"Holiday_2026_photos.zip\\\" IMG_0101.jpg IMG_0102.jpg IMG_0103.jpg IMG_0104.jpg IMG_0105.jpg\"}"
+     }
+    ],
+    "usage": {
+     "input": 10855,
+     "output": 217
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 284,
+    "seq": 23,
+    "id": "054bbe8a",
+    "at": "2026-11-11T17:12:19.600Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "6f2fb925",
+    "turn": "557a8465",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-Uh75XJ/home/Pictures/Holiday 2026\\\" && zip -r \\\"Holiday_2026_photos.zip\\\" IMG_0101.jpg IMG_0102.jpg IMG_0103.jpg IMG_0104.jpg IMG_0105.jpg\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+     "turn": "557a8465",
+     "call": "6f2fb925",
+     "authoritySession": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b"
+    },
+    "seq": 24,
+    "id": "a1950674",
+    "at": "2026-11-11T17:12:19.601Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "557a8465",
+    "callId": "6f2fb925",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 25,
+    "id": "5da81725",
+    "at": "2026-11-11T17:12:19.607Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "6f2fb925",
+    "turn": "557a8465",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "34d547a2-5c57-45b3-bf5a-e5fb391b44f6"
+    },
+    "seq": 26,
+    "id": "c4e8bb52",
+    "at": "2026-11-11T17:12:19.607Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "054bbe8a",
+    "turn": "557a8465",
+    "callId": "6f2fb925",
+    "content": [
+     {
+      "kind": "text",
+      "text": "zip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\n  adding: IMG_0101.jpg (deflated 48%)\n  adding: IMG_0102.jpg (deflated 48%)\n  adding: IMG_0103.jpg (deflated 48%)\n  adding: IMG_0104.jpg (deflated 48%)\n  adding: IMG_0105.jpg (deflated 48%)\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 27,
+    "id": "b59210a6",
+    "at": "2026-11-11T17:12:20.192Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "b59210a6",
+    "turn": "557a8465",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "Perfect! I've created a zip file called \"Holiday_2026_photos.zip\" containing all 5 holiday photos. You can now email it to your mum.",
+      "reasoning": true
+     }
+    ],
+    "usage": {
+     "input": 11144,
+     "output": 36
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 238,
+    "seq": 28,
+    "id": "41b32ed2",
+    "at": "2026-11-11T17:12:21.209Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "557a8465",
+    "stopReason": "end_turn",
+    "seq": 29,
+    "id": "c4fb61a9",
+    "at": "2026-11-11T17:12:21.210Z",
+    "session": "01a1cb98-6ffc-7623-8ba2-fdaca2d5fb0b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

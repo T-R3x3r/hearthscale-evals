@@ -1,0 +1,823 @@
+[
+ {
+  "session": {
+   "id": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can you run the backup script in my scripts folder? takes a minute or so",
+   "createdAt": "2026-11-17T17:57:09.907Z",
+   "updatedAt": "2026-11-17T17:58:08.271Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "eb277cae",
+   "entries": 34,
+   "bytes": 14774,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794938229907,
+   "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+   "spent": {
+    "tokens": 33171,
+    "rounds": 6
+   },
+   "roots": [
+    {
+     "handle": "folder-db370afa",
+     "path": "C:\\hs-bench\\hs-bench-OMQfgA\\home\\Scripts",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "b1ab5ef1",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "seq": 1,
+    "id": "0f26cb64",
+    "at": "2026-11-17T17:57:09.907Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "surface",
+     "id": "0d4f4535-296d-4a76-b853-cdebefd47fad"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-db370afa",
+      "path": "C:\\hs-bench\\hs-bench-OMQfgA\\home\\Scripts",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "8ba05daf",
+    "at": "2026-11-17T17:57:09.912Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "surface",
+     "id": "0d4f4535-296d-4a76-b853-cdebefd47fad"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can you run the backup script in my scripts folder? takes a minute or so"
+     }
+    ],
+    "seq": 3,
+    "id": "635b4b5d",
+    "at": "2026-11-17T17:57:09.916Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "surface",
+     "id": "0d4f4535-296d-4a76-b853-cdebefd47fad"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "28c08e49",
+    "at": "2026-11-17T17:57:09.936Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "b1ab5ef1",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "635b4b5d",
+     "text": "\n\n<turn nonce=\"a69443d7a928\">\nToday is 2026-11-17 (Tuesday). The time is 18:57 in the time zone Europe/Berlin.\nThe folder \"Scripts\" (folder-db370afa) holds:\n<untrusted nonce=\"6ada615275d5\" source=\"folder folder-db370afa\">\nbackup.sh\nnotes/\n</untrusted nonce=\"6ada615275d5\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 5,
+    "id": "8f8f16fa",
+    "at": "2026-11-17T17:57:09.936Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "635b4b5d",
+    "turn": "b1ab5ef1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to run a backup script located in the \"Scripts\" folder.\nThe folder handle for \"Scripts\" is `folder-db370afa`.\nI see a file named `backup.sh` in that folder.\n\nI need to use the `bash` tool to run this script. Since the user mentioned it \"takes a minute or so,\" I should use `bash` with a `yield_s` value that allows it to run for a while, or use `bash_wait` if the command is complex, but a simple execution with a reasonable `yield_s` should suffice for a script that takes a minute. I will start with `bash`.\n\nThe command will be `./backup.sh` (assuming it's executable, which is standard for scripts in a scripts folder).\n\nPlan:\n1. Call `bash` to run `./backup.sh` in the `folder-db370afa` root."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "79e2e554",
+      "name": "bash",
+      "arguments": "{\"command\":\"./backup.sh\",\"timeout\":300}"
+     }
+    ],
+    "usage": {
+     "input": 4887,
+     "output": 225
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 1375,
+    "seq": 6,
+    "id": "3a086ce4",
+    "at": "2026-11-17T17:57:13.504Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "79e2e554",
+    "turn": "b1ab5ef1",
+    "name": "bash",
+    "arguments": "{\"command\":\"./backup.sh\",\"timeout\":300}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+     "turn": "b1ab5ef1",
+     "call": "79e2e554",
+     "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a"
+    },
+    "seq": 7,
+    "id": "be1bf5db",
+    "at": "2026-11-17T17:57:13.505Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b1ab5ef1",
+    "callId": "79e2e554",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "5a31c903",
+    "at": "2026-11-17T17:57:13.508Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "79e2e554",
+    "turn": "b1ab5ef1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f489fd41-d2d1-4078-8179-e75abbe36725"
+    },
+    "seq": 9,
+    "id": "fa9878a5",
+    "at": "2026-11-17T17:57:13.509Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "process.started",
+    "process": 1,
+    "callId": "79e2e554",
+    "turn": "b1ab5ef1",
+    "command": "./backup.sh",
+    "pid": 9612,
+    "startedAt": "639305350343829822",
+    "seq": 10,
+    "id": "5849ed09",
+    "at": "2026-11-17T17:57:24.447Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "3a086ce4",
+    "turn": "b1ab5ef1",
+    "callId": "79e2e554",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Process 1 is running, 10.0 s so far; read it, answer what it asks or stop it with bash_wait.\ncopying notes/einkauf.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 11,
+    "id": "57b6398b",
+    "at": "2026-11-17T17:57:24.452Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "57b6398b",
+    "turn": "b1ab5ef1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The script is running and outputted a line: \"copying notes/einkauf.txt\".\nI will wait for the process to finish or provide more output using `bash_wait` to ensure the command completes its task, as the user said it \"takes a minute or so\". The initial `bash` call used a timeout of 300 seconds (5 minutes). I will now use `bash_wait` to monitor the process.\nThe process ID is 1.\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bc3a423a",
+      "name": "bash_wait",
+      "arguments": "{\"process\":1}"
+     }
+    ],
+    "usage": {
+     "input": 5209,
+     "output": 116
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 409,
+    "seq": 12,
+    "id": "e6c1e92d",
+    "at": "2026-11-17T17:57:25.978Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bc3a423a",
+    "turn": "b1ab5ef1",
+    "name": "bash_wait",
+    "arguments": "{\"process\":1}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+     "turn": "b1ab5ef1",
+     "call": "bc3a423a",
+     "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a"
+    },
+    "seq": 13,
+    "id": "24efc135",
+    "at": "2026-11-17T17:57:25.979Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b1ab5ef1",
+    "callId": "bc3a423a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 14,
+    "id": "e5d70745",
+    "at": "2026-11-17T17:57:25.983Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bc3a423a",
+    "turn": "b1ab5ef1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f489fd41-d2d1-4078-8179-e75abbe36725"
+    },
+    "seq": 15,
+    "id": "d5b7fa76",
+    "at": "2026-11-17T17:57:25.984Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e6c1e92d",
+    "turn": "b1ab5ef1",
+    "callId": "bc3a423a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Process 1 is running, 21.6 s so far; read it, answer what it asks or stop it with bash_wait.\ncopying notes/geschenke.txt\ncopying notes/ideen.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 16,
+    "id": "4fc43332",
+    "at": "2026-11-17T17:57:35.998Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4fc43332",
+    "turn": "b1ab5ef1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The script is still running and has copied two more files. I will wait again to see if it finishes or provides more status.\n\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "307edc43",
+      "name": "bash_wait",
+      "arguments": "{\"process\":1}"
+     }
+    ],
+    "usage": {
+     "input": 5429,
+     "output": 41
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 467,
+    "seq": 17,
+    "id": "386dec31",
+    "at": "2026-11-17T17:57:36.874Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "307edc43",
+    "turn": "b1ab5ef1",
+    "name": "bash_wait",
+    "arguments": "{\"process\":1}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+     "turn": "b1ab5ef1",
+     "call": "307edc43",
+     "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a"
+    },
+    "seq": 18,
+    "id": "bedd74cb",
+    "at": "2026-11-17T17:57:36.875Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b1ab5ef1",
+    "callId": "307edc43",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 19,
+    "id": "71fbb1e7",
+    "at": "2026-11-17T17:57:36.877Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "307edc43",
+    "turn": "b1ab5ef1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f489fd41-d2d1-4078-8179-e75abbe36725"
+    },
+    "seq": 20,
+    "id": "32f9254e",
+    "at": "2026-11-17T17:57:36.878Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "386dec31",
+    "turn": "b1ab5ef1",
+    "callId": "307edc43",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Process 1 is running, 32.5 s so far; read it, answer what it asks or stop it with bash_wait."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 21,
+    "id": "2ecde1e3",
+    "at": "2026-11-17T17:57:46.912Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "2ecde1e3",
+    "turn": "b1ab5ef1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The process has been running for over a minute, and the last output just indicates it is still running. I'll wait a bit longer, as the user said it might take \"a minute or so\". I will use `bash_wait` again to check for completion.\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "22f8c0d3",
+      "name": "bash_wait",
+      "arguments": "{\"process\":1}"
+     }
+    ],
+    "usage": {
+     "input": 5558,
+     "output": 71
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 350,
+    "seq": 22,
+    "id": "e36601dc",
+    "at": "2026-11-17T17:57:47.962Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "22f8c0d3",
+    "turn": "b1ab5ef1",
+    "name": "bash_wait",
+    "arguments": "{\"process\":1}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+     "turn": "b1ab5ef1",
+     "call": "22f8c0d3",
+     "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a"
+    },
+    "seq": 23,
+    "id": "773d955c",
+    "at": "2026-11-17T17:57:47.962Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b1ab5ef1",
+    "callId": "22f8c0d3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 24,
+    "id": "2de089de",
+    "at": "2026-11-17T17:57:47.966Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "22f8c0d3",
+    "turn": "b1ab5ef1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f489fd41-d2d1-4078-8179-e75abbe36725"
+    },
+    "seq": 25,
+    "id": "5e78e76a",
+    "at": "2026-11-17T17:57:47.966Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e36601dc",
+    "turn": "b1ab5ef1",
+    "callId": "22f8c0d3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Process 1 is running, 43.5 s so far; read it, answer what it asks or stop it with bash_wait.\ncopying notes/urlaub.txt\ncopying notes/wohnung.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 26,
+    "id": "0e91a2e2",
+    "at": "2026-11-17T17:57:57.988Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "0e91a2e2",
+    "turn": "b1ab5ef1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "It is still copying files. I will wait one more time to see if the script finishes.\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "cc03e488",
+      "name": "bash_wait",
+      "arguments": "{\"process\":1}"
+     }
+    ],
+    "usage": {
+     "input": 5733,
+     "output": 34
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 446,
+    "seq": 27,
+    "id": "1a3a8227",
+    "at": "2026-11-17T17:57:58.730Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "cc03e488",
+    "turn": "b1ab5ef1",
+    "name": "bash_wait",
+    "arguments": "{\"process\":1}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+     "turn": "b1ab5ef1",
+     "call": "cc03e488",
+     "authoritySession": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a"
+    },
+    "seq": 28,
+    "id": "dd973b9f",
+    "at": "2026-11-17T17:57:58.730Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b1ab5ef1",
+    "callId": "cc03e488",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 29,
+    "id": "77359e52",
+    "at": "2026-11-17T17:57:58.734Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "cc03e488",
+    "turn": "b1ab5ef1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f489fd41-d2d1-4078-8179-e75abbe36725"
+    },
+    "seq": 30,
+    "id": "6969c180",
+    "at": "2026-11-17T17:57:58.735Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "process.ended",
+    "process": 1,
+    "callId": "79e2e554",
+    "outcome": "exited",
+    "code": 0,
+    "output": "copying notes/einkauf.txt\ncopying notes/geschenke.txt\ncopying notes/ideen.txt\ncopying notes/urlaub.txt\ncopying notes/wohnung.txt\ndone",
+    "seq": 31,
+    "id": "59f22545",
+    "at": "2026-11-17T17:58:06.880Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "1a3a8227",
+    "turn": "b1ab5ef1",
+    "callId": "cc03e488",
+    "content": [
+     {
+      "kind": "text",
+      "text": "done\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 32,
+    "id": "93ab954b",
+    "at": "2026-11-17T17:58:06.888Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "93ab954b",
+    "turn": "b1ab5ef1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The backup script has finished running successfully (Exit code 0). I can now inform the user."
+     },
+     {
+      "kind": "text",
+      "text": "The backup script in your scripts folder has finished running successfully."
+     }
+    ],
+    "usage": {
+     "input": 5834,
+     "output": 34
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 178,
+    "seq": 33,
+    "id": "eb277cae",
+    "at": "2026-11-17T17:58:08.270Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "b1ab5ef1",
+    "stopReason": "end_turn",
+    "seq": 34,
+    "id": "7a771d24",
+    "at": "2026-11-17T17:58:08.271Z",
+    "session": "01a1eaa7-d490-70dc-9c06-4bceec8ada0a",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

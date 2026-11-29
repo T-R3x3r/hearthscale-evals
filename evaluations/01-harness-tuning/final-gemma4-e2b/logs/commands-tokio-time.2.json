@@ -1,0 +1,366 @@
+[
+ {
+  "session": {
+   "id": "01a1d0df-1253-7201-86e8-b01c192a152d",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-12T17:47:22.581Z",
+   "updatedAt": "2026-11-12T17:47:30.054Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "28ab584f",
+   "entries": 14,
+   "bytes": 9583,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794505642581,
+   "authoritySession": "01a1d0df-1253-7201-86e8-b01c192a152d",
+   "spent": {
+    "tokens": 18967,
+    "rounds": 3
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "66b5de63",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "seq": 1,
+    "id": "820844a9",
+    "at": "2026-11-12T17:47:22.581Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "surface",
+     "id": "ffd056a5-a458-4f49-a707-ebbbe1378434"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "42b9c3fc",
+    "at": "2026-11-12T17:47:22.584Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "surface",
+     "id": "ffd056a5-a458-4f49-a707-ebbbe1378434"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "277fca4a",
+    "at": "2026-11-12T17:47:22.600Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "66b5de63",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "42b9c3fc",
+     "text": "\n\n<turn nonce=\"e8703068100b\">\nToday is 2026-11-12 (Thursday). The time is 18:47 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 4,
+    "id": "24d2424f",
+    "at": "2026-11-12T17:47:22.601Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "42b9c3fc",
+    "turn": "66b5de63",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user asks \"wie spät ist es gerade in tokio?\" (What time is it right now in Tokio?).\nThe previous turn provided the current date and time in Europe/Berlin (18:47 on 2026-11-12).\n\nI need to determine the current time in Tokio. Since I have the date/time in Berlin, I can calculate the time difference, or I can use a tool if available, but I don't have a general time tool. I will assume I need to figure out the time difference or just state the current time based on the provided context if I can infer it.\n\nSince I don't have a real-time clock tool, I will check the current time in Tokio relative to Berlin, or if I can use a tool to get the current time in a different timezone. I don't have a general time tool. I will use the `ask` tool if I need a piece of information I don't have, but here I can try to infer or state my limitation.\n\nHowever, I can try to use the provided time context to answer, or ask the user for more context if the required information (the current time in Tokio) isn't explicitly available. The previous turn only gave me the Berlin time.\n\nGiven the constraints, the most direct approach is to state that I don't have real-time access, or to try and use the context. Since the prompt says \"Today is 2026-11-12 (Thursday). The time is 18:47 in the time zone Europe/Berlin,\" I can assume the user is asking for the time in Tokio based on this reference point.\n\nI'll try to calculate the time difference.\nTokio is generally UTC+8. Berlin is typically UTC+1 (or +2 during DST).\nIf Berlin is UTC+1 (CET), Tokio is +7 hours ahead.\n18:47 + 7 hours = 25:47 (which is 1:47 AM the next day).\n\nIf Berlin is UTC+2 (CEST, which is not the case in November), Tokio is +6 hours ahead.\n\nI should probably use the `ask` tool to verify the current time or state what I can/cannot do. Since I don't have a general time tool, I will ask the user if I should assume a time zone or if they want me to find out the current time using a search tool (which I can do via `browser_search`).\n\nLet's try `browser_search` for \"current time in Tokio\" to see if I can get a live result."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "38b96757",
+      "name": "tool_search",
+      "arguments": "{\"queries\":[\"current time in Tokio\"]}"
+     }
+    ],
+    "usage": {
+     "input": 5432,
+     "output": 581
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 756,
+    "seq": 5,
+    "id": "5093d0d2",
+    "at": "2026-11-12T17:47:26.468Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "38b96757",
+    "turn": "66b5de63",
+    "name": "tool_search",
+    "arguments": "{\"queries\":[\"current time in Tokio\"]}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+     "turn": "66b5de63",
+     "call": "38b96757",
+     "authoritySession": "01a1d0df-1253-7201-86e8-b01c192a152d"
+    },
+    "seq": 6,
+    "id": "8d4b11d3",
+    "at": "2026-11-12T17:47:26.468Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "66b5de63",
+    "callId": "38b96757",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "6ba136a7",
+    "at": "2026-11-12T17:47:26.474Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "38b96757",
+    "turn": "66b5de63",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "0732da54-388f-4e19-ac00-822fccd615ed"
+    },
+    "seq": 8,
+    "id": "b8f786d7",
+    "at": "2026-11-12T17:47:26.475Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "5093d0d2",
+    "turn": "66b5de63",
+    "callId": "38b96757",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No tools are available through the bridge."
+     }
+    ],
+    "structured": {
+     "found": []
+    },
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "db473185",
+    "at": "2026-11-12T17:47:26.478Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "db473185",
+    "turn": "66b5de63",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The search tool failed to find any tools via the bridge, which is expected as it's for finding tools, not for general web search capabilities unless I use the `browser_search` tool. I have `browser_search`.\n\nI will use `browser_search` to find the current time in Tokio.\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "17ba4ed6",
+      "name": "browser_search",
+      "arguments": "{\"query\":\"current time in Tokio\"}"
+     }
+    ],
+    "usage": {
+     "input": 6082,
+     "output": 98
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 90,
+    "seq": 10,
+    "id": "193cb931",
+    "at": "2026-11-12T17:47:27.094Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "17ba4ed6",
+    "turn": "66b5de63",
+    "name": "browser_search",
+    "arguments": "{\"query\":\"current time in Tokio\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+     "turn": "66b5de63",
+     "call": "17ba4ed6",
+     "authoritySession": "01a1d0df-1253-7201-86e8-b01c192a152d"
+    },
+    "seq": 11,
+    "id": "5c9e6322",
+    "at": "2026-11-12T17:47:27.095Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "193cb931",
+    "turn": "66b5de63",
+    "callId": "17ba4ed6",
+    "content": [
+     {
+      "kind": "text",
+      "text": "refused: there is no tool named \"browser_search\""
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 12,
+    "id": "dcf8732b",
+    "at": "2026-11-12T17:47:27.101Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "dcf8732b",
+    "turn": "66b5de63",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Wait, the search result says \"refused: there is no tool named \"browser_search\"\". This is contradictory because the system prompt explicitly allows `browser_search`. I must re-examine the available tools.\n\nAvailable tools include: `read`, `write`, `edit`, `find`, `grep`, `bash`, `bash_wait`, `generate`, `spawn_agent`, `message_agent`, `wait_agents`, `stop_agent`, `ask`, `tool_search`, `tool_call`, `exec`, `exec_wait`.\n\nThe prompt states: \"For the web, such as a search, a page or a fact to check online, use the Browser's tools: `browser_search` with the words to look for, or `browser_navigate` with an address, then `browser_extract` to read the page; call them by name with tool_call.\"\n\nThe search tool *is* `tool_search` for finding tools, and `browser_search` is a tool for web search.\n\nLet's re-read the `tool_search` description: \"Finds tools beyond the ones listed here by what they do, five by default, and answers each one's whole definition: its description, its input and the type of its result. Call a found tool at once with tool_call.\"\n\nLet's re-read the `tool_call` description: \"Calls tools beyond the ones listed here: one or more, each by name with its arguments. A tool that tool_search found, or that the prompt or the turn block names, needs no search first.\"\n\nThe `browser_search` tool is explicitly mentioned. I will try calling it again.\n\nIf that fails, I will rely on the time zone logic from the previous turn and state the assumption.\n\nAssuming the user wants the time relative to the provided context, I will use the calculation.\n\nBerlin time (18:47 on 2026-11-12) is UTC+1. Tokio (UTC+8) is 7 hours ahead of Berlin.\n18:47 + 7 hours = 25:47.\n25:47 is 1:47 AM on 2026-11-13.\n\nI will present this answer based on the context.\n"
+     },
+     {
+      "kind": "text",
+      "text": "In Tokio it is currently 1:47 AM on 2026-11-13. (Assuming the time difference between Europe/Berlin and Tokio is 7 hours)."
+     }
+    ],
+    "usage": {
+     "input": 6235,
+     "output": 539
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 93,
+    "seq": 13,
+    "id": "28ab584f",
+    "at": "2026-11-12T17:47:30.054Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "66b5de63",
+    "stopReason": "end_turn",
+    "seq": 14,
+    "id": "951d2823",
+    "at": "2026-11-12T17:47:30.054Z",
+    "session": "01a1d0df-1253-7201-86e8-b01c192a152d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

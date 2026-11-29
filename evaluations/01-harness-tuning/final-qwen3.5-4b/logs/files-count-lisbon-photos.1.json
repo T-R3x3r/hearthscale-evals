@@ -1,0 +1,885 @@
+[
+ {
+  "session": {
+   "id": "01a1d059-0afd-77af-a3cf-938954c0694e",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "how many photos did i take in lisbon this summer?",
+   "createdAt": "2026-11-12T15:20:58.879Z",
+   "updatedAt": "2026-11-12T15:21:08.033Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "212f6470",
+   "entries": 36,
+   "bytes": 16071,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794496858879,
+   "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e",
+   "spent": {
+    "tokens": 45560,
+    "rounds": 7
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "f6667cc6",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "seq": 1,
+    "id": "a217ce23",
+    "at": "2026-11-12T15:20:58.879Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "surface",
+     "id": "fe385961-852f-40d3-8edd-1b05abfa4638"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "how many photos did i take in lisbon this summer?"
+     }
+    ],
+    "seq": 2,
+    "id": "b854b46e",
+    "at": "2026-11-12T15:20:58.882Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "surface",
+     "id": "fe385961-852f-40d3-8edd-1b05abfa4638"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "0929270c",
+    "at": "2026-11-12T15:20:58.899Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "f6667cc6",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "b854b46e",
+     "text": "\n\n<turn nonce=\"f9de33dc359e\">\nToday is 2026-11-12 (Thursday). The time is 16:20 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 12288,
+    "seq": 4,
+    "id": "017c94b7",
+    "at": "2026-11-12T15:20:58.899Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "b854b46e",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking about photos they took in Lisbon this summer. I need to search through their photos to find this information. Let me look for photo files or albums that might contain this information.\n\nI should search for photo files or look at their photo albums/directories. Let me start by exploring what files are available, particularly looking for photo-related files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "23423a29",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /home -type f -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 5790,
+     "output": 144
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 325,
+    "seq": 5,
+    "id": "c9b86390",
+    "at": "2026-11-12T15:21:00.224Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "23423a29",
+    "turn": "f6667cc6",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /home -type f -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+     "turn": "f6667cc6",
+     "call": "23423a29",
+     "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e"
+    },
+    "seq": 6,
+    "id": "4aa73653",
+    "at": "2026-11-12T15:21:00.224Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f6667cc6",
+    "callId": "23423a29",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "de867348",
+    "at": "2026-11-12T15:21:00.230Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "23423a29",
+    "turn": "f6667cc6",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9bacf484-20cf-443d-b24a-334da31457b7"
+    },
+    "seq": 8,
+    "id": "13d3e0a4",
+    "at": "2026-11-12T15:21:00.230Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "c9b86390",
+    "turn": "f6667cc6",
+    "callId": "23423a29",
+    "content": [
+     {
+      "kind": "text",
+      "text": "\"home\" is a root handle, not a path: in bash, use its path \"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home\".\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "8fec5078",
+    "at": "2026-11-12T15:21:00.730Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8fec5078",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to use the correct path. Let me try again with the proper path for the home folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "b771723e",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /home -type f \\\\( -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" \\\\) 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 6035,
+     "output": 95
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 101,
+    "seq": 10,
+    "id": "2211aef9",
+    "at": "2026-11-12T15:21:01.488Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "b771723e",
+    "turn": "f6667cc6",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /home -type f \\\\( -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" \\\\) 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+     "turn": "f6667cc6",
+     "call": "b771723e",
+     "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e"
+    },
+    "seq": 11,
+    "id": "3dbe28cd",
+    "at": "2026-11-12T15:21:01.489Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f6667cc6",
+    "callId": "b771723e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "b6288cbc",
+    "at": "2026-11-12T15:21:01.495Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "b771723e",
+    "turn": "f6667cc6",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9bacf484-20cf-443d-b24a-334da31457b7"
+    },
+    "seq": 13,
+    "id": "3ee70725",
+    "at": "2026-11-12T15:21:01.496Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "2211aef9",
+    "turn": "f6667cc6",
+    "callId": "b771723e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "\"home\" is a root handle, not a path: in bash, use its path \"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home\".\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 14,
+    "id": "7190b024",
+    "at": "2026-11-12T15:21:02.015Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "7190b024",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "It seems the bash tool is giving me an error message about the path. Let me try a different approach - maybe I should use the find tool to search for files in the home directory."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "1788a6b5",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls /home\"}"
+     }
+    ],
+    "usage": {
+     "input": 6231,
+     "output": 69
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 104,
+    "seq": 15,
+    "id": "b66b7f84",
+    "at": "2026-11-12T15:21:02.597Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "1788a6b5",
+    "turn": "f6667cc6",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls /home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+     "turn": "f6667cc6",
+     "call": "1788a6b5",
+     "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e"
+    },
+    "seq": 16,
+    "id": "8712b674",
+    "at": "2026-11-12T15:21:02.598Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f6667cc6",
+    "callId": "1788a6b5",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "d2517098",
+    "at": "2026-11-12T15:21:02.604Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "1788a6b5",
+    "turn": "f6667cc6",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9bacf484-20cf-443d-b24a-334da31457b7"
+    },
+    "seq": 18,
+    "id": "b7e49646",
+    "at": "2026-11-12T15:21:02.604Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "b66b7f84",
+    "turn": "f6667cc6",
+    "callId": "1788a6b5",
+    "content": [
+     {
+      "kind": "text",
+      "text": "ls: cannot access '/home': No such file or directory\n\n\"home\" is a root handle, not a path: in bash, use its path \"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home\".\n\nExit code 2."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 19,
+    "id": "74c1f141",
+    "at": "2026-11-12T15:21:03.094Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "74c1f141",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Ah, I see - when using bash commands, I should use the path that was given for the \"home\" root handle, which is \"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home\". Let me try again with that path."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "6a116c2c",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 6410,
+     "output": 107
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 107,
+    "seq": 20,
+    "id": "21358bff",
+    "at": "2026-11-12T15:21:03.946Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "6a116c2c",
+    "turn": "f6667cc6",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+     "turn": "f6667cc6",
+     "call": "6a116c2c",
+     "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e"
+    },
+    "seq": 21,
+    "id": "cef13785",
+    "at": "2026-11-12T15:21:03.947Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f6667cc6",
+    "callId": "6a116c2c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "38043fb1",
+    "at": "2026-11-12T15:21:03.953Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "6a116c2c",
+    "turn": "f6667cc6",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9bacf484-20cf-443d-b24a-334da31457b7"
+    },
+    "seq": 23,
+    "id": "5f795716",
+    "at": "2026-11-12T15:21:03.954Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "21358bff",
+    "turn": "f6667cc6",
+    "callId": "6a116c2c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Desktop\nDocuments\nDownloads\nMusic\nPictures\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 24,
+    "id": "a5e8c2fc",
+    "at": "2026-11-12T15:21:04.438Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "a5e8c2fc",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Good! Now I can see the Pictures folder. Let me explore the Pictures directory to find photos from Lisbon this summer."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "a19e6e92",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home/Pictures\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 6590,
+     "output": 76
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 100,
+    "seq": 25,
+    "id": "dfe2834a",
+    "at": "2026-11-12T15:21:05.073Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "a19e6e92",
+    "turn": "f6667cc6",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home/Pictures\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+     "turn": "f6667cc6",
+     "call": "a19e6e92",
+     "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e"
+    },
+    "seq": 26,
+    "id": "f1a16251",
+    "at": "2026-11-12T15:21:05.074Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f6667cc6",
+    "callId": "a19e6e92",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "3b6823e9",
+    "at": "2026-11-12T15:21:05.080Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "a19e6e92",
+    "turn": "f6667cc6",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9bacf484-20cf-443d-b24a-334da31457b7"
+    },
+    "seq": 28,
+    "id": "11f92357",
+    "at": "2026-11-12T15:21:05.081Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "dfe2834a",
+    "turn": "f6667cc6",
+    "callId": "a19e6e92",
+    "content": [
+     {
+      "kind": "text",
+      "text": "2025-12 Weihnachten\n2026-08 Lissabon\nScreenshots\nprofilbild.jpg\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 29,
+    "id": "769ed205",
+    "at": "2026-11-12T15:21:05.562Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "769ed205",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Perfect! I found a folder called \"2026-08 Lissabon\" which likely contains the photos taken in Lisbon this summer (August 2026). Let me explore that folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "5982bd2d",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home/Pictures/2026-08 Lissabon\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 6757,
+     "output": 108
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 85,
+    "seq": 30,
+    "id": "5e7e0d53",
+    "at": "2026-11-12T15:21:06.400Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "5982bd2d",
+    "turn": "f6667cc6",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-bjRbrc/home/Pictures/2026-08 Lissabon\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+     "turn": "f6667cc6",
+     "call": "5982bd2d",
+     "authoritySession": "01a1d059-0afd-77af-a3cf-938954c0694e"
+    },
+    "seq": 31,
+    "id": "42237ee3",
+    "at": "2026-11-12T15:21:06.400Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f6667cc6",
+    "callId": "5982bd2d",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 32,
+    "id": "e4afa7f5",
+    "at": "2026-11-12T15:21:06.406Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "5982bd2d",
+    "turn": "f6667cc6",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9bacf484-20cf-443d-b24a-334da31457b7"
+    },
+    "seq": 33,
+    "id": "e898c4b3",
+    "at": "2026-11-12T15:21:06.407Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "5e7e0d53",
+    "turn": "f6667cc6",
+    "callId": "5982bd2d",
+    "content": [
+     {
+      "kind": "text",
+      "text": "IMG_1931.jpg\nIMG_1932.jpg\nIMG_1933.jpg\nIMG_1934.jpg\nIMG_1935.jpg\nIMG_1936.jpg\nIMG_1937.HEIC\nNotizen Tram 28.txt\nVID_1938.MOV\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 34,
+    "id": "c4696874",
+    "at": "2026-11-12T15:21:06.895Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "c4696874",
+    "turn": "f6667cc6",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I found the photos from Lisbon this summer. Let me count how many photos there are. I can see there are 7 image files (6 .jpg and 1 .heic file) and a video file plus a text note. So there are 7 photos from Lisbon this summer."
+     },
+     {
+      "kind": "text",
+      "text": "You took **7 photos** in Lisbon this summer. They're stored in a folder called \"2026-08 Lissabon\" containing:\n- 6 JPEG images (IMG_1931 through IMG_1935)\n- 1 HEIC photo (IMG_1937)\n\nThe folder also has a video file and a note about the tram ride."
+     }
+    ],
+    "usage": {
+     "input": 7000,
+     "output": 148
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 108,
+    "seq": 35,
+    "id": "212f6470",
+    "at": "2026-11-12T15:21:08.032Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "f6667cc6",
+    "stopReason": "end_turn",
+    "seq": 36,
+    "id": "1f672008",
+    "at": "2026-11-12T15:21:08.033Z",
+    "session": "01a1d059-0afd-77af-a3cf-938954c0694e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

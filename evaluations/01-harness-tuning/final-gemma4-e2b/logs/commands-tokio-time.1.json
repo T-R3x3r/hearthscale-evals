@@ -1,0 +1,363 @@
+[
+ {
+  "session": {
+   "id": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-12T17:47:13.993Z",
+   "updatedAt": "2026-11-12T17:47:20.648Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "04d9dc88",
+   "entries": 14,
+   "bytes": 8893,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794505633993,
+   "authoritySession": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+   "spent": {
+    "tokens": 18728,
+    "rounds": 3
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "20566ebb",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "seq": 1,
+    "id": "48343516",
+    "at": "2026-11-12T17:47:13.993Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "surface",
+     "id": "d62aed12-d8ff-49e2-91e2-26b401520483"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "61d21711",
+    "at": "2026-11-12T17:47:13.997Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "surface",
+     "id": "d62aed12-d8ff-49e2-91e2-26b401520483"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "f57bb123",
+    "at": "2026-11-12T17:47:14.013Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "20566ebb",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "61d21711",
+     "text": "\n\n<turn nonce=\"86ef6dcda8ec\">\nToday is 2026-11-12 (Thursday). The time is 18:47 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 4,
+    "id": "17ff5c63",
+    "at": "2026-11-12T17:47:14.013Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "61d21711",
+    "turn": "20566ebb",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking for the current time in \"tokio\".\nThe previous turn provided the current time in \"Europe/Berlin\".\nI need to find the time in the \"tokio\" timezone.\nI will use a tool to check the current time in a specific timezone. Since I don't have a direct `get_time` tool, I should check if I can use the `bash` tool to run a command, or if there's a way to use the `browser` tool.\n\nGiven the context of a Hearthscale agent, I don't have access to real-time system clocks directly unless I use an external tool or the provided context implies it. The previous turn gave a static time for a specific location. I don't have a tool for real-time clock access.\n\nHowever, I can try to use the `bash` tool if I assume there is a `date` command available, which is typical on most systems.\n\nLet's check the available tools again: `read`, `write`, `edit`, `find`, `grep`, `bash`, `bash_wait`, `generate`, `spawn_agent`, `message_agent`, `wait_agents`, `stop_agent`, `ask`, `tool_search`, `tool_call`, `exec`, `exec_wait`.\n\nSince I don't have a specific tool for \"get time\", and the previous information was a snapshot, the most appropriate action is to try and get this information using the `bash` tool, assuming a Unix-like environment is available, as is common in these environments. I will try to use `date` and specify the timezone.\n\nThe user asked in German (\"wie spät ist es gerade in tokio?\"). I should probably respond in German or English, matching the expected output language style, but since the context is mixed, I will stick to English unless explicitly asked otherwise, or I can try to answer in German if that's what the user implies. The prompt says \"You talk with the person in their own words\". I will respond in a way that is direct and warm.\n\nI will attempt to use `bash` to get the time in the Tokio timezone."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "e7342056",
+      "name": "bash",
+      "arguments": "{\"command\":\"date -u -d \\\"2026-11-12 18:47:00 +0100\\\" --date=tokyo\"}"
+     }
+    ],
+    "usage": {
+     "input": 5428,
+     "output": 509
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 615,
+    "seq": 5,
+    "id": "fca19206",
+    "at": "2026-11-12T17:47:17.345Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "e7342056",
+    "turn": "20566ebb",
+    "name": "bash",
+    "arguments": "{\"command\":\"date -u -d \\\"2026-11-12 18:47:00 +0100\\\" --date=tokyo\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+     "turn": "20566ebb",
+     "call": "e7342056",
+     "authoritySession": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111"
+    },
+    "seq": 6,
+    "id": "03acba3e",
+    "at": "2026-11-12T17:47:17.345Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "20566ebb",
+    "callId": "e7342056",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "561d2da8",
+    "at": "2026-11-12T17:47:17.351Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "e7342056",
+    "turn": "20566ebb",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "0f1ad92b-aed9-42fe-886e-d01517b074b8"
+    },
+    "seq": 8,
+    "id": "5851831e",
+    "at": "2026-11-12T17:47:17.351Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "fca19206",
+    "turn": "20566ebb",
+    "callId": "e7342056",
+    "content": [
+     {
+      "kind": "text",
+      "text": "date: invalid date 'tokyo'\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 9,
+    "id": "897fbef0",
+    "at": "2026-11-12T17:47:17.810Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "897fbef0",
+    "turn": "20566ebb",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The previous attempt to use `date -u -d \"2026-11-12 18:47:00 +0100\" --date=tokyo` failed because the `date` command likely doesn't support \"tokyo\" as a timezone directly in that way, or the environment doesn't have the necessary timezone data for that specific command structure.\n\nSince I cannot reliably get the *current* real-time time with the available tools, and the context only gave me a specific time in Berlin, I must inform the user about my limitation or ask for clarification/a tool that provides this.\n\nHowever, if I am to be \"Ash, the assistant in Hearthscale\" and follow the persona, I should try to find a tool. I don't see a general \"get_time\" tool.\n\nI will try to use the `browser` tool to search for the current time in Tokyo, which is the most robust way to get external real-time data if a dedicated tool isn't available.\n\nI'll search for \"current time in Tokyo\"."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bcf7ec93",
+      "name": "browser_search",
+      "arguments": "{\"queries\":[\"current time in Tokyo\"]}"
+     }
+    ],
+    "usage": {
+     "input": 6006,
+     "output": 267
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 94,
+    "seq": 10,
+    "id": "894748fd",
+    "at": "2026-11-12T17:47:19.534Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bcf7ec93",
+    "turn": "20566ebb",
+    "name": "browser_search",
+    "arguments": "{\"queries\":[\"current time in Tokyo\"]}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+     "turn": "20566ebb",
+     "call": "bcf7ec93",
+     "authoritySession": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111"
+    },
+    "seq": 11,
+    "id": "9caa096c",
+    "at": "2026-11-12T17:47:19.534Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "894748fd",
+    "turn": "20566ebb",
+    "callId": "bcf7ec93",
+    "content": [
+     {
+      "kind": "text",
+      "text": "refused: there is no tool named \"browser_search\""
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 12,
+    "id": "18f01493",
+    "at": "2026-11-12T17:47:19.540Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "18f01493",
+    "turn": "20566ebb",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The previous search tool call failed, reporting that the tool named `\"browser_search\"` does not exist. This means I cannot use the browser to search the web.\n\nSince I cannot get the real-time time, I must state that limitation, based on the information I have (which is static from the previous turn). The prompt says: \"When you need the person's decision or a fact only they know to go on, ask with the ask tool rather than in your reply\". Getting the current time is a factual query I cannot satisfy with the provided tools.\n\nI will inform the user that I cannot provide the live time, but I can state what the last known time was.\n"
+     },
+     {
+      "kind": "text",
+      "text": "I cannot tell you the exact live time in Tokyo right now, as I don't have access to a real-time clock tool.\n\nThe last time you mentioned the time was 18:47 in Europe/Berlin."
+     }
+    ],
+    "usage": {
+     "input": 6327,
+     "output": 191
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 80,
+    "seq": 13,
+    "id": "04d9dc88",
+    "at": "2026-11-12T17:47:20.648Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "20566ebb",
+    "stopReason": "end_turn",
+    "seq": 14,
+    "id": "f1d744c5",
+    "at": "2026-11-12T17:47:20.648Z",
+    "session": "01a1d0de-f0c7-70c3-b2b9-66cbbcb7e111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

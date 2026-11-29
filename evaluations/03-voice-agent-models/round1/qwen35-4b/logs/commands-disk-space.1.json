@@ -1,0 +1,275 @@
+[
+ {
+  "session": {
+   "id": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie viel platz hab ich noch auf der festplatte?",
+   "createdAt": "2026-11-17T13:47:41.207Z",
+   "updatedAt": "2026-11-17T13:47:50.411Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "2c5f3f71",
+   "entries": 11,
+   "bytes": 4933,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794923261207,
+   "authoritySession": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+   "spent": {
+    "tokens": 14475,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "8243dc8c",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "seq": 1,
+    "id": "7d472bd5",
+    "at": "2026-11-17T13:47:41.207Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "surface",
+     "id": "29c7b520-f4a9-45bc-a880-8b198087d4b8"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie viel platz hab ich noch auf der festplatte?"
+     }
+    ],
+    "seq": 2,
+    "id": "d1105708",
+    "at": "2026-11-17T13:47:41.211Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "surface",
+     "id": "29c7b520-f4a9-45bc-a880-8b198087d4b8"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "6a88ae90",
+    "at": "2026-11-17T13:47:41.234Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "8243dc8c",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "d1105708",
+     "text": "\n\n<turn nonce=\"085f08ac2529\">\nToday is 2026-11-17 (Tuesday). The time is 14:47 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 17664,
+    "seq": 4,
+    "id": "31fd4dcd",
+    "at": "2026-11-17T13:47:41.235Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d1105708",
+    "turn": "8243dc8c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking how much disk space they have left on their hard drive. This is a system question that requires running a command to check disk usage. I should use the bash tool to run a command that shows available disk space.\n\nOn Windows/Git Bash, I can use the `free -h` command or `df -h` to check disk space. Let me use `df -h` which shows the disk space usage in a human-readable format."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "ccd590ab",
+      "name": "bash",
+      "arguments": "{\"command\":\"df -h\"}"
+     }
+    ],
+    "usage": {
+     "input": 6952,
+     "output": 126
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 389,
+    "seq": 5,
+    "id": "3cd5928e",
+    "at": "2026-11-17T13:47:44.631Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "ccd590ab",
+    "turn": "8243dc8c",
+    "name": "bash",
+    "arguments": "{\"command\":\"df -h\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+     "turn": "8243dc8c",
+     "call": "ccd590ab",
+     "authoritySession": "01a1e9c3-6d14-774e-8498-ce226d68abb6"
+    },
+    "seq": 6,
+    "id": "2d5cdc30",
+    "at": "2026-11-17T13:47:44.632Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "8243dc8c",
+    "callId": "ccd590ab",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "d07c0908",
+    "at": "2026-11-17T13:47:44.634Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "ccd590ab",
+    "turn": "8243dc8c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "73207a6a-3d86-47d2-9f69-439a5c08d493"
+    },
+    "seq": 8,
+    "id": "b773e198",
+    "at": "2026-11-17T13:47:44.635Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "3cd5928e",
+    "turn": "8243dc8c",
+    "callId": "ccd590ab",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Filesystem                                                                                    Size  Used Avail Use% Mounted on\nE:/Coding_Worktrees/hearthy-core/apps/platform/target/release/shell                           1.9T  944G  920G  51% /\nC:/Users/user/AppData/Local/Packages/sandbox.{53b750e1-e0d8-41bf-ab8c-38615f4e73b7}/AC/Temp  931G  813G  118G  88% /tmp\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "78b51e10",
+    "at": "2026-11-17T13:47:46.114Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "78b51e10",
+    "turn": "8243dc8c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user asked how much disk space they have left. The output shows two partitions:\n1. The main system partition with 920GB available (51% used)\n2. A temp partition with 118GB available (88% used)\n\nThe main partition (the one with the large 1.9T size) has 920GB available. I should tell them this information clearly in one or two sentences as instructed for spoken messages."
+     },
+     {
+      "kind": "text",
+      "text": "On your main drive you have about 920GB free (51% used of 1.9TB total)."
+     }
+    ],
+    "usage": {
+     "input": 7268,
+     "output": 129
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 247,
+    "seq": 10,
+    "id": "2c5f3f71",
+    "at": "2026-11-17T13:47:50.409Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "8243dc8c",
+    "stopReason": "end_turn",
+    "seq": 11,
+    "id": "bfdbe3c4",
+    "at": "2026-11-17T13:47:50.411Z",
+    "session": "01a1e9c3-6d14-774e-8498-ce226d68abb6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

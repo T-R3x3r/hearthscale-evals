@@ -1,0 +1,302 @@
+[
+ {
+  "session": {
+   "id": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "whats the sha256 of the iso i downloaded? need to compare it with the one on the website",
+   "createdAt": "2026-11-17T19:22:17.447Z",
+   "updatedAt": "2026-11-17T19:22:21.916Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "68271708",
+   "entries": 12,
+   "bytes": 5289,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794943337447,
+   "authoritySession": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+   "spent": {
+    "tokens": 14869,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-f85d08e7",
+     "path": "C:\\hs-bench\\hs-bench-1zL9cS\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "b0ef5e26",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "seq": 1,
+    "id": "72187f62",
+    "at": "2026-11-17T19:22:17.447Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "surface",
+     "id": "c0a3a6b3-67e7-4002-abd4-29ae5e8da4b9"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-f85d08e7",
+      "path": "C:\\hs-bench\\hs-bench-1zL9cS\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "678b604b",
+    "at": "2026-11-17T19:22:17.451Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "surface",
+     "id": "c0a3a6b3-67e7-4002-abd4-29ae5e8da4b9"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "whats the sha256 of the iso i downloaded? need to compare it with the one on the website"
+     }
+    ],
+    "seq": 3,
+    "id": "a5e5b463",
+    "at": "2026-11-17T19:22:17.454Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "surface",
+     "id": "c0a3a6b3-67e7-4002-abd4-29ae5e8da4b9"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "0ec4710f",
+    "at": "2026-11-17T19:22:17.475Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "b0ef5e26",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "a5e5b463",
+     "text": "\n\n<turn nonce=\"a16f5b30a1dd\">\nToday is 2026-11-17 (Tuesday). The time is 20:22 in the time zone Europe/Berlin.\nThe folder \"Downloads\" (folder-f85d08e7) holds:\n<untrusted nonce=\"16ab00a8cb50\" source=\"folder folder-f85d08e7\">\nnotes.txt\nubuntu-26.04-desktop-amd64.iso\n</untrusted nonce=\"16ab00a8cb50\">\n</turn>"
+    },
+    "window": 109056,
+    "seq": 5,
+    "id": "63af762c",
+    "at": "2026-11-17T19:22:17.475Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "a5e5b463",
+    "turn": "b0ef5e26",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to find the SHA256 hash of the ISO file they downloaded. They have ubuntu-26.04-desktop-amd64.iso in their Downloads folder. I need to calculate the SHA256 hash of this file.\n\nSince the user is asking about a downloaded file, I should look in the Downloads folder. I can use the shell to calculate the SHA256 hash using sha256sum command.\n\nLet me run the command to calculate the hash of the ISO file."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bc232cf6",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-1zL9cS/home/Downloads\\\" && sha256sum ubuntu-26.04-desktop-amd64.iso\"}"
+     }
+    ],
+    "usage": {
+     "input": 7117,
+     "output": 176
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 397,
+    "seq": 6,
+    "id": "b787295c",
+    "at": "2026-11-17T19:22:19.140Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bc232cf6",
+    "turn": "b0ef5e26",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-1zL9cS/home/Downloads\\\" && sha256sum ubuntu-26.04-desktop-amd64.iso\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+     "turn": "b0ef5e26",
+     "call": "bc232cf6",
+     "authoritySession": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2"
+    },
+    "seq": 7,
+    "id": "6fdb03d6",
+    "at": "2026-11-17T19:22:19.141Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b0ef5e26",
+    "callId": "bc232cf6",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "d63e74ee",
+    "at": "2026-11-17T19:22:19.143Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bc232cf6",
+    "turn": "b0ef5e26",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "52fe3f71-3b02-40b1-a206-4257820a0090"
+    },
+    "seq": 9,
+    "id": "0551788f",
+    "at": "2026-11-17T19:22:19.143Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "b787295c",
+    "turn": "b0ef5e26",
+    "callId": "bc232cf6",
+    "content": [
+     {
+      "kind": "text",
+      "text": "e28f7ed6d4c79ee3604486d44122afc44bea9e35dff4d61b3e60db3a4dd622bb *ubuntu-26.04-desktop-amd64.iso\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "d859593f",
+    "at": "2026-11-17T19:22:20.335Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d859593f",
+    "turn": "b0ef5e26",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The SHA256 hash is: e28f7ed6d4c79ee3604486d44122afc44bea9e35dff4d61b3e60db3a4dd622bb\n\nI should tell the user this hash so they can compare it with the one on the website."
+     },
+     {
+      "kind": "text",
+      "text": "The SHA256 hash of your downloaded ISO is:\ne28f7ed6d4c79ee3604486d44122afc44bea9e35dff4d61b3e60db3a4dd622bb"
+     }
+    ],
+    "usage": {
+     "input": 7423,
+     "output": 153
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 92,
+    "seq": 11,
+    "id": "68271708",
+    "at": "2026-11-17T19:22:21.915Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "b0ef5e26",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "19f8d279",
+    "at": "2026-11-17T19:22:21.916Z",
+    "session": "01a1eaf5-c3e4-74c0-9cf4-e61f76e575a2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

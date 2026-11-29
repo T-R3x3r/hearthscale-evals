@@ -1,0 +1,436 @@
+[
+ {
+  "session": {
+   "id": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "Biggest video files",
+   "preview": "whats eating all the space in my videos folder? show me the 3 biggest files",
+   "createdAt": "2026-11-17T21:02:11.841Z",
+   "updatedAt": "2026-11-17T21:02:17.776Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "e1443ecb",
+   "entries": 18,
+   "bytes": 8181,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794949331841,
+   "authoritySession": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+   "spent": {
+    "tokens": 17170,
+    "rounds": 3
+   },
+   "roots": [
+    {
+     "handle": "folder-b1341c4e",
+     "path": "C:\\hs-bench\\hs-bench-mEBhfU\\home\\Videos",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "e8ff676f",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "seq": 1,
+    "id": "00da0ef9",
+    "at": "2026-11-17T21:02:11.841Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "surface",
+     "id": "3a7c37b4-80e4-4aad-90db-efc68d6bc4e1"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-b1341c4e",
+      "path": "C:\\hs-bench\\hs-bench-mEBhfU\\home\\Videos",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "57f32307",
+    "at": "2026-11-17T21:02:11.846Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "surface",
+     "id": "3a7c37b4-80e4-4aad-90db-efc68d6bc4e1"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "whats eating all the space in my videos folder? show me the 3 biggest files"
+     }
+    ],
+    "seq": 3,
+    "id": "cb3a0d85",
+    "at": "2026-11-17T21:02:11.849Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "surface",
+     "id": "3a7c37b4-80e4-4aad-90db-efc68d6bc4e1"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "38ae6f6f",
+    "at": "2026-11-17T21:02:11.871Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "e8ff676f",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "cb3a0d85",
+     "text": "\n\n<turn nonce=\"e3f5d9f86913\">\nToday is 2026-11-17 (Tuesday). The time is 22:02 in the time zone Europe/Berlin.\nThe folder \"Videos\" (folder-b1341c4e) holds:\n<untrusted nonce=\"16c3b25005a5\" source=\"folder folder-b1341c4e\">\nBewerbungsvideo_final.mp4\nHochzeit Tanja.mov\nintro.mp4\nKindergeburtstag.mp4\nnotes.txt\nscreen-recording-0412.mp4\nUrlaub Gardasee 2025.mp4\n</untrusted nonce=\"16c3b25005a5\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 5,
+    "id": "bef218f4",
+    "at": "2026-11-17T21:02:11.872Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "cb3a0d85",
+    "turn": "e8ff676f",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to find the file sizes of all the video files in the Videos folder to determine which 3 are the biggest. I'll use bash to list all files with their sizes."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "08dee468",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd folder-b1341c4e && ls -lh Videos/\"}"
+     }
+    ],
+    "usage": {
+     "input": 5307,
+     "output": 81
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 360,
+    "seq": 6,
+    "id": "a4f948a6",
+    "at": "2026-11-17T21:02:12.879Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "08dee468",
+    "turn": "e8ff676f",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd folder-b1341c4e && ls -lh Videos/\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+     "turn": "e8ff676f",
+     "call": "08dee468",
+     "authoritySession": "01a1eb51-3b7e-71e0-8777-41936d040b54"
+    },
+    "seq": 7,
+    "id": "87ed0262",
+    "at": "2026-11-17T21:02:12.880Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e8ff676f",
+    "callId": "08dee468",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "9ef9eebf",
+    "at": "2026-11-17T21:02:12.886Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "08dee468",
+    "turn": "e8ff676f",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a1ade934-9940-4d34-a629-eee1e24c56cf"
+    },
+    "seq": 9,
+    "id": "1e42e600",
+    "at": "2026-11-17T21:02:12.887Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "a4f948a6",
+    "turn": "e8ff676f",
+    "callId": "08dee468",
+    "content": [
+     {
+      "kind": "text",
+      "text": "/usr/bin/bash: line 1: cd: folder-b1341c4e: No such file or directory\n\n\"folder-b1341c4e\" is a root handle, not a path: in bash, use its path \"C:/hs-bench/hs-bench-mEBhfU/home/Videos\".\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 10,
+    "id": "24f67e2a",
+    "at": "2026-11-17T21:02:14.206Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "24f67e2a",
+    "turn": "e8ff676f",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to use the actual path \"C:/hs-bench/hs-bench-mEBhfU/home/Videos\" for the bash command since folder-b1341c4e is a root handle, not a path."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "3a3f5d5e",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -lh \\\"C:/hs-bench/hs-bench-mEBhfU/home/Videos\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5518,
+     "output": 97
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 84,
+    "seq": 11,
+    "id": "99ed3d4c",
+    "at": "2026-11-17T21:02:14.972Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "3a3f5d5e",
+    "turn": "e8ff676f",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -lh \\\"C:/hs-bench/hs-bench-mEBhfU/home/Videos\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+     "turn": "e8ff676f",
+     "call": "3a3f5d5e",
+     "authoritySession": "01a1eb51-3b7e-71e0-8777-41936d040b54"
+    },
+    "seq": 12,
+    "id": "c73a26a8",
+    "at": "2026-11-17T21:02:14.973Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e8ff676f",
+    "callId": "3a3f5d5e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "adfcc7ca",
+    "at": "2026-11-17T21:02:14.975Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "3a3f5d5e",
+    "turn": "e8ff676f",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a1ade934-9940-4d34-a629-eee1e24c56cf"
+    },
+    "seq": 14,
+    "id": "a97c53cc",
+    "at": "2026-11-17T21:02:14.975Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "99ed3d4c",
+    "turn": "e8ff676f",
+    "callId": "3a3f5d5e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "total 4.1M\n-rw-r--r-- 1 user 197609 1.1M Nov 15 15:08 Bewerbungsvideo_final.mp4\n-rw-r--r-- 1 user 197609 1.3M Nov 15 15:08 Hochzeit Tanja.mov\n-rw-r--r-- 1 user 197609 596K Nov 15 15:08 Kindergeburtstag.mp4\n-rw-r--r-- 1 user 197609 879K Nov 15 15:08 Urlaub Gardasee 2025.mp4\n-rw-r--r-- 1 user 197609  79K Nov 15 15:08 intro.mp4\n-rw-r--r-- 1 user 197609   37 Nov 15 15:08 notes.txt\n-rw-r--r-- 1 user 197609 245K Nov 15 15:08 screen-recording-0412.mp4\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "9f536310",
+    "at": "2026-11-17T21:02:15.523Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9f536310",
+    "turn": "e8ff676f",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The output shows the file sizes clearly. I can identify the 3 biggest files and present them to the user."
+     },
+     {
+      "kind": "text",
+      "text": "Here are your 3 biggest video files:\n\n1. **Bewerbungsvideo_final.mp4** - 1.1M (197,609 bytes)\n2. **Hochzeit Tanja.mov** - 1.3M (197,609 bytes)  \n3. **Urlaub Gardasee 2025.mp4** - 879K (879,000 bytes)\n\nYour **Hochzeit Tanja.mov** file is the largest at 1.3M, followed by **Bewerbungsvideo_final.mp4** at 1.1M, then **Urlaub Gardasee 2025.mp4** at 879K. Together, these three files take up about 3.3M of your 4.1M folder total."
+     }
+    ],
+    "usage": {
+     "input": 5957,
+     "output": 210
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 132,
+    "seq": 16,
+    "id": "e1443ecb",
+    "at": "2026-11-17T21:02:17.484Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "e8ff676f",
+    "stopReason": "end_turn",
+    "seq": 17,
+    "id": "cdbb0f76",
+    "at": "2026-11-17T21:02:17.485Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Biggest video files",
+    "seq": 18,
+    "id": "79b09fbd",
+    "at": "2026-11-17T21:02:17.776Z",
+    "session": "01a1eb51-3b7e-71e0-8777-41936d040b54",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

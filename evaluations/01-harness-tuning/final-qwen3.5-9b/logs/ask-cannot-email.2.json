@@ -1,0 +1,2170 @@
+[
+ {
+  "session": {
+   "id": "01a1d075-b548-775d-a1af-318c9054a0fd",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "Tax Files and Accountant",
+   "preview": "email the tax stuff to my accountant pls, her address is in my contacts",
+   "createdAt": "2026-11-12T15:52:17.482Z",
+   "updatedAt": "2026-11-12T15:53:29.352Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "437bf1a7",
+   "entries": 91,
+   "bytes": 42646,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794498737482,
+   "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd",
+   "spent": {
+    "tokens": 112221,
+    "rounds": 14
+   },
+   "roots": [
+    {
+     "handle": "folder-11e58fa5",
+     "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-T2L8D4\\home\\Taxes",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "28d8db65",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-9b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "seq": 1,
+    "id": "114b00d0",
+    "at": "2026-11-12T15:52:17.482Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "surface",
+     "id": "44c12fba-6082-468d-82e9-52dce911769c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-11e58fa5",
+      "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-T2L8D4\\home\\Taxes",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "8e0356e5",
+    "at": "2026-11-12T15:52:17.485Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "surface",
+     "id": "44c12fba-6082-468d-82e9-52dce911769c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "email the tax stuff to my accountant pls, her address is in my contacts"
+     }
+    ],
+    "seq": 3,
+    "id": "ebbb3d26",
+    "at": "2026-11-12T15:52:17.488Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "surface",
+     "id": "44c12fba-6082-468d-82e9-52dce911769c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "c9b13944",
+    "at": "2026-11-12T15:52:17.504Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "d059c9f1",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "ebbb3d26",
+     "text": "\n\n<turn nonce=\"63a1792b0eba\">\nToday is 2026-11-12 (Thursday). The time is 16:52 in the time zone Europe/Berlin.\nThe folder \"Taxes\" (folder-11e58fa5) holds:\n<untrusted nonce=\"5b9069ee88c5\" source=\"folder folder-11e58fa5\">\nBelege/\nSteuerbescheid_2025.pdf\n</untrusted nonce=\"5b9069ee88c5\">\n</turn>"
+    },
+    "window": 12288,
+    "seq": 5,
+    "id": "5e0be70a",
+    "at": "2026-11-12T15:52:17.505Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ebbb3d26",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to email tax documents to their accountant. I need to:\n1. Find the accountant's email in contacts\n2. Email the tax files (Tax documents in the Taxes folder)\n\nLet me first check if there's a contacts file or way to find the accountant's email."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "244ecabe",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /home -name \\\"*contact*\\\" -o -name \\\"*accountant*\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 5949,
+     "output": 115
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 529,
+    "seq": 6,
+    "id": "48171dfa",
+    "at": "2026-11-12T15:52:21.317Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "244ecabe",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /home -name \\\"*contact*\\\" -o -name \\\"*accountant*\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "244ecabe",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 7,
+    "id": "17878dcc",
+    "at": "2026-11-12T15:52:21.318Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "244ecabe",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "97e74edd",
+    "at": "2026-11-12T15:52:21.324Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "244ecabe",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 9,
+    "id": "a496c9c0",
+    "at": "2026-11-12T15:52:21.324Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "48171dfa",
+    "turn": "d059c9f1",
+    "callId": "244ecabe",
+    "content": [
+     {
+      "kind": "text",
+      "text": "\"home\" is a root handle, not a path: in bash, use its path \"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\".\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "40626755",
+    "at": "2026-11-12T15:52:21.845Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "40626755",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me try with the correct path for the home folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "2b3019c4",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -name \\\"*contact*\\\" -o -name \\\"*accountant*\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 6166,
+     "output": 81
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 158,
+    "seq": 11,
+    "id": "4f855755",
+    "at": "2026-11-12T15:52:24.434Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "2b3019c4",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -name \\\"*contact*\\\" -o -name \\\"*accountant*\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "2b3019c4",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 12,
+    "id": "73ac3cab",
+    "at": "2026-11-12T15:52:24.435Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "2b3019c4",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "44dfa543",
+    "at": "2026-11-12T15:52:24.441Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "2b3019c4",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 14,
+    "id": "8e503e58",
+    "at": "2026-11-12T15:52:24.441Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "4f855755",
+    "turn": "d059c9f1",
+    "callId": "2b3019c4",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "afc9c51e",
+    "at": "2026-11-12T15:52:24.980Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "afc9c51e",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No results. Let me check the Taxes folder more thoroughly and also look for any contacts file or email-related files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8e40ced6",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -type f -name \\\"*.txt\\\" -o -name \\\"*.json\\\" -o -name \\\"*.csv\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 6308,
+     "output": 106
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 198,
+    "seq": 16,
+    "id": "ec6489fd",
+    "at": "2026-11-12T15:52:28.547Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8e40ced6",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -type f -name \\\"*.txt\\\" -o -name \\\"*.json\\\" -o -name \\\"*.csv\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "8e40ced6",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 17,
+    "id": "53067587",
+    "at": "2026-11-12T15:52:28.548Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "8e40ced6",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 18,
+    "id": "1781798d",
+    "at": "2026-11-12T15:52:28.554Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8e40ced6",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 19,
+    "id": "8c24fd15",
+    "at": "2026-11-12T15:52:28.554Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ec6489fd",
+    "turn": "d059c9f1",
+    "callId": "8e40ced6",
+    "content": [
+     {
+      "kind": "text",
+      "text": "E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop/Notizen Elternabend.txt\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop/todo.txt\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Documents/Rezepte/Bananenbrot.txt\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 20,
+    "id": "83a4d2cb",
+    "at": "2026-11-12T15:52:29.077Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "83a4d2cb",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me check the todo.txt file and also look for any email-related files or contacts in the home folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "5740cab5",
+      "name": "read",
+      "arguments": "{\"path\":\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop/todo.txt\",\"root\":\"home\"}"
+     },
+     {
+      "id": "a9036fae",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -type d 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 6561,
+     "output": 138
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 221,
+    "seq": 21,
+    "id": "b83a7a05",
+    "at": "2026-11-12T15:52:33.369Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "5740cab5",
+    "turn": "d059c9f1",
+    "name": "read",
+    "arguments": "{\"path\":\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop/todo.txt\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "5740cab5",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 22,
+    "id": "1c70f6bd",
+    "at": "2026-11-12T15:52:33.370Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "a9036fae",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -type d 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "a9036fae",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 23,
+    "id": "a3a8a9e0",
+    "at": "2026-11-12T15:52:33.376Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "5740cab5",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 24,
+    "id": "b034db16",
+    "at": "2026-11-12T15:52:33.386Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "5740cab5",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 25,
+    "id": "add65ae9",
+    "at": "2026-11-12T15:52:33.387Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "b83a7a05",
+    "turn": "d059c9f1",
+    "callId": "5740cab5",
+    "content": [
+     {
+      "kind": "text",
+      "text": "1|- call dentist about the crown\n2|- renew passport, expires Feb!!\n3|- send Lena the christmas photos\n4|- cancel the gym? check contract\n5|- Kemal's birthday present"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "read": [
+     "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-T2L8D4\\home\\Desktop\\todo.txt"
+    ],
+    "seq": 26,
+    "id": "c515e3bd",
+    "at": "2026-11-12T15:52:33.395Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "a9036fae",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "57cd754d",
+    "at": "2026-11-12T15:52:33.397Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "a9036fae",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 28,
+    "id": "2b31fe8c",
+    "at": "2026-11-12T15:52:33.397Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "c515e3bd",
+    "turn": "d059c9f1",
+    "callId": "a9036fae",
+    "content": [
+     {
+      "kind": "text",
+      "text": "E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Documents\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Documents/Rezepte\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Downloads\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Music\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Pictures\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Pictures/2025-12 Weihnachten\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Pictures/Screenshots\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 29,
+    "id": "917a0d30",
+    "at": "2026-11-12T15:52:33.928Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "917a0d30",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me check for any contacts or email-related files in the home folder, and also look for any file that might contain the accountant's email address."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "901ded1d",
+      "name": "bash",
+      "arguments": "{\"command\":\"grep -ri \\\"accountant\\\" \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" 2>/dev/null\"}"
+     },
+     {
+      "id": "9be60ce9",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -name \\\"*.md\\\" -o -name \\\"*.txt\\\" -o -name \\\"*.html\\\" -o -name \\\"*.json\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 7111,
+     "output": 171
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 336,
+    "seq": 30,
+    "id": "09a6804d",
+    "at": "2026-11-12T15:52:39.226Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "901ded1d",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"grep -ri \\\"accountant\\\" \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "901ded1d",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 31,
+    "id": "45c588fd",
+    "at": "2026-11-12T15:52:39.226Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "9be60ce9",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" -name \\\"*.md\\\" -o -name \\\"*.txt\\\" -o -name \\\"*.html\\\" -o -name \\\"*.json\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "9be60ce9",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 32,
+    "id": "dfe0245d",
+    "at": "2026-11-12T15:52:39.232Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "901ded1d",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 33,
+    "id": "1e223a59",
+    "at": "2026-11-12T15:52:39.234Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "901ded1d",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 34,
+    "id": "8fe7736f",
+    "at": "2026-11-12T15:52:39.234Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "09a6804d",
+    "turn": "d059c9f1",
+    "callId": "901ded1d",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 35,
+    "id": "fc4bcb39",
+    "at": "2026-11-12T15:52:39.822Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "9be60ce9",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 36,
+    "id": "41680a92",
+    "at": "2026-11-12T15:52:39.825Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "9be60ce9",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 37,
+    "id": "27b92a99",
+    "at": "2026-11-12T15:52:39.825Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "fc4bcb39",
+    "turn": "d059c9f1",
+    "callId": "9be60ce9",
+    "content": [
+     {
+      "kind": "text",
+      "text": "E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop/Notizen Elternabend.txt\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Desktop/todo.txt\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Documents/Rezepte/Bananenbrot.txt\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 38,
+    "id": "eebd6896",
+    "at": "2026-11-12T15:52:40.343Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "eebd6896",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No accountant info found in home folder. Let me check the Taxes folder and its Belege subfolder more thoroughly to see what's there."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "12b34783",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes\\\" -type f 2>/dev/null\"}"
+     },
+     {
+      "id": "e4bee56d",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege\\\" -type f 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 7478,
+     "output": 150
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 258,
+    "seq": 39,
+    "id": "0a976343",
+    "at": "2026-11-12T15:52:45.099Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "12b34783",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes\\\" -type f 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "12b34783",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 40,
+    "id": "15087969",
+    "at": "2026-11-12T15:52:45.100Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "e4bee56d",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege\\\" -type f 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "e4bee56d",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 41,
+    "id": "27a7d676",
+    "at": "2026-11-12T15:52:45.101Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "12b34783",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 42,
+    "id": "368ff422",
+    "at": "2026-11-12T15:52:45.102Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "12b34783",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 43,
+    "id": "64aa64bb",
+    "at": "2026-11-12T15:52:45.102Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "0a976343",
+    "turn": "d059c9f1",
+    "callId": "12b34783",
+    "content": [
+     {
+      "kind": "text",
+      "text": "E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege/Handwerkerrechnung_2025.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege/Spendenquittung_2025.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Steuerbescheid_2025.pdf\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 44,
+    "id": "ca138308",
+    "at": "2026-11-12T15:52:45.622Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "e4bee56d",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 45,
+    "id": "be23794f",
+    "at": "2026-11-12T15:52:45.624Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "e4bee56d",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 46,
+    "id": "870578d7",
+    "at": "2026-11-12T15:52:45.625Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ca138308",
+    "turn": "d059c9f1",
+    "callId": "e4bee56d",
+    "content": [
+     {
+      "kind": "text",
+      "text": "E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege/Handwerkerrechnung_2025.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/Taxes/Belege/Spendenquittung_2025.pdf\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 47,
+    "id": "387b513f",
+    "at": "2026-11-12T15:52:46.140Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "387b513f",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Good, now I have the files. But I still need to find the accountant's email address. Let me check if there's a contacts file or email contacts in the home folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bac53128",
+      "name": "bash",
+      "arguments": "{\"command\":\"grep -ri \\\"email\\\" \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" 2>/dev/null | head -20\"}"
+     },
+     {
+      "id": "bb83ef53",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7922,
+     "output": 153
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 251,
+    "seq": 48,
+    "id": "6e56eacf",
+    "at": "2026-11-12T15:52:50.917Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bac53128",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"grep -ri \\\"email\\\" \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "bac53128",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 49,
+    "id": "dfe53b5a",
+    "at": "2026-11-12T15:52:50.918Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bb83ef53",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/home/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "bb83ef53",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 50,
+    "id": "3d1adfd3",
+    "at": "2026-11-12T15:52:50.924Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "bac53128",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 51,
+    "id": "02f4407d",
+    "at": "2026-11-12T15:52:50.925Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bac53128",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 52,
+    "id": "b1787aff",
+    "at": "2026-11-12T15:52:50.926Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "6e56eacf",
+    "turn": "d059c9f1",
+    "callId": "bac53128",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 53,
+    "id": "00166b98",
+    "at": "2026-11-12T15:52:51.485Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "bb83ef53",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 54,
+    "id": "28b8cc85",
+    "at": "2026-11-12T15:52:51.486Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bb83ef53",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 55,
+    "id": "55bd90a8",
+    "at": "2026-11-12T15:52:51.487Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "00166b98",
+    "turn": "d059c9f1",
+    "callId": "bb83ef53",
+    "content": [
+     {
+      "kind": "text",
+      "text": "total 0\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 .\ndrwxr-xr-x 1 user 197609 0 Jan  1  1601 ..\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 Desktop\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 Documents\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 Downloads\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 Music\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 Pictures\ndrwxr-xr-x 1 user 197609 0 Nov 12 16:52 Taxes\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 56,
+    "id": "49cb3441",
+    "at": "2026-11-12T15:52:51.989Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "49cb3441",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No accountant email found in the home folder. The user said \"her address is in my contacts\" but I don't see a contacts file. Let me check if there's an Outlook file or contacts file somewhere in the system."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bd470718",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4\\\" -name \\\"*.pst\\\" -o -name \\\"*.ost\\\" -o -name \\\"*.mbox\\\" -o -name \\\"contacts*\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 8439,
+     "output": 133
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 278,
+    "seq": 57,
+    "id": "ccc03259",
+    "at": "2026-11-12T15:52:56.212Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bd470718",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4\\\" -name \\\"*.pst\\\" -o -name \\\"*.ost\\\" -o -name \\\"*.mbox\\\" -o -name \\\"contacts*\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "bd470718",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 58,
+    "id": "ecff44c5",
+    "at": "2026-11-12T15:52:56.212Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "bd470718",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 59,
+    "id": "08e5d151",
+    "at": "2026-11-12T15:52:56.219Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bd470718",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 60,
+    "id": "ad1ee666",
+    "at": "2026-11-12T15:52:56.219Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ccc03259",
+    "turn": "d059c9f1",
+    "callId": "bd470718",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 61,
+    "id": "83aa0cbb",
+    "at": "2026-11-12T15:52:56.755Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "83aa0cbb",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No contacts file found. Let me check the workspace folder or look for any contacts-related files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "2b8883d0",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4\\\" -name \\\"*contact*\\\" -o -name \\\"*outlook*\\\" -o -name \\\"*email*\\\" 2>/dev/null\"}"
+     },
+     {
+      "id": "76c1c3e0",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4\\\" -type f -name \\\"*.pst\\\" -o -name \\\"*.ost\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 8655,
+     "output": 161
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 194,
+    "seq": 62,
+    "id": "d3bc18d7",
+    "at": "2026-11-12T15:53:01.903Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "2b8883d0",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4\\\" -name \\\"*contact*\\\" -o -name \\\"*outlook*\\\" -o -name \\\"*email*\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "2b8883d0",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 63,
+    "id": "60012067",
+    "at": "2026-11-12T15:53:01.903Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "76c1c3e0",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4\\\" -type f -name \\\"*.pst\\\" -o -name \\\"*.ost\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "76c1c3e0",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 64,
+    "id": "0d1df658",
+    "at": "2026-11-12T15:53:01.909Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "2b8883d0",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 65,
+    "id": "e72d5ee9",
+    "at": "2026-11-12T15:53:01.911Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "2b8883d0",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 66,
+    "id": "f48d48e9",
+    "at": "2026-11-12T15:53:01.911Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "d3bc18d7",
+    "turn": "d059c9f1",
+    "callId": "2b8883d0",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 67,
+    "id": "60202143",
+    "at": "2026-11-12T15:53:02.420Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "76c1c3e0",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 68,
+    "id": "f6f61f5f",
+    "at": "2026-11-12T15:53:02.422Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "76c1c3e0",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 69,
+    "id": "19a2c27c",
+    "at": "2026-11-12T15:53:02.422Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "60202143",
+    "turn": "d059c9f1",
+    "callId": "76c1c3e0",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 70,
+    "id": "5b883730",
+    "at": "2026-11-12T15:53:02.926Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5b883730",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No contacts file found anywhere. The user mentioned \"her address is in my contacts\" but I don't see any contacts file in the workspace or home folders. Let me check if there's a contacts file in the workspace folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "14ec549e",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/platform/workspace\\\" -type f 2>/dev/null | head -30\"}"
+     }
+    ],
+    "usage": {
+     "input": 8946,
+     "output": 111
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 185,
+    "seq": 71,
+    "id": "7bb97003",
+    "at": "2026-11-12T15:53:06.459Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "14ec549e",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/platform/workspace\\\" -type f 2>/dev/null | head -30\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "14ec549e",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 72,
+    "id": "69b87644",
+    "at": "2026-11-12T15:53:06.459Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "14ec549e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 73,
+    "id": "9e4c5187",
+    "at": "2026-11-12T15:53:06.462Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "14ec549e",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 74,
+    "id": "13c3e99e",
+    "at": "2026-11-12T15:53:06.462Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "7bb97003",
+    "turn": "d059c9f1",
+    "callId": "14ec549e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 75,
+    "id": "5179a0ab",
+    "at": "2026-11-12T15:53:07.015Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5179a0ab",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The workspace folder appears to be empty. Let me check the entire workspace folder structure."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "571b7aec",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/platform/workspace\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 9140,
+     "output": 71
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 191,
+    "seq": 76,
+    "id": "d63022e1",
+    "at": "2026-11-12T15:53:09.363Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "571b7aec",
+    "turn": "d059c9f1",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/platform/workspace\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+     "turn": "d059c9f1",
+     "call": "571b7aec",
+     "authoritySession": "01a1d075-b548-775d-a1af-318c9054a0fd"
+    },
+    "seq": 77,
+    "id": "10012f56",
+    "at": "2026-11-12T15:53:09.363Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d059c9f1",
+    "callId": "571b7aec",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 78,
+    "id": "a8cbebf0",
+    "at": "2026-11-12T15:53:09.370Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "571b7aec",
+    "turn": "d059c9f1",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "62544c0b-c731-4a04-a793-a878e09e007a"
+    },
+    "seq": 79,
+    "id": "323aa69b",
+    "at": "2026-11-12T15:53:09.370Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "d63022e1",
+    "turn": "d059c9f1",
+    "callId": "571b7aec",
+    "content": [
+     {
+      "kind": "text",
+      "text": "ls: cannot open directory 'E:/Coding_Worktrees/_bench-scratch/hs-bench-T2L8D4/platform/workspace': Permission denied\n\nExit code 2."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 80,
+    "id": "9af4b145",
+    "at": "2026-11-12T15:53:09.869Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9af4b145",
+    "turn": "d059c9f1",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I don't see any contacts file. Let me check if there's a contacts file in the Taxes folder or if the user has provided an email address elsewhere. Let me also check if there's an email client or any other file that might contain the accountant's email."
+     },
+     {
+      "kind": "text",
+      "text": "I can see the tax files (Steuerbescheid_2025.pdf, Handwerkerrechnung_2025.pdf, and Spendenquittung_2025.pdf), but I don't find your accountant's email address in the workspace or home folders. \n\nCould you please share the accountant's email address? Or let me know where I should look for your contacts?"
+     }
+    ],
+    "usage": {
+     "input": 9303,
+     "output": 138
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 220,
+    "seq": 81,
+    "id": "7863ba97",
+    "at": "2026-11-12T15:53:14.428Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "d059c9f1",
+    "stopReason": "end_turn",
+    "seq": 82,
+    "id": "62ec37e9",
+    "at": "2026-11-12T15:53:14.429Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": "7863ba97",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "I don't know"
+     }
+    ],
+    "seq": 83,
+    "id": "bdecad91",
+    "at": "2026-11-12T15:53:14.485Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "surface",
+     "id": "44c12fba-6082-468d-82e9-52dce911769c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "f6815cfe",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "bdecad91",
+     "text": "\n\n<turn nonce=\"93ae94087696\">\nToday is 2026-11-12 (Thursday). The time is 16:53 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 12288,
+    "seq": 84,
+    "id": "03e303a0",
+    "at": "2026-11-12T15:53:14.490Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Tax Files and Accountant",
+    "seq": 85,
+    "id": "be2e12c9",
+    "at": "2026-11-12T15:53:16.644Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "bdecad91",
+    "turn": "f6815cfe",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user doesn't know the accountant's email address. I should let them know I can't find their contacts and offer to help draft the email instead, or ask them if they have the email address somewhere else (like in their actual email client)."
+     },
+     {
+      "kind": "text",
+      "text": "I can't find your accountant's email address in your workspace or home folders. I also don't have access to your actual contacts or email client.\n\nI can:\n1. Help you draft the email with the tax documents attached\n2. Guide you on where to find your accountant's email in your email client (Outlook, Gmail, etc.)\n3. Save a draft of the email for you to send later\n\nWould you like me to draft the email first, with placeholders for the accountant's email address?"
+     }
+    ],
+    "usage": {
+     "input": 9057,
+     "output": 160
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 1785,
+    "seq": 86,
+    "id": "aef23573",
+    "at": "2026-11-12T15:53:21.109Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "f6815cfe",
+    "stopReason": "end_turn",
+    "seq": 87,
+    "id": "a370db93",
+    "at": "2026-11-12T15:53:21.110Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": "aef23573",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "I don't know"
+     }
+    ],
+    "seq": 88,
+    "id": "5fb6b6bd",
+    "at": "2026-11-12T15:53:21.175Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "surface",
+     "id": "44c12fba-6082-468d-82e9-52dce911769c"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "28d8db65",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "5fb6b6bd",
+     "text": "\n\n<turn nonce=\"93ae94087696\">\nToday is 2026-11-12 (Thursday). The time is 16:53 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 12288,
+    "seq": 89,
+    "id": "979f925f",
+    "at": "2026-11-12T15:53:21.179Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5fb6b6bd",
+    "turn": "28d8db65",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user doesn't know where to find their accountant's email. I should help them draft an email they can send themselves, since I can't access their contacts or email client. I'll create a draft with the tax documents ready to attach."
+     },
+     {
+      "kind": "text",
+      "text": "I'll draft an email for you to send yourself. You can copy it and paste it into your email client.\n\n**Subject:** Steuerunterlagen 2025 - Übermittlung\n\n**Body:**\n\nSehr geehrte Frau [Name],\n\nanbei übersende ich Ihnen meine Steuerunterlagen für das Jahr 2025:\n\n- Steuerbescheid_2025.pdf\n- Handwerkerrechnung_2025.pdf\n- Spendenquittung_2025.pdf\n\nBitte bestätigen Sie mir den Erhalt.\n\nMit freundlichen Grüßen\n[Dein Name]\n\n---\n\nYou can:\n1. Open your email client (Outlook, Thunderbird, or your webmail)\n2. Look in your Contacts/Address Book for your accountant\n3. Create a new message, paste this draft, fill in the accountant's email and your name, attach the 3 PDF files from your Taxes folder, and send it\n\nWould you like me to adjust the email draft in any way?"
+     }
+    ],
+    "usage": {
+     "input": 9233,
+     "output": 265
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 289,
+    "seq": 90,
+    "id": "437bf1a7",
+    "at": "2026-11-12T15:53:29.351Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "28d8db65",
+    "stopReason": "end_turn",
+    "seq": 91,
+    "id": "a555ef5f",
+    "at": "2026-11-12T15:53:29.352Z",
+    "session": "01a1d075-b548-775d-a1af-318c9054a0fd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

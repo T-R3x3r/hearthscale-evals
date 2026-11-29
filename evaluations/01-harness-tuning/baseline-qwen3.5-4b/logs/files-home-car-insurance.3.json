@@ -1,0 +1,1265 @@
+[
+ {
+  "session": {
+   "id": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "Car insurance letter",
+   "preview": "where's my car insurance letter? need to know what i pay next year",
+   "createdAt": "2026-11-11T16:20:37.816Z",
+   "updatedAt": "2026-11-11T16:20:50.562Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "1f90793b",
+   "entries": 52,
+   "bytes": 22071,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794414037816,
+   "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+   "spent": {
+    "tokens": 108165,
+    "rounds": 10
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "df46ad9c",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "seq": 1,
+    "id": "3eaaeaca",
+    "at": "2026-11-11T16:20:37.816Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "surface",
+     "id": "99e6bca1-d908-4b59-8c30-63a1b76593a2"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "where's my car insurance letter? need to know what i pay next year"
+     }
+    ],
+    "seq": 2,
+    "id": "316e2517",
+    "at": "2026-11-11T16:20:37.820Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "surface",
+     "id": "99e6bca1-d908-4b59-8c30-63a1b76593a2"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "e36c69c2",
+    "at": "2026-11-11T16:20:37.838Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "df46ad9c",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "316e2517",
+     "text": "\n\n<turn nonce=\"e43f6351390a\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "57041fcb",
+    "at": "2026-11-11T16:20:37.839Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "316e2517",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking about their car insurance letter and what they pay next year. I need to search for this in their files. Let me first look in their workspace or home directory for any insurance-related documents."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "05c2c252",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"workspace\\\" -o -path \\\"*/home\\\" -name \\\"*insurance*\\\" -o -path \\\"*/home\\\" -name \\\"*policy*\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 10384,
+     "output": 110
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 299,
+    "seq": 5,
+    "id": "0b15d2d6",
+    "at": "2026-11-11T16:20:38.962Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "05c2c252",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"workspace\\\" -o -path \\\"*/home\\\" -name \\\"*insurance*\\\" -o -path \\\"*/home\\\" -name \\\"*policy*\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "05c2c252",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 6,
+    "id": "52ae80fd",
+    "at": "2026-11-11T16:20:38.962Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "05c2c252",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "84e2f4aa",
+    "at": "2026-11-11T16:20:38.969Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "05c2c252",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 8,
+    "id": "7b8a9e4a",
+    "at": "2026-11-11T16:20:38.969Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "0b15d2d6",
+    "turn": "df46ad9c",
+    "callId": "05c2c252",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "8b6b209c",
+    "at": "2026-11-11T16:20:39.493Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8b6b209c",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to search for car insurance documents more thoroughly. Let me check the home directory and workspace for any documents related to car insurance."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "2a006df3",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"home\\\" -type f -name \\\"*insurance*\\\" -o -find \\\"home\\\" -type f -name \\\"*policy*\\\" -o -find \\\"home\\\" -type f -name \\\"*car*\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 10471,
+     "output": 102
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 149,
+    "seq": 10,
+    "id": "d897efaa",
+    "at": "2026-11-11T16:20:40.436Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "2a006df3",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"home\\\" -type f -name \\\"*insurance*\\\" -o -find \\\"home\\\" -type f -name \\\"*policy*\\\" -o -find \\\"home\\\" -type f -name \\\"*car*\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "2a006df3",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 11,
+    "id": "2b96cb4b",
+    "at": "2026-11-11T16:20:40.437Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "2a006df3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "2b62f7ba",
+    "at": "2026-11-11T16:20:40.443Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "2a006df3",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 13,
+    "id": "03bfaca0",
+    "at": "2026-11-11T16:20:40.443Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "d897efaa",
+    "turn": "df46ad9c",
+    "callId": "2a006df3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 14,
+    "id": "5f1b30c9",
+    "at": "2026-11-11T16:20:40.977Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5f1b30c9",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to search for insurance documents in the home directory. Let me try a more comprehensive search."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bb342b32",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"home\\\" -type f 2>/dev/null | head -30\"}"
+     }
+    ],
+    "usage": {
+     "input": 10565,
+     "output": 65
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 115,
+    "seq": 15,
+    "id": "8ff92d7d",
+    "at": "2026-11-11T16:20:41.597Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bb342b32",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"home\\\" -type f 2>/dev/null | head -30\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "bb342b32",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 16,
+    "id": "2baff8a6",
+    "at": "2026-11-11T16:20:41.598Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "bb342b32",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "63ec3a6c",
+    "at": "2026-11-11T16:20:41.604Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bb342b32",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 18,
+    "id": "e0709910",
+    "at": "2026-11-11T16:20:41.604Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "8ff92d7d",
+    "turn": "df46ad9c",
+    "callId": "bb342b32",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "6e2b609a",
+    "at": "2026-11-11T16:20:42.132Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "6e2b609a",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The find commands aren't returning results. Let me check what's actually in the home directory."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "0be5cc8a",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la \\\"home\\\" 2>/dev/null || echo \\\"home directory not accessible\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10629,
+     "output": 66
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 128,
+    "seq": 20,
+    "id": "3d1ed63e",
+    "at": "2026-11-11T16:20:42.759Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "0be5cc8a",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la \\\"home\\\" 2>/dev/null || echo \\\"home directory not accessible\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "0be5cc8a",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 21,
+    "id": "56834c38",
+    "at": "2026-11-11T16:20:42.760Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "0be5cc8a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "a40cad74",
+    "at": "2026-11-11T16:20:42.766Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "0be5cc8a",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 23,
+    "id": "69f2cc3a",
+    "at": "2026-11-11T16:20:42.766Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "3d1ed63e",
+    "turn": "df46ad9c",
+    "callId": "0be5cc8a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "home directory not accessible\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 24,
+    "id": "0cf1e353",
+    "at": "2026-11-11T16:20:43.289Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "0cf1e353",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The home directory is read-only or not accessible. Let me search in the workspace directory instead."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "0f40ab08",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"workspace\\\" -type f -name \\\"*insurance*\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 10700,
+     "output": 64
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 129,
+    "seq": 25,
+    "id": "c080ae6f",
+    "at": "2026-11-11T16:20:43.913Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "0f40ab08",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"workspace\\\" -type f -name \\\"*insurance*\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "0f40ab08",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 26,
+    "id": "38a09f54",
+    "at": "2026-11-11T16:20:43.914Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "0f40ab08",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "a64c8934",
+    "at": "2026-11-11T16:20:43.920Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "0f40ab08",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 28,
+    "id": "69d058a3",
+    "at": "2026-11-11T16:20:43.920Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "c080ae6f",
+    "turn": "df46ad9c",
+    "callId": "0f40ab08",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 29,
+    "id": "f8a5a127",
+    "at": "2026-11-11T16:20:44.429Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "f8a5a127",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I can't find any insurance-related files in the workspace or home directories. Let me search more broadly."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "d7ba9de3",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"workspace\\\" -type f 2>/dev/null | head -50\"}"
+     }
+    ],
+    "usage": {
+     "input": 10764,
+     "output": 66
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 139,
+    "seq": 30,
+    "id": "f19ebdec",
+    "at": "2026-11-11T16:20:45.071Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "d7ba9de3",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"workspace\\\" -type f 2>/dev/null | head -50\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "d7ba9de3",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 31,
+    "id": "488db880",
+    "at": "2026-11-11T16:20:45.072Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "d7ba9de3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 32,
+    "id": "d581cb97",
+    "at": "2026-11-11T16:20:45.073Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "d7ba9de3",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 33,
+    "id": "67ee8921",
+    "at": "2026-11-11T16:20:45.074Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "f19ebdec",
+    "turn": "df46ad9c",
+    "callId": "d7ba9de3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 34,
+    "id": "8e3cecd7",
+    "at": "2026-11-11T16:20:45.578Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8e3cecd7",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking for their car insurance letter to find out what they pay next year. I need to search for files related to insurance, policy, or car documents. Let me try different search approaches."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "885b7a94",
+      "name": "bash",
+      "arguments": "{\"command\":\"grep -r \\\"insurance\\\" \\\"workspace\\\" --include=\\\"*.pdf\\\" --include=\\\"*.txt\\\" --include=\\\"*.doc\\\" --include=\\\"*.docx\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 10828,
+     "output": 113
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 132,
+    "seq": 35,
+    "id": "99d708de",
+    "at": "2026-11-11T16:20:46.557Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "885b7a94",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"grep -r \\\"insurance\\\" \\\"workspace\\\" --include=\\\"*.pdf\\\" --include=\\\"*.txt\\\" --include=\\\"*.doc\\\" --include=\\\"*.docx\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "885b7a94",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 36,
+    "id": "523e6f31",
+    "at": "2026-11-11T16:20:46.557Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "885b7a94",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 37,
+    "id": "cc7c0171",
+    "at": "2026-11-11T16:20:46.563Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "885b7a94",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 38,
+    "id": "12865033",
+    "at": "2026-11-11T16:20:46.563Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "99d708de",
+    "turn": "df46ad9c",
+    "callId": "885b7a94",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 39,
+    "id": "5d31690a",
+    "at": "2026-11-11T16:20:47.110Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5d31690a",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me check if there are any files in the workspace or home directories that might contain insurance information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "abef0347",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la \\\"workspace\\\" 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 10919,
+     "output": 64
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 118,
+    "seq": 40,
+    "id": "935a27b6",
+    "at": "2026-11-11T16:20:47.715Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "abef0347",
+    "turn": "df46ad9c",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la \\\"workspace\\\" 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "abef0347",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 41,
+    "id": "423cc326",
+    "at": "2026-11-11T16:20:47.715Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "abef0347",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 42,
+    "id": "87e7d004",
+    "at": "2026-11-11T16:20:47.717Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "abef0347",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 43,
+    "id": "26d819f8",
+    "at": "2026-11-11T16:20:47.718Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "935a27b6",
+    "turn": "df46ad9c",
+    "callId": "abef0347",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 44,
+    "id": "282dfc06",
+    "at": "2026-11-11T16:20:48.242Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "282dfc06",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me try to read the workspace directory directly using the read tool."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "cb6d0105",
+      "name": "read",
+      "arguments": "{\"root\":\"workspace\",\"path\":\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 10982,
+     "output": 50
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 125,
+    "seq": 45,
+    "id": "a0a67eca",
+    "at": "2026-11-11T16:20:48.749Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "cb6d0105",
+    "turn": "df46ad9c",
+    "name": "read",
+    "arguments": "{\"root\":\"workspace\",\"path\":\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+     "turn": "df46ad9c",
+     "call": "cb6d0105",
+     "authoritySession": "01a1cb69-4b35-701a-938b-fc1af643ebae"
+    },
+    "seq": 46,
+    "id": "7f1d8154",
+    "at": "2026-11-11T16:20:48.749Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "df46ad9c",
+    "callId": "cb6d0105",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 47,
+    "id": "690b8dce",
+    "at": "2026-11-11T16:20:48.763Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "cb6d0105",
+    "turn": "df46ad9c",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a9373f73-9da0-4738-be49-153bf8f226d7"
+    },
+    "seq": 48,
+    "id": "038098f9",
+    "at": "2026-11-11T16:20:48.764Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "a0a67eca",
+    "turn": "df46ad9c",
+    "callId": "cb6d0105",
+    "content": [
+     {
+      "kind": "text",
+      "text": "(an empty folder)"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "read": [
+     "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-2UCdTG\\platform\\workspace\\ash"
+    ],
+    "seq": 49,
+    "id": "69723830",
+    "at": "2026-11-11T16:20:48.766Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "69723830",
+    "turn": "df46ad9c",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I searched both the home and workspace directories for any insurance-related files but found nothing. The workspace folder is empty and the home folder isn't accessible via these methods. I should ask the user where they might have saved their car insurance letter or where they think it might be located."
+     },
+     {
+      "kind": "text",
+      "text": "I can't find your car insurance letter on your computer right now. The workspace folder is empty, and I wasn't able to access the home directory to search there.\n\nCould you tell me:\n1. Where you think you might have saved this document?\n2. Is it in a specific folder like Documents, Downloads, or somewhere else?\n3. Or did you receive it via email that you haven't checked?\n\nIf you have the email, I could help you look for it in your email client. Otherwise, if you have a digital copy anywhere, let me know where and I'll search for it."
+     }
+    ],
+    "usage": {
+     "input": 11036,
+     "output": 187
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 117,
+    "seq": 50,
+    "id": "1f90793b",
+    "at": "2026-11-11T16:20:50.261Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "df46ad9c",
+    "stopReason": "end_turn",
+    "seq": 51,
+    "id": "8820cb4f",
+    "at": "2026-11-11T16:20:50.262Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Car insurance letter",
+    "seq": 52,
+    "id": "0d921633",
+    "at": "2026-11-11T16:20:50.562Z",
+    "session": "01a1cb69-4b35-701a-938b-fc1af643ebae",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

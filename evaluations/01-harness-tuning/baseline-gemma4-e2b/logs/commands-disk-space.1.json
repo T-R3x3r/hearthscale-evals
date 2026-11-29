@@ -1,0 +1,274 @@
+[
+ {
+  "session": {
+   "id": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie viel platz hab ich noch auf der festplatte?",
+   "createdAt": "2026-11-11T18:17:09.224Z",
+   "updatedAt": "2026-11-11T18:17:13.078Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "b58cde6e",
+   "entries": 11,
+   "bytes": 5599,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794421029224,
+   "authoritySession": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+   "spent": {
+    "tokens": 13118,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "cf594729",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "seq": 1,
+    "id": "f2751377",
+    "at": "2026-11-11T18:17:09.224Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "surface",
+     "id": "11d87f08-1fcd-41ff-a8bd-de1fc27df6d9"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie viel platz hab ich noch auf der festplatte?"
+     }
+    ],
+    "seq": 2,
+    "id": "2c278d76",
+    "at": "2026-11-11T18:17:09.227Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "surface",
+     "id": "11d87f08-1fcd-41ff-a8bd-de1fc27df6d9"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "0501b6af",
+    "at": "2026-11-11T18:17:09.245Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "cf594729",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "2c278d76",
+     "text": "\n\n<turn nonce=\"feac2a081764\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "9c9d611a",
+    "at": "2026-11-11T18:17:09.245Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "2c278d76",
+    "turn": "cf594729",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to know how much space is left on the hard drive (\"wie viel platz hab ich noch auf der festplatte?\").\n\nI need to find a tool that can check disk space. I have `bash` for running shell commands. A common command for this on Linux/Unix systems is `df -h`.\n\nI will use the `bash` tool to execute `df -h`. Since the user is asking in German, I will assume the system environment is suitable for a standard command like `df -h`.\n\nPlan:\n1. Use `bash` to run `df -h` to check disk usage.\n2. Present the output to the user."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "6e562d1f",
+      "name": "bash",
+      "arguments": "{\"command\":\"df -h\"}"
+     }
+    ],
+    "usage": {
+     "input": 6247,
+     "output": 159
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 708,
+    "seq": 5,
+    "id": "e0701aa1",
+    "at": "2026-11-11T18:17:10.799Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "6e562d1f",
+    "turn": "cf594729",
+    "name": "bash",
+    "arguments": "{\"command\":\"df -h\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+     "turn": "cf594729",
+     "call": "6e562d1f",
+     "authoritySession": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2"
+    },
+    "seq": 6,
+    "id": "b371a2a4",
+    "at": "2026-11-11T18:17:10.799Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "cf594729",
+    "callId": "6e562d1f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "4db98f5e",
+    "at": "2026-11-11T18:17:10.805Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "6e562d1f",
+    "turn": "cf594729",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a11f9991-f4a2-4efc-8b88-48575969eaa5"
+    },
+    "seq": 8,
+    "id": "497e408a",
+    "at": "2026-11-11T18:17:10.806Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e0701aa1",
+    "turn": "cf594729",
+    "callId": "6e562d1f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Filesystem                                                                                    Size  Used Avail Use% Mounted on\nE:/Coding_Worktrees/Hearthscale-agent-quality/apps/platform/target/release/shell              1.9T  950G  914G  51% /\nC:/Users/user/AppData/Local/Packages/sandbox.{7e151ef9-30af-44cb-b376-321e5bd86f91}/AC/Temp  931G  773G  159G  84% /tmp\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "5ee1c11e",
+    "at": "2026-11-11T18:17:11.329Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5ee1c11e",
+    "turn": "cf594729",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking how much space is left on the hard drive (\"wie viel platz hab ich noch auf der festplatte?\").\nI have run `df -h` and received the output.\nThe output shows two main partitions:\n1. `E:/Coding_Worktrees/Hearthscale-agent-quality/apps/platform/target/release/shell`: Size 1.9T, Used 950G, Avail 914G, Use 51% on mount point `/`.\n2. `C:/Users/user/AppData/Local/Packages/sandbox.{7e151ef9-30af-44cb-b376-321e5bd86f91}/AC/Temp`: Size 931G, Used 773G, Avail 159G, Use 84% on mount point `/tmp`.\n\nThe question is a bit ambiguous as it doesn't specify *which* hard drive or partition they are referring to. I should present the available space for the main drive (E:) and the temporary drive (C:).\n\nI will inform the user about the available space on the partitions found."
+     },
+     {
+      "kind": "text",
+      "text": "Auf der Festplatte `E:` sind aktuell 914 GB freien Speicherplatz verfügbar. Auf dem temporären Laufwerk `C:` sind 159 GB frei."
+     }
+    ],
+    "usage": {
+     "input": 6414,
+     "output": 298
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 126,
+    "seq": 10,
+    "id": "b58cde6e",
+    "at": "2026-11-11T18:17:13.077Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "cf594729",
+    "stopReason": "end_turn",
+    "seq": 11,
+    "id": "7d9fa5b9",
+    "at": "2026-11-11T18:17:13.078Z",
+    "session": "01a1cbd3-f965-706d-8ac9-bc4c89edb6f2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

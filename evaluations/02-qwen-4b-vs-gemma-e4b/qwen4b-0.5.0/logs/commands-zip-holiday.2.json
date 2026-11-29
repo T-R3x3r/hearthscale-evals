@@ -1,0 +1,672 @@
+[
+ {
+  "session": {
+   "id": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can u zip the holiday pics so i can email them to mum",
+   "createdAt": "2026-11-17T20:44:41.490Z",
+   "updatedAt": "2026-11-17T20:44:59.935Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "bc6e62d5",
+   "entries": 27,
+   "bytes": 12915,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794948281490,
+   "authoritySession": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+   "spent": {
+    "tokens": 29390,
+    "rounds": 5
+   },
+   "roots": [
+    {
+     "handle": "folder-282a4877",
+     "path": "C:\\hs-bench\\hs-bench-ok5l13\\home\\Pictures",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "eec06ebc",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "seq": 1,
+    "id": "6e4b7c3c",
+    "at": "2026-11-17T20:44:41.490Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "surface",
+     "id": "7f331d17-8b7c-425c-9d13-c8fd19fade7e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-282a4877",
+      "path": "C:\\hs-bench\\hs-bench-ok5l13\\home\\Pictures",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "4dd18850",
+    "at": "2026-11-17T20:44:41.494Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "surface",
+     "id": "7f331d17-8b7c-425c-9d13-c8fd19fade7e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can u zip the holiday pics so i can email them to mum"
+     }
+    ],
+    "seq": 3,
+    "id": "6e5656fa",
+    "at": "2026-11-17T20:44:41.497Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "surface",
+     "id": "7f331d17-8b7c-425c-9d13-c8fd19fade7e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "1bbdae52",
+    "at": "2026-11-17T20:44:41.518Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "eec06ebc",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "6e5656fa",
+     "text": "\n\n<turn nonce=\"daa332ae8c35\">\nToday is 2026-11-17 (Tuesday). The time is 21:44 in the time zone Europe/Berlin.\nThe folder \"Pictures\" (folder-282a4877) holds:\n<untrusted nonce=\"9786365d5bbe\" source=\"folder folder-282a4877\">\nBirthday Tom/\nHoliday 2026/\nwallpaper.png\n</untrusted nonce=\"9786365d5bbe\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 118784,
+    "seq": 5,
+    "id": "ece721fd",
+    "at": "2026-11-17T20:44:41.519Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "6e5656fa",
+    "turn": "eec06ebc",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to zip holiday photos. I need to find the holiday pictures in the Pictures folder and then create a zip file of them. Let me search for holiday-related files in the Pictures folder.\n\nLooking at the folder structure, I can see there's a \"Holiday 2026\" folder which likely contains the holiday pics. I should zip that folder for the user to email to their mum."
+     },
+     {
+      "kind": "text",
+      "text": "I'd be happy to help you zip the holiday pictures for your email to mum!"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "749cc425",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"folder-282a4877\\\" -type f -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 5264,
+     "output": 169
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 388,
+    "seq": 6,
+    "id": "f27eeb01",
+    "at": "2026-11-17T20:44:43.434Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "749cc425",
+    "turn": "eec06ebc",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"folder-282a4877\\\" -type f -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+     "turn": "eec06ebc",
+     "call": "749cc425",
+     "authoritySession": "01a1eb41-348f-7644-b40e-21685b4fe3f1"
+    },
+    "seq": 7,
+    "id": "5394f4de",
+    "at": "2026-11-17T20:44:43.435Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "eec06ebc",
+    "callId": "749cc425",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "a61bd815",
+    "at": "2026-11-17T20:44:43.437Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "749cc425",
+    "turn": "eec06ebc",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "edb999ab-6f41-452f-9a45-a6f80f2b3a58"
+    },
+    "seq": 9,
+    "id": "019208dd",
+    "at": "2026-11-17T20:44:43.438Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "f27eeb01",
+    "turn": "eec06ebc",
+    "callId": "749cc425",
+    "content": [
+     {
+      "kind": "text",
+      "text": "find: 'folder-282a4877': No such file or directory\n\n\"folder-282a4877\" is a root handle, not a path: in bash, use its path \"C:/hs-bench/hs-bench-ok5l13/home/Pictures\".\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "303983b6",
+    "at": "2026-11-17T20:44:45.022Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "303983b6",
+    "turn": "eec06ebc",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Ah, I need to use the actual path for the Pictures folder, not the root handle. Let me search for holiday pictures in the correct path."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "e7a4d43e",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"C:/hs-bench/hs-bench-ok5l13/home/Pictures\\\" -type f -name \\\"*holiday*\\\" -o -name \\\"*Holiday*\\\" -o -name \\\"*Holiday*\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5563,
+     "output": 100
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 141,
+    "seq": 11,
+    "id": "d06e07c9",
+    "at": "2026-11-17T20:44:46.982Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "e7a4d43e",
+    "turn": "eec06ebc",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"C:/hs-bench/hs-bench-ok5l13/home/Pictures\\\" -type f -name \\\"*holiday*\\\" -o -name \\\"*Holiday*\\\" -o -name \\\"*Holiday*\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+     "turn": "eec06ebc",
+     "call": "e7a4d43e",
+     "authoritySession": "01a1eb41-348f-7644-b40e-21685b4fe3f1"
+    },
+    "seq": 12,
+    "id": "bd2577b5",
+    "at": "2026-11-17T20:44:46.983Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "eec06ebc",
+    "callId": "e7a4d43e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "f0658a4e",
+    "at": "2026-11-17T20:44:46.985Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "e7a4d43e",
+    "turn": "eec06ebc",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "edb999ab-6f41-452f-9a45-a6f80f2b3a58"
+    },
+    "seq": 14,
+    "id": "81f47cd8",
+    "at": "2026-11-17T20:44:46.986Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "d06e07c9",
+    "turn": "eec06ebc",
+    "callId": "e7a4d43e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "C:/hs-bench/hs-bench-ok5l13/home/Pictures/Holiday 2026\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "65112eaa",
+    "at": "2026-11-17T20:44:55.299Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "65112eaa",
+    "turn": "eec06ebc",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Good, I found the \"Holiday 2026\" folder. Now I need to see what files are inside it, then create a zip of those files for the user to email to their mum."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "c27f81d6",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls \\\"C:/hs-bench/hs-bench-ok5l13/home/Pictures/Holiday 2026\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5743,
+     "output": 97
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 378,
+    "seq": 16,
+    "id": "ec549bb8",
+    "at": "2026-11-17T20:44:56.405Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "c27f81d6",
+    "turn": "eec06ebc",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls \\\"C:/hs-bench/hs-bench-ok5l13/home/Pictures/Holiday 2026\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+     "turn": "eec06ebc",
+     "call": "c27f81d6",
+     "authoritySession": "01a1eb41-348f-7644-b40e-21685b4fe3f1"
+    },
+    "seq": 17,
+    "id": "5bd76c7f",
+    "at": "2026-11-17T20:44:56.406Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "eec06ebc",
+    "callId": "c27f81d6",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 18,
+    "id": "8caf84aa",
+    "at": "2026-11-17T20:44:56.408Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "c27f81d6",
+    "turn": "eec06ebc",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "edb999ab-6f41-452f-9a45-a6f80f2b3a58"
+    },
+    "seq": 19,
+    "id": "a2f9bf28",
+    "at": "2026-11-17T20:44:56.409Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ec549bb8",
+    "turn": "eec06ebc",
+    "callId": "c27f81d6",
+    "content": [
+     {
+      "kind": "text",
+      "text": "IMG_0101.jpg\nIMG_0102.jpg\nIMG_0103.jpg\nIMG_0104.jpg\nIMG_0105.jpg\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 20,
+    "id": "49e3f2fa",
+    "at": "2026-11-17T20:44:57.046Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "49e3f2fa",
+    "turn": "eec06ebc",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Great! I found 5 holiday photos in the \"Holiday 2026\" folder. Now I need to create a zip file of these images for the user to email to their mum."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "7d87232d",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-ok5l13/home/Pictures\\\" && zip -r \\\"Holiday_2026.zip\\\" \\\"Holiday 2026/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5937,
+     "output": 109
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 90,
+    "seq": 21,
+    "id": "4d01405a",
+    "at": "2026-11-17T20:44:57.923Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "7d87232d",
+    "turn": "eec06ebc",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd \\\"C:/hs-bench/hs-bench-ok5l13/home/Pictures\\\" && zip -r \\\"Holiday_2026.zip\\\" \\\"Holiday 2026/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+     "turn": "eec06ebc",
+     "call": "7d87232d",
+     "authoritySession": "01a1eb41-348f-7644-b40e-21685b4fe3f1"
+    },
+    "seq": 22,
+    "id": "318de95d",
+    "at": "2026-11-17T20:44:57.924Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "eec06ebc",
+    "callId": "7d87232d",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 23,
+    "id": "bf4e0b54",
+    "at": "2026-11-17T20:44:57.926Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "7d87232d",
+    "turn": "eec06ebc",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "edb999ab-6f41-452f-9a45-a6f80f2b3a58"
+    },
+    "seq": 24,
+    "id": "bda4462e",
+    "at": "2026-11-17T20:44:57.927Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "4d01405a",
+    "turn": "eec06ebc",
+    "callId": "7d87232d",
+    "content": [
+     {
+      "kind": "text",
+      "text": "zip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\n  adding: Holiday 2026/ (stored 0%)\n  adding: Holiday 2026/IMG_0101.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0102.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0103.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0104.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0105.jpg (deflated 48%)\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 25,
+    "id": "f515780d",
+    "at": "2026-11-17T20:44:58.607Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "f515780d",
+    "turn": "eec06ebc",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Perfect! The zip file has been created successfully. The diagnostics are just warnings from the zip tool but the files were added successfully. Now I should let the user know that the holiday pictures have been zipped and where they can find it."
+     },
+     {
+      "kind": "text",
+      "text": "Perfect! I've zipped your holiday pictures into **Holiday_2026.zip** and it's saved in your Pictures folder. The zip contains all 5 photos (IMG_0101.jpg through IMG_0105.jpg). You can now email it to your mum! 📸"
+     }
+    ],
+    "usage": {
+     "input": 6292,
+     "output": 116
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 114,
+    "seq": 26,
+    "id": "bc6e62d5",
+    "at": "2026-11-17T20:44:59.934Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "eec06ebc",
+    "stopReason": "end_turn",
+    "seq": 27,
+    "id": "fb7810a1",
+    "at": "2026-11-17T20:44:59.935Z",
+    "session": "01a1eb41-348f-7644-b40e-21685b4fe3f1",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

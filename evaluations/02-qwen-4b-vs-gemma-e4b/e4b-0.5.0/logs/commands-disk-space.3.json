@@ -1,0 +1,275 @@
+[
+ {
+  "session": {
+   "id": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie viel platz hab ich noch auf der festplatte?",
+   "createdAt": "2026-11-17T16:52:30.957Z",
+   "updatedAt": "2026-11-17T16:52:37.640Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "9553b1c5",
+   "entries": 11,
+   "bytes": 5525,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794934350957,
+   "authoritySession": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+   "spent": {
+    "tokens": 10171,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "5e31f36a",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "seq": 1,
+    "id": "462b69c6",
+    "at": "2026-11-17T16:52:30.957Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "surface",
+     "id": "2d80b4f2-44a9-4da5-9dc6-714931e2eb86"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie viel platz hab ich noch auf der festplatte?"
+     }
+    ],
+    "seq": 2,
+    "id": "133f9517",
+    "at": "2026-11-17T16:52:30.965Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "surface",
+     "id": "2d80b4f2-44a9-4da5-9dc6-714931e2eb86"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "60482ced",
+    "at": "2026-11-17T16:52:30.994Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "5e31f36a",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "133f9517",
+     "text": "\n\n<turn nonce=\"6bb40d7a343a\">\nToday is 2026-11-17 (Tuesday). The time is 17:52 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 4,
+    "id": "950fdfc5",
+    "at": "2026-11-17T16:52:30.995Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "133f9517",
+    "turn": "5e31f36a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking in German: \"wie viel platz hab ich noch auf der festplatte?\" (How much space do I still have on the hard drive?).\nTo answer this, I need to run a command to check the disk usage, typically using `df -h` in a shell environment.\nSince I am an agent running inside Hearthscale, I can use the `bash` tool.\nI will use the `bash` tool to execute `df -h`."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "54bb68a0",
+      "name": "bash",
+      "arguments": "{\"command\":\"df -h\"}"
+     }
+    ],
+    "usage": {
+     "input": 4749,
+     "output": 116
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 1267,
+    "seq": 5,
+    "id": "679cb4b0",
+    "at": "2026-11-17T16:52:33.257Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "54bb68a0",
+    "turn": "5e31f36a",
+    "name": "bash",
+    "arguments": "{\"command\":\"df -h\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+     "turn": "5e31f36a",
+     "call": "54bb68a0",
+     "authoritySession": "01a1ea6c-a466-7660-8f0c-612de9652e06"
+    },
+    "seq": 6,
+    "id": "24864f1b",
+    "at": "2026-11-17T16:52:33.258Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "5e31f36a",
+    "callId": "54bb68a0",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "55cca816",
+    "at": "2026-11-17T16:52:33.263Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "54bb68a0",
+    "turn": "5e31f36a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "6730c467-f9d8-4fd8-9504-9de60f88222a"
+    },
+    "seq": 8,
+    "id": "a599b1ad",
+    "at": "2026-11-17T16:52:33.264Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "679cb4b0",
+    "turn": "5e31f36a",
+    "callId": "54bb68a0",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Filesystem                                                                                    Size  Used Avail Use% Mounted on\nE:/Coding_Projects/Hearthscale/apps/platform/target/release/shell                             1.9T  948G  916G  51% /\nC:/Users/user/AppData/Local/Packages/sandbox.{a67e04f9-185a-4368-9695-a5e881e3dfb9}/AC/Temp  931G  859G   73G  93% /tmp\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "d4593453",
+    "at": "2026-11-17T16:52:34.880Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d4593453",
+    "turn": "5e31f36a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user asked how much space is left on the hard drive.\nThe `df -h` command provided disk usage information for different mounted filesystems.\nI should present the available space (Avail) for the main system drive to the user in German, as requested.\n\nThe output shows:\n1.  `E:/Coding_Projects/Hearthscale/apps/platform/target/release/shell` is mounted on `/`. It has 916G available.\n2.  `C:/Users/user/AppData/Local/Packages/sandbox.{a67e04f9-185a-4368-9695-a5e881e3dfb9}/AC/Temp` is mounted on `/tmp`. It has 73G available.\n\nThe most relevant information for the \"hard drive\" is likely the main system mount (`/`). I will provide that information.\n\nResponse construction: Answer directly and warmly in German. Keep it short.\nMain drive (`/`) has 916G available.\n"
+     },
+     {
+      "kind": "text",
+      "text": "Auf der Festplatte (unter `/`) stehen Ihnen noch 916G zur Verfügung."
+     }
+    ],
+    "usage": {
+     "input": 5054,
+     "output": 252
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e4b-it-qat-q4_0-gguf-cedd2fa4e66b",
+    "provider": "hearthd",
+    "firstTokenMs": 142,
+    "seq": 10,
+    "id": "9553b1c5",
+    "at": "2026-11-17T16:52:37.639Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "5e31f36a",
+    "stopReason": "end_turn",
+    "seq": 11,
+    "id": "8970f28a",
+    "at": "2026-11-17T16:52:37.640Z",
+    "session": "01a1ea6c-a466-7660-8f0c-612de9652e06",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

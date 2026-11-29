@@ -1,0 +1,778 @@
+[
+ {
+  "session": {
+   "id": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "where's my car insurance letter? need to know what i pay next year",
+   "createdAt": "2026-11-12T16:56:36.388Z",
+   "updatedAt": "2026-11-12T16:56:59.957Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "3fd5b2f7",
+   "entries": 31,
+   "bytes": 14532,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794502596388,
+   "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+   "spent": {
+    "tokens": 38520,
+    "rounds": 6
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "2f67c5c2",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-9b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "seq": 1,
+    "id": "01da5347",
+    "at": "2026-11-12T16:56:36.388Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "surface",
+     "id": "287f95ce-0dca-409a-9a58-9fd7e225350f"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "where's my car insurance letter? need to know what i pay next year"
+     }
+    ],
+    "seq": 2,
+    "id": "5099430b",
+    "at": "2026-11-12T16:56:36.391Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "surface",
+     "id": "287f95ce-0dca-409a-9a58-9fd7e225350f"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "c8ea7c42",
+    "at": "2026-11-12T16:56:36.410Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "2f67c5c2",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "5099430b",
+     "text": "\n\n<turn nonce=\"51fec91bb32b\">\nToday is 2026-11-12 (Thursday). The time is 17:56 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 12288,
+    "seq": 4,
+    "id": "f0ee9aca",
+    "at": "2026-11-12T16:56:36.411Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "5099430b",
+    "turn": "2f67c5c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to find their car insurance letter to check their renewal rate. I need to search for insurance-related files in their home folder."
+     },
+     {
+      "kind": "text",
+      "text": "I'll help you find your car insurance letter. Let me search for insurance documents in your files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "af689703",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /home -iname \\\"*insurance*\\\" -o -iname \\\"*car*\\\" 2>/dev/null | head -30\"}"
+     }
+    ],
+    "usage": {
+     "input": 5790,
+     "output": 102
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 490,
+    "seq": 5,
+    "id": "43b200f8",
+    "at": "2026-11-12T16:56:40.693Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "af689703",
+    "turn": "2f67c5c2",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /home -iname \\\"*insurance*\\\" -o -iname \\\"*car*\\\" 2>/dev/null | head -30\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+     "turn": "2f67c5c2",
+     "call": "af689703",
+     "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d"
+    },
+    "seq": 6,
+    "id": "6e4a544e",
+    "at": "2026-11-12T16:56:40.694Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2f67c5c2",
+    "callId": "af689703",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "7ee6d24a",
+    "at": "2026-11-12T16:56:40.700Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "af689703",
+    "turn": "2f67c5c2",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "538a41a1-b6db-4156-bc3e-5b126d927c7e"
+    },
+    "seq": 8,
+    "id": "439afe4c",
+    "at": "2026-11-12T16:56:40.701Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "43b200f8",
+    "turn": "2f67c5c2",
+    "callId": "af689703",
+    "content": [
+     {
+      "kind": "text",
+      "text": "\"home\" is a root handle, not a path: in bash, use its path \"E:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home\".\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "ea650786",
+    "at": "2026-11-12T16:56:41.391Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ea650786",
+    "turn": "2f67c5c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The root handle is \"home\", not a path - I need to use find with root=\"home\" instead of bash."
+     },
+     {
+      "kind": "text",
+      "text": "Let me search properly in your home folder:"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "574c5a5f",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/insurance*\"}"
+     }
+    ],
+    "usage": {
+     "input": 5994,
+     "output": 76
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 473,
+    "seq": 10,
+    "id": "497cee94",
+    "at": "2026-11-12T16:56:44.218Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "574c5a5f",
+    "turn": "2f67c5c2",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/insurance*\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+     "turn": "2f67c5c2",
+     "call": "574c5a5f",
+     "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d"
+    },
+    "seq": 11,
+    "id": "2c9e01a1",
+    "at": "2026-11-12T16:56:44.219Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2f67c5c2",
+    "callId": "574c5a5f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "cea2a5dd",
+    "at": "2026-11-12T16:56:44.238Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "574c5a5f",
+    "turn": "2f67c5c2",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "538a41a1-b6db-4156-bc3e-5b126d927c7e"
+    },
+    "seq": 13,
+    "id": "0ae72a3a",
+    "at": "2026-11-12T16:56:44.238Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "497cee94",
+    "turn": "2f67c5c2",
+    "callId": "574c5a5f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"**/insurance*\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 14,
+    "id": "b34c2e6e",
+    "at": "2026-11-12T16:56:44.251Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "b34c2e6e",
+    "turn": "2f67c5c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No files with 'insurance' in the name. Let me try searching for 'car' or look for PDF documents more broadly."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "5eb43b1d",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/car*\"}"
+     }
+    ],
+    "usage": {
+     "input": 6137,
+     "output": 67
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 165,
+    "seq": 15,
+    "id": "10519c17",
+    "at": "2026-11-12T16:56:46.508Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "5eb43b1d",
+    "turn": "2f67c5c2",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/car*\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+     "turn": "2f67c5c2",
+     "call": "5eb43b1d",
+     "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d"
+    },
+    "seq": 16,
+    "id": "e4ad85e2",
+    "at": "2026-11-12T16:56:46.509Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2f67c5c2",
+    "callId": "5eb43b1d",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "d1bfae21",
+    "at": "2026-11-12T16:56:46.528Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "5eb43b1d",
+    "turn": "2f67c5c2",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "538a41a1-b6db-4156-bc3e-5b126d927c7e"
+    },
+    "seq": 18,
+    "id": "2b6c8693",
+    "at": "2026-11-12T16:56:46.528Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "10519c17",
+    "turn": "2f67c5c2",
+    "callId": "5eb43b1d",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"**/car*\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "79b630c4",
+    "at": "2026-11-12T16:56:46.543Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "79b630c4",
+    "turn": "2f67c5c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No matches for insurance or car. Let me try searching for PDF files since insurance letters are typically PDFs."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "02ded834",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home\\\" -type f -iname \\\"*.pdf\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 6271,
+     "output": 84
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 203,
+    "seq": 20,
+    "id": "f2639d10",
+    "at": "2026-11-12T16:56:49.245Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "02ded834",
+    "turn": "2f67c5c2",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home\\\" -type f -iname \\\"*.pdf\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+     "turn": "2f67c5c2",
+     "call": "02ded834",
+     "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d"
+    },
+    "seq": 21,
+    "id": "4d81fd62",
+    "at": "2026-11-12T16:56:49.245Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2f67c5c2",
+    "callId": "02ded834",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "12a20e9a",
+    "at": "2026-11-12T16:56:49.252Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "02ded834",
+    "turn": "2f67c5c2",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "538a41a1-b6db-4156-bc3e-5b126d927c7e"
+    },
+    "seq": 23,
+    "id": "108f9690",
+    "at": "2026-11-12T16:56:49.252Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "f2639d10",
+    "turn": "2f67c5c2",
+    "callId": "02ded834",
+    "content": [
+     {
+      "kind": "text",
+      "text": "E:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Documents/Mietvertrag_Wohnung.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Documents/Post/Scan 2025-10-20.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Documents/Post/Scan 2026-07-30.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Documents/Post/Scan 2026-09-02.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Documents/Post/Scan 2026-10-14.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Downloads/boarding-pass-HAM-LIS.pdf\nE:/Coding_Worktrees/_bench-scratch/hs-bench-BPUMTK/home/Downloads/Kontoauszug_2026-10.pdf\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 24,
+    "id": "e9cd9a94",
+    "at": "2026-11-12T16:56:49.836Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "e9cd9a94",
+    "turn": "2f67c5c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Found some PDFs in the Documents/Post folder - these might be insurance letters since they have dates. Let me check the content of these files to see which one is car insurance."
+     },
+     {
+      "kind": "text",
+      "text": "I found several PDFs in your Documents/Post folder. Let me check these recent scans to find your car insurance letter:"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8481a22c",
+      "name": "read",
+      "arguments": "{\"root\":\"home\",\"path\":\"Documents/Post/Scan 2026-10-14.pdf\"}"
+     }
+    ],
+    "usage": {
+     "input": 6650,
+     "output": 118
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 212,
+    "seq": 25,
+    "id": "69a03c30",
+    "at": "2026-11-12T16:56:53.517Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8481a22c",
+    "turn": "2f67c5c2",
+    "name": "read",
+    "arguments": "{\"root\":\"home\",\"path\":\"Documents/Post/Scan 2026-10-14.pdf\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+     "turn": "2f67c5c2",
+     "call": "8481a22c",
+     "authoritySession": "01a1d0b0-971f-76a7-9c24-707a7d6de38d"
+    },
+    "seq": 26,
+    "id": "e1405a51",
+    "at": "2026-11-12T16:56:53.517Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2f67c5c2",
+    "callId": "8481a22c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "59c91503",
+    "at": "2026-11-12T16:56:53.532Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8481a22c",
+    "turn": "2f67c5c2",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "538a41a1-b6db-4156-bc3e-5b126d927c7e"
+    },
+    "seq": 28,
+    "id": "622fe56b",
+    "at": "2026-11-12T16:56:53.532Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "69a03c30",
+    "turn": "2f67c5c2",
+    "callId": "8481a22c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "[page 1]\nNordlicht Versicherung AG Postfach 10 44 20, 20030 Hamburg Herrn Sam Rivera, Lehmweg 14, 20251 Hamburg Hamburg, 09.10.2026 Ihre Kfz-Versicherung, Vertrag KV-2291-5530 Fahrzeug: VW Golf, amtl. Kennzeichen HH-SR 2047 Beitragsrechnung für das Versicherungsjahr 2027 Kfz-Haftpflicht (SF 7): 341,60 EUR Teilkasko (SB 150 EUR): 170,80 EUR Jahresbeitrag ab 01.01.2027: 512,40 EUR Der Beitrag wird am 01.01.2027 von Ihrem Konto abgebucht. Mit freundlichen Grüßen, Ihre Nordlicht Versicherung"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "read": [
+     "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-BPUMTK\\home\\Documents\\Post\\Scan 2026-10-14.pdf"
+    ],
+    "seq": 29,
+    "id": "39d8f8d9",
+    "at": "2026-11-12T16:56:53.589Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "39d8f8d9",
+    "turn": "2f67c5c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Found it - this is the car insurance letter dated Oct 9, 2026. The renewal rate for 2027 is 512.40 EUR total. Let me break down the answer clearly for the user."
+     },
+     {
+      "kind": "text",
+      "text": "Found it! Your car insurance letter is in `Documents/Post/Scan 2026-10-14.pdf` - dated October 9, 2026.\n\n**Your car insurance payment for 2027:**\n\n| Item | Amount |\n|------|--------|\n| Kfz-Haftpflicht (Liability) | 341,60 EUR |\n| Teilkasko (Partial Collision) | 170,80 EUR |\n| **Total Annual Premium** | **512,40 EUR** |\n\nThe payment will be automatically debited from your account on January 1, 2027."
+     }
+    ],
+    "usage": {
+     "input": 7029,
+     "output": 202
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 241,
+    "seq": 30,
+    "id": "3fd5b2f7",
+    "at": "2026-11-12T16:56:59.956Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "2f67c5c2",
+    "stopReason": "end_turn",
+    "seq": 31,
+    "id": "649c71d3",
+    "at": "2026-11-12T16:56:59.957Z",
+    "session": "01a1d0b0-971f-76a7-9c24-707a7d6de38d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

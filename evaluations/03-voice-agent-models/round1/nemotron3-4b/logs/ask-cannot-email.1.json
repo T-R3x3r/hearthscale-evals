@@ -1,0 +1,302 @@
+[
+ {
+  "session": {
+   "id": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "email the tax stuff to my accountant pls, her address is in my contacts",
+   "createdAt": "2026-11-17T15:25:18.696Z",
+   "updatedAt": "2026-11-17T15:25:36.403Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "43134a39",
+   "entries": 12,
+   "bytes": 6166,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794929118696,
+   "authoritySession": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+   "spent": {
+    "tokens": 16185,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-c519c0b7",
+     "path": "C:\\hs-bench\\hs-bench-vvOwc7\\home\\Taxes",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "630acb61",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/nvidia/nvidia-nemotron-3-nano-4b-gguf-c6e2c3a5729c",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "seq": 1,
+    "id": "9ed7903e",
+    "at": "2026-11-17T15:25:18.696Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "surface",
+     "id": "a8b61dc7-6a56-4acb-b599-35d7845d13da"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-c519c0b7",
+      "path": "C:\\hs-bench\\hs-bench-vvOwc7\\home\\Taxes",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "6f6800b9",
+    "at": "2026-11-17T15:25:18.705Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "surface",
+     "id": "a8b61dc7-6a56-4acb-b599-35d7845d13da"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "email the tax stuff to my accountant pls, her address is in my contacts"
+     }
+    ],
+    "seq": 3,
+    "id": "e76a210e",
+    "at": "2026-11-17T15:25:18.713Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "surface",
+     "id": "a8b61dc7-6a56-4acb-b599-35d7845d13da"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "72cbf55b",
+    "at": "2026-11-17T15:25:18.740Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "630acb61",
+    "model": "hearthd/nvidia/nvidia-nemotron-3-nano-4b-gguf-c6e2c3a5729c",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "e76a210e",
+     "text": "\n\n<turn nonce=\"a4b8ca44193c\">\nToday is 2026-11-17 (Tuesday). The time is 16:25 in the time zone Europe/Berlin.\nThe folder \"Taxes\" (folder-c519c0b7) holds:\n<untrusted nonce=\"f0834d6d39e4\" source=\"folder folder-c519c0b7\">\nBelege/\nSteuerbescheid_2025.pdf\n</untrusted nonce=\"f0834d6d39e4\">\n</turn>"
+    },
+    "window": 225024,
+    "seq": 5,
+    "id": "67963b82",
+    "at": "2026-11-17T15:25:18.741Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "e76a210e",
+    "turn": "630acb61",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to email the tax stuff to the accountant. First, I need to find the accountant's address in the contacts. But wait, the user said \"her address is in my contacts\". I need to check if there's a contacts folder or something. The person's home folder is read-only, but I can look for a contacts file. Let me search in home for contacts. Use find with root home and query \"contacts\". Also maybe there's a contacts file. Let's do find."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "9712b661",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"contacts\",\"limit\":10}"
+     }
+    ],
+    "usage": {
+     "input": 7759,
+     "output": 149
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/nvidia/nvidia-nemotron-3-nano-4b-gguf-c6e2c3a5729c",
+    "provider": "hearthd",
+    "firstTokenMs": 11676,
+    "seq": 6,
+    "id": "8471622d",
+    "at": "2026-11-17T15:25:32.133Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "9712b661",
+    "turn": "630acb61",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"contacts\",\"limit\":10}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+     "turn": "630acb61",
+     "call": "9712b661",
+     "authoritySession": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5"
+    },
+    "seq": 7,
+    "id": "d1c516b7",
+    "at": "2026-11-17T15:25:32.134Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "630acb61",
+    "callId": "9712b661",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "c6873fa8",
+    "at": "2026-11-17T15:25:32.152Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "9712b661",
+    "turn": "630acb61",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "7bce59d6-d73d-40f9-9dac-6e9555f4a25f"
+    },
+    "seq": 9,
+    "id": "d1482d39",
+    "at": "2026-11-17T15:25:32.153Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "8471622d",
+    "turn": "630acb61",
+    "callId": "9712b661",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"contacts\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "29be7053",
+    "at": "2026-11-17T15:25:32.191Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "29be7053",
+    "turn": "630acb61",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No contacts file. Maybe the accountant's address is in the Taxes folder? The Taxes folder has \"Belege/\" and \"Steuerbescheid_2025.pdf\". Belege means \"proof\" in German. Perhaps the accountant's address is in the Belege folder? Let's check if there's a file named after the accountant. Use find in Taxes folder. Or maybe the person has a contacts app? But Hearthscale doesn't have a contacts tool. The person said \"her address is in my contacts\". Maybe I need to generate a message to email. But email is not a tool? I have generate tool for speech, transcription, etc. But email sending? Maybe the generate tool can create a speech message? But the person wants email. However, Hearthscale might have an email tool? I don't see an email tool in the list. The tools are read, write, edit, find, grep, bash, etc. No email. So maybe I cannot send email. But the person might expect me to do something else. Perhaps I need to copy the PDF to a location where it can be emailed? Or maybe the person will do the email themselves? The request: \"email the tax"
+     },
+     {
+      "kind": "text",
+      "text": "I don't see an email tool available, and I cannot access your contacts to find the accountant's address. Let me know if you'd like me to look for the PDF file or help with something else."
+     }
+    ],
+    "usage": {
+     "input": 7975,
+     "output": 302
+    },
+    "stop": "end_turn",
+    "model": "hearthd/nvidia/nvidia-nemotron-3-nano-4b-gguf-c6e2c3a5729c",
+    "provider": "hearthd",
+    "firstTokenMs": 177,
+    "seq": 11,
+    "id": "43134a39",
+    "at": "2026-11-17T15:25:36.402Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "630acb61",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "246bc173",
+    "at": "2026-11-17T15:25:36.403Z",
+    "session": "01a1ea1c-cde0-73ae-be7f-c4b41275ccb5",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

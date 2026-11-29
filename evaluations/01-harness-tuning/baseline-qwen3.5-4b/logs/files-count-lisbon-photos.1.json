@@ -1,0 +1,530 @@
+[
+ {
+  "session": {
+   "id": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "Lisbon photos",
+   "preview": "how many photos did i take in lisbon this summer?",
+   "createdAt": "2026-11-11T16:16:19.253Z",
+   "updatedAt": "2026-11-11T16:16:25.360Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "5a6109c5",
+   "entries": 22,
+   "bytes": 9562,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794413779253,
+   "authoritySession": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+   "spent": {
+    "tokens": 42566,
+    "rounds": 4
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "9fc51f11",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "seq": 1,
+    "id": "1911a304",
+    "at": "2026-11-11T16:16:19.253Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "surface",
+     "id": "cbc8265d-3420-44dc-9203-413f8e200aca"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "how many photos did i take in lisbon this summer?"
+     }
+    ],
+    "seq": 2,
+    "id": "4bc79caf",
+    "at": "2026-11-11T16:16:19.255Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "surface",
+     "id": "cbc8265d-3420-44dc-9203-413f8e200aca"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "4b9fb060",
+    "at": "2026-11-11T16:16:19.272Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "9fc51f11",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "4bc79caf",
+     "text": "\n\n<turn nonce=\"464153b09e70\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "d523086f",
+    "at": "2026-11-11T16:16:19.273Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4bc79caf",
+    "turn": "9fc51f11",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking about photos taken in Lisbon this summer. I need to search for photos or image files that might contain this information. Let me search for photo files or albums that might be stored on the system. I'll start by looking for image files or photo folders."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "b83831f7",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /home -type f -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" 2>/dev/null | head -50\"}"
+     }
+    ],
+    "usage": {
+     "input": 10385,
+     "output": 126
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 281,
+    "seq": 5,
+    "id": "7298b745",
+    "at": "2026-11-11T16:16:20.509Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "b83831f7",
+    "turn": "9fc51f11",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /home -type f -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" 2>/dev/null | head -50\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+     "turn": "9fc51f11",
+     "call": "b83831f7",
+     "authoritySession": "01a1cb65-5932-778f-a8cf-78c07f15db1d"
+    },
+    "seq": 6,
+    "id": "f7c7ebf0",
+    "at": "2026-11-11T16:16:20.509Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9fc51f11",
+    "callId": "b83831f7",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "96a64216",
+    "at": "2026-11-11T16:16:20.515Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "b83831f7",
+    "turn": "9fc51f11",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f4d8bf33-8855-4469-bd09-1300f02e612e"
+    },
+    "seq": 8,
+    "id": "59f879ab",
+    "at": "2026-11-11T16:16:20.516Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "7298b745",
+    "turn": "9fc51f11",
+    "callId": "b83831f7",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "816ff500",
+    "at": "2026-11-11T16:16:21.027Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "816ff500",
+    "turn": "9fc51f11",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to search for photos taken in Lisbon this summer. Let me look for photo files and then check their metadata to see when and where they were taken.\n\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "fef08557",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /home -type f \\\\( -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" \\\\) 2>/dev/null | wc -l\"}"
+     }
+    ],
+    "usage": {
+     "input": 10475,
+     "output": 103
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 115,
+    "seq": 10,
+    "id": "63cc3281",
+    "at": "2026-11-11T16:16:21.921Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "fef08557",
+    "turn": "9fc51f11",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /home -type f \\\\( -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" \\\\) 2>/dev/null | wc -l\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+     "turn": "9fc51f11",
+     "call": "fef08557",
+     "authoritySession": "01a1cb65-5932-778f-a8cf-78c07f15db1d"
+    },
+    "seq": 11,
+    "id": "6749e9b1",
+    "at": "2026-11-11T16:16:21.921Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9fc51f11",
+    "callId": "fef08557",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "29904120",
+    "at": "2026-11-11T16:16:21.927Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "fef08557",
+    "turn": "9fc51f11",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f4d8bf33-8855-4469-bd09-1300f02e612e"
+    },
+    "seq": 13,
+    "id": "f1d7351f",
+    "at": "2026-11-11T16:16:21.927Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "63cc3281",
+    "turn": "9fc51f11",
+    "callId": "fef08557",
+    "content": [
+     {
+      "kind": "text",
+      "text": "0\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 14,
+    "id": "8e605ba5",
+    "at": "2026-11-11T16:16:22.418Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8e605ba5",
+    "turn": "9fc51f11",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I searched for photos in the home directory but found none. Let me check the workspace directory as well, and also look for any photo-related files or folders."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "6418a140",
+      "name": "bash",
+      "arguments": "{\"command\":\"find /workspace -type f \\\\( -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" \\\\) 2>/dev/null | wc -l\"}"
+     }
+    ],
+    "usage": {
+     "input": 10569,
+     "output": 105
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 158,
+    "seq": 15,
+    "id": "67dd86cb",
+    "at": "2026-11-11T16:16:23.359Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "6418a140",
+    "turn": "9fc51f11",
+    "name": "bash",
+    "arguments": "{\"command\":\"find /workspace -type f \\\\( -name \\\"*.jpg\\\" -o -name \\\"*.jpeg\\\" -o -name \\\"*.png\\\" -o -name \\\"*.webp\\\" \\\\) 2>/dev/null | wc -l\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+     "turn": "9fc51f11",
+     "call": "6418a140",
+     "authoritySession": "01a1cb65-5932-778f-a8cf-78c07f15db1d"
+    },
+    "seq": 16,
+    "id": "ed96dcd2",
+    "at": "2026-11-11T16:16:23.360Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9fc51f11",
+    "callId": "6418a140",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "cdc79229",
+    "at": "2026-11-11T16:16:23.366Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "6418a140",
+    "turn": "9fc51f11",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "f4d8bf33-8855-4469-bd09-1300f02e612e"
+    },
+    "seq": 18,
+    "id": "af1eff5d",
+    "at": "2026-11-11T16:16:23.366Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "67dd86cb",
+    "turn": "9fc51f11",
+    "callId": "6418a140",
+    "content": [
+     {
+      "kind": "text",
+      "text": "0\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "faee281f",
+    "at": "2026-11-11T16:16:23.862Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "faee281f",
+    "turn": "9fc51f11",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I've checked both the home and workspace directories for photos but found none. Let me check if there's a Photos app or an album on the person's computer that might contain photos from Lisbon."
+     },
+     {
+      "kind": "text",
+      "text": "I checked your computer but didn't find any photo files in your home or workspace directories. \n\nCould you clarify where your photos are stored? They might be in:\n- Your Photos app on Mac/iOS\n- A specific folder you created for travel photos\n- iCloud or another cloud storage location\n- A specific project folder\n\nIf you have a specific path where you saved your Lisbon trip photos, I can search there. Otherwise, I'm not sure where to find them."
+     }
+    ],
+    "usage": {
+     "input": 10663,
+     "output": 140
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 101,
+    "seq": 20,
+    "id": "5a6109c5",
+    "at": "2026-11-11T16:16:25.010Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "9fc51f11",
+    "stopReason": "end_turn",
+    "seq": 21,
+    "id": "befb339e",
+    "at": "2026-11-11T16:16:25.011Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Lisbon photos",
+    "seq": 22,
+    "id": "78661913",
+    "at": "2026-11-11T16:16:25.360Z",
+    "session": "01a1cb65-5932-778f-a8cf-78c07f15db1d",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

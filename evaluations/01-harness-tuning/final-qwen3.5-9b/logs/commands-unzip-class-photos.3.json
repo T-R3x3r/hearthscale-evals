@@ -1,0 +1,306 @@
+[
+ {
+  "session": {
+   "id": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "the school sent the class photos as a zip, can you unpack them for me",
+   "createdAt": "2026-11-12T16:21:35.970Z",
+   "updatedAt": "2026-11-12T16:21:44.990Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "0f59fa1f",
+   "entries": 12,
+   "bytes": 5387,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794500495970,
+   "authoritySession": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+   "spent": {
+    "tokens": 12360,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-e0604b12",
+     "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-YdPctJ\\home\\School",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "b0ff6f99",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-9b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "seq": 1,
+    "id": "de43e6e7",
+    "at": "2026-11-12T16:21:35.970Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "surface",
+     "id": "d236b20a-a12e-4cb9-9407-a4380e3a3c12"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-e0604b12",
+      "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-YdPctJ\\home\\School",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "cdf6e880",
+    "at": "2026-11-12T16:21:35.973Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "surface",
+     "id": "d236b20a-a12e-4cb9-9407-a4380e3a3c12"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "the school sent the class photos as a zip, can you unpack them for me"
+     }
+    ],
+    "seq": 3,
+    "id": "504fad17",
+    "at": "2026-11-12T16:21:35.976Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "surface",
+     "id": "d236b20a-a12e-4cb9-9407-a4380e3a3c12"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "c978f9b9",
+    "at": "2026-11-12T16:21:35.994Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "b0ff6f99",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "504fad17",
+     "text": "\n\n<turn nonce=\"acc1ff6f0b62\">\nToday is 2026-11-12 (Thursday). The time is 17:21 in the time zone Europe/Berlin.\nThe folder \"School\" (folder-e0604b12) holds:\n<untrusted nonce=\"6093d30e5968\" source=\"folder folder-e0604b12\">\nElternbrief.txt\nKlassenfotos_4b.zip\n</untrusted nonce=\"6093d30e5968\">\n</turn>"
+    },
+    "window": 12288,
+    "seq": 5,
+    "id": "945c125e",
+    "at": "2026-11-12T16:21:35.995Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "504fad17",
+    "turn": "b0ff6f99",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to extract a zip file that contains class photos. I can see the zip file is in the School folder. I should use bash to unzip it into the School folder."
+     },
+     {
+      "kind": "text",
+      "text": "I'll unzip the class photos for you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "25172c6a",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd /e/Coding_Worktrees/_bench-scratch/hs-bench-YdPctJ/home/School && unzip -o Klassenfotos_4b.zip\"}"
+     }
+    ],
+    "usage": {
+     "input": 5943,
+     "output": 109
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 607,
+    "seq": 6,
+    "id": "9fe71962",
+    "at": "2026-11-12T16:21:39.939Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "25172c6a",
+    "turn": "b0ff6f99",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd /e/Coding_Worktrees/_bench-scratch/hs-bench-YdPctJ/home/School && unzip -o Klassenfotos_4b.zip\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+     "turn": "b0ff6f99",
+     "call": "25172c6a",
+     "authoritySession": "01a1d090-8a5f-735f-aed0-a15ac0286725"
+    },
+    "seq": 7,
+    "id": "9a06e7a2",
+    "at": "2026-11-12T16:21:39.940Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b0ff6f99",
+    "callId": "25172c6a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "f2b338c9",
+    "at": "2026-11-12T16:21:39.947Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "25172c6a",
+    "turn": "b0ff6f99",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "04b9effa-4c4e-4549-8634-a38000126b08"
+    },
+    "seq": 9,
+    "id": "5292bf3d",
+    "at": "2026-11-12T16:21:39.947Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "9fe71962",
+    "turn": "b0ff6f99",
+    "callId": "25172c6a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Archive:  Klassenfotos_4b.zip\n  inflating: Klassenfotos 4b/Klassenfoto_gesamt.jpg  \n  inflating: Klassenfotos 4b/Gruppe_A.jpg  \n  inflating: Klassenfotos 4b/Gruppe_B.jpg  \n  inflating: Klassenfotos 4b/Lehrerin.jpg  \n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "4e8c94f4",
+    "at": "2026-11-12T16:21:40.544Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4e8c94f4",
+    "turn": "b0ff6f99",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The zip file has been extracted successfully. I should inform the user what was extracted and where it was placed."
+     },
+     {
+      "kind": "text",
+      "text": "Done! I've extracted the class photos from `Klassenfotos_4b.zip` into a new folder called `Klassenfotos 4b`. It contains:\n\n- **Klassenfoto_gesamt.jpg** - the full class photo\n- **Gruppe_A.jpg** - group A\n- **Gruppe_B.jpg** - group B\n- **Lehrerin.jpg** - the teacher\n\nThe folder is now in your School folder alongside the Elternbrief.txt file."
+     }
+    ],
+    "usage": {
+     "input": 6185,
+     "output": 123
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-9b",
+    "provider": "hearthd",
+    "firstTokenMs": 194,
+    "seq": 11,
+    "id": "0f59fa1f",
+    "at": "2026-11-12T16:21:44.990Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "b0ff6f99",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "7be32e5b",
+    "at": "2026-11-12T16:21:44.990Z",
+    "session": "01a1d090-8a5f-735f-aed0-a15ac0286725",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

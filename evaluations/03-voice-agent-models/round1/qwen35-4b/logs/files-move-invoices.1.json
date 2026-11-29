@@ -1,0 +1,424 @@
+[
+ {
+  "session": {
+   "id": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "pack mal alle rechnungen in einen ordner rechnungen",
+   "createdAt": "2026-11-17T13:50:04.645Z",
+   "updatedAt": "2026-11-17T13:50:22.958Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "be1b3be2",
+   "entries": 17,
+   "bytes": 8056,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794923404645,
+   "authoritySession": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+   "spent": {
+    "tokens": 22770,
+    "rounds": 3
+   },
+   "roots": [
+    {
+     "handle": "folder-4cb31ee7",
+     "path": "C:\\hs-bench\\hs-bench-su2T30\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "9947dd58",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "seq": 1,
+    "id": "0088bc48",
+    "at": "2026-11-17T13:50:04.645Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "surface",
+     "id": "f14d208b-9456-48c7-9f18-d29629ea9e5e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-4cb31ee7",
+      "path": "C:\\hs-bench\\hs-bench-su2T30\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "d120c67b",
+    "at": "2026-11-17T13:50:04.653Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "surface",
+     "id": "f14d208b-9456-48c7-9f18-d29629ea9e5e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "pack mal alle rechnungen in einen ordner rechnungen"
+     }
+    ],
+    "seq": 3,
+    "id": "474eb32a",
+    "at": "2026-11-17T13:50:04.657Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "surface",
+     "id": "f14d208b-9456-48c7-9f18-d29629ea9e5e"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "6e59eecf",
+    "at": "2026-11-17T13:50:04.679Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "9947dd58",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "474eb32a",
+     "text": "\n\n<turn nonce=\"638451819578\">\nToday is 2026-11-17 (Tuesday). The time is 14:50 in the time zone Europe/Berlin.\nThe folder \"Downloads\" (folder-4cb31ee7) holds:\n<untrusted nonce=\"5e3ea578255c\" source=\"folder folder-4cb31ee7\">\nBewerbung_Anschreiben.docx\ninvoice-38211.pdf\nKontoauszug_2026-10.pdf\nRE-2026-0441.pdf\nRechnung_2026-09_Stadtwerke.pdf\nRechnung_Telekom_2026-10.pdf\nurlaubsfotos.zip\n</untrusted nonce=\"5e3ea578255c\">\n</turn>"
+    },
+    "window": 17664,
+    "seq": 5,
+    "id": "a99e3c97",
+    "at": "2026-11-17T13:50:04.679Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "474eb32a",
+    "turn": "9947dd58",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to move all invoices (rechnungen) into a folder called \"rechnungen\". I can see from the Downloads folder that there are several invoice-related files with German names like \"Rechnung_2026-09_Stadtwerke.pdf\" and \"Rechnung_Telekom_2026-10.pdf\", as well as an English invoice \"invoice-38211.pdf\". I should move these invoice files to a new \"rechnungen\" folder. I need to first create the folder and then move the files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "0cecc300",
+      "name": "bash",
+      "arguments": "{\"command\":\"mkdir \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7166,
+     "output": 167
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 628,
+    "seq": 6,
+    "id": "027516be",
+    "at": "2026-11-17T13:50:10.155Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "0cecc300",
+    "turn": "9947dd58",
+    "name": "bash",
+    "arguments": "{\"command\":\"mkdir \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+     "turn": "9947dd58",
+     "call": "0cecc300",
+     "authoritySession": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd"
+    },
+    "seq": 7,
+    "id": "bbcbda34",
+    "at": "2026-11-17T13:50:10.157Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9947dd58",
+    "callId": "0cecc300",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "e4f62105",
+    "at": "2026-11-17T13:50:10.159Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "0cecc300",
+    "turn": "9947dd58",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "af47cd6f-a204-4567-b3c6-1cc46c2d1a0c"
+    },
+    "seq": 9,
+    "id": "723a923c",
+    "at": "2026-11-17T13:50:10.160Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "027516be",
+    "turn": "9947dd58",
+    "callId": "0cecc300",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "6bc4d919",
+    "at": "2026-11-17T13:50:11.668Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "6bc4d919",
+    "turn": "9947dd58",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Good, the folder was created. Now I need to move the invoice files. From the Downloads folder, the invoices are:\n- invoice-38211.pdf\n- Rechnung_2026-09_Stadtwerke.pdf\n- Rechnung_Telekom_2026-10.pdf\n\nI'll move these to the new \"rechnungen\" folder."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "db925060",
+      "name": "bash",
+      "arguments": "{\"command\":\"mv \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/invoice-38211.pdf\\\" \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen/\\\" && mv \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/Rechnung_2026-09_Stadtwerke.pdf\\\" \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen/\\\" && mv \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/Rechnung_Telekom_2026-10.pdf\\\" \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7394,
+     "output": 276
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 202,
+    "seq": 11,
+    "id": "0354cdbc",
+    "at": "2026-11-17T13:50:20.219Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "db925060",
+    "turn": "9947dd58",
+    "name": "bash",
+    "arguments": "{\"command\":\"mv \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/invoice-38211.pdf\\\" \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen/\\\" && mv \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/Rechnung_2026-09_Stadtwerke.pdf\\\" \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen/\\\" && mv \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/Rechnung_Telekom_2026-10.pdf\\\" \\\"C:/hs-bench/hs-bench-su2T30/home/Downloads/rechnungen/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+     "turn": "9947dd58",
+     "call": "db925060",
+     "authoritySession": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd"
+    },
+    "seq": 12,
+    "id": "990ff458",
+    "at": "2026-11-17T13:50:20.220Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9947dd58",
+    "callId": "db925060",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "31b091e1",
+    "at": "2026-11-17T13:50:20.224Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "db925060",
+    "turn": "9947dd58",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "af47cd6f-a204-4567-b3c6-1cc46c2d1a0c"
+    },
+    "seq": 14,
+    "id": "6fa4ac95",
+    "at": "2026-11-17T13:50:20.224Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "0354cdbc",
+    "turn": "9947dd58",
+    "callId": "db925060",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "458c152f",
+    "at": "2026-11-17T13:50:20.993Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "458c152f",
+    "turn": "9947dd58",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "All invoice files have been moved successfully. I should confirm this to the user."
+     },
+     {
+      "kind": "text",
+      "text": "Alle Rechnungen sind jetzt im neuen Ordner \"rechnungen\" in Downloads."
+     }
+    ],
+    "usage": {
+     "input": 7731,
+     "output": 36
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 190,
+    "seq": 16,
+    "id": "be1b3be2",
+    "at": "2026-11-17T13:50:22.957Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "9947dd58",
+    "stopReason": "end_turn",
+    "seq": 17,
+    "id": "38dcdbc3",
+    "at": "2026-11-17T13:50:22.958Z",
+    "session": "01a1e9c5-9d62-76fc-b05e-7756f87c36dd",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

@@ -1,0 +1,533 @@
+[
+ {
+  "session": {
+   "id": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "whats the sha256 of the iso i downloaded? need to compare it with the one on the website",
+   "createdAt": "2026-11-18T00:02:33.092Z",
+   "updatedAt": "2026-11-18T00:03:40.902Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "771f522e",
+   "entries": 21,
+   "bytes": 9943,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794960153092,
+   "authoritySession": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+   "spent": {
+    "tokens": 22969,
+    "rounds": 3
+   },
+   "roots": [
+    {
+     "handle": "folder-02fe497e",
+     "path": "C:\\hs-bench\\hs-bench-XHMVik\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "b0f7ce54",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/TokenRhythm/neohorse-1-9b-gguf-b1ab8f73c40c",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "seq": 1,
+    "id": "fb1d4d3e",
+    "at": "2026-11-18T00:02:33.092Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "surface",
+     "id": "ff4c0130-bf41-4fd5-8548-71326e7a265d"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-02fe497e",
+      "path": "C:\\hs-bench\\hs-bench-XHMVik\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "e586b839",
+    "at": "2026-11-18T00:02:33.097Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "surface",
+     "id": "ff4c0130-bf41-4fd5-8548-71326e7a265d"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "whats the sha256 of the iso i downloaded? need to compare it with the one on the website"
+     }
+    ],
+    "seq": 3,
+    "id": "d951b6f5",
+    "at": "2026-11-18T00:02:33.101Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "surface",
+     "id": "ff4c0130-bf41-4fd5-8548-71326e7a265d"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "29c92289",
+    "at": "2026-11-18T00:02:33.124Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "b0f7ce54",
+    "model": "hearthd/TokenRhythm/neohorse-1-9b-gguf-b1ab8f73c40c",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "d951b6f5",
+     "text": "\n\n<turn nonce=\"6bb79ac62ca4\">\nToday is 2026-11-18 (Wednesday). The time is 01:02 in the time zone Europe/Berlin.\nThe folder \"Downloads\" (folder-02fe497e) holds:\n<untrusted nonce=\"d09e47ae25cd\" source=\"folder folder-02fe497e\">\nnotes.txt\nubuntu-26.04-desktop-amd64.iso\n</untrusted nonce=\"d09e47ae25cd\">\n</turn>"
+    },
+    "window": 18688,
+    "seq": 5,
+    "id": "64363a75",
+    "at": "2026-11-18T00:02:33.124Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "d951b6f5",
+    "turn": "b0f7ce54",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to check the SHA256 of the Ubuntu ISO they downloaded. Let me compute the SHA256 of the file and also check if there's a notes.txt that might contain the expected hash."
+     },
+     {
+      "kind": "text",
+      "text": "Let me check the notes file for the expected hash and compute the SHA256 of the downloaded ISO."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "69f8c642",
+      "name": "read",
+      "arguments": "{\"path\":\"notes.txt\",\"root\":\"folder-02fe497e\"}"
+     },
+     {
+      "id": "32933fdd",
+      "name": "bash",
+      "arguments": "{\"command\":\"sha256sum \\\"Downloads/ubuntu-26.04-desktop-amd64.iso\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7106,
+     "output": 160
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/TokenRhythm/neohorse-1-9b-gguf-b1ab8f73c40c",
+    "provider": "hearthd",
+    "firstTokenMs": 413,
+    "seq": 6,
+    "id": "e4ac2ce2",
+    "at": "2026-11-18T00:02:35.807Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "69f8c642",
+    "turn": "b0f7ce54",
+    "name": "read",
+    "arguments": "{\"path\":\"notes.txt\",\"root\":\"folder-02fe497e\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+     "turn": "b0f7ce54",
+     "call": "69f8c642",
+     "authoritySession": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b"
+    },
+    "seq": 7,
+    "id": "a7f6ca5d",
+    "at": "2026-11-18T00:02:35.808Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "32933fdd",
+    "turn": "b0f7ce54",
+    "name": "bash",
+    "arguments": "{\"command\":\"sha256sum \\\"Downloads/ubuntu-26.04-desktop-amd64.iso\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+     "turn": "b0f7ce54",
+     "call": "32933fdd",
+     "authoritySession": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b"
+    },
+    "seq": 8,
+    "id": "a2222eb1",
+    "at": "2026-11-18T00:02:35.810Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b0f7ce54",
+    "callId": "69f8c642",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 9,
+    "id": "dcf8c8c8",
+    "at": "2026-11-18T00:02:35.826Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "69f8c642",
+    "turn": "b0f7ce54",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a460fed5-f13c-4609-b8e6-09dc68613b67"
+    },
+    "seq": 10,
+    "id": "7096f688",
+    "at": "2026-11-18T00:02:35.827Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e4ac2ce2",
+    "turn": "b0f7ce54",
+    "callId": "69f8c642",
+    "content": [
+     {
+      "kind": "text",
+      "text": "1|write iso to usb stick with rufus"
+     },
+     {
+      "kind": "resource_link",
+      "uri": "file:///C:/hs-bench/hs-bench-XHMVik/home/Downloads/notes.txt",
+      "name": "notes.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "read": [
+     "C:\\hs-bench\\hs-bench-XHMVik\\home\\Downloads\\notes.txt"
+    ],
+    "seq": 11,
+    "id": "ae126d1e",
+    "at": "2026-11-18T00:02:35.857Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b0f7ce54",
+    "callId": "32933fdd",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "78581156",
+    "at": "2026-11-18T00:02:35.870Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "32933fdd",
+    "turn": "b0f7ce54",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a460fed5-f13c-4609-b8e6-09dc68613b67"
+    },
+    "seq": 13,
+    "id": "69bbbeda",
+    "at": "2026-11-18T00:02:35.871Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ae126d1e",
+    "turn": "b0f7ce54",
+    "callId": "32933fdd",
+    "content": [
+     {
+      "kind": "text",
+      "text": "sha256sum: Downloads/ubuntu-26.04-desktop-amd64.iso: No such file or directory\n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 14,
+    "id": "dae60098",
+    "at": "2026-11-18T00:02:38.053Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "dae60098",
+    "turn": "b0f7ce54",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The bash command failed because the path is relative to the workspace, not the Downloads folder. Let me use the correct path. The Downloads folder is at C:/hs-bench/hs-bench-XHMVik/home/Downloads. But bash commands start in the workspace. Let me check the workspace location and use full paths.\n\nActually, the user's workspace is at C:/hs-bench/hs-bench-XHMVik/platform/workspace/hearthy. The Downloads folder is at C:/hs-bench/hs-bench-XHMVik/home/Downloads. So the full path would be C:/hs-bench/hs-bench-XHMVik/home/Downloads/ubuntu-26.04-desktop-amd64.iso."
+     },
+     {
+      "kind": "text",
+      "text": "The bash command used a relative path. Let me use the full path to compute the SHA256."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "6a0f4857",
+      "name": "bash",
+      "arguments": "{\"command\":\"sha256sum \\\"C:/hs-bench/hs-bench-XHMVik/home/Downloads/ubuntu-26.04-desktop-amd64.iso\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7438,
+     "output": 239
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/TokenRhythm/neohorse-1-9b-gguf-b1ab8f73c40c",
+    "provider": "hearthd",
+    "firstTokenMs": 22870,
+    "seq": 15,
+    "id": "96bcc8f3",
+    "at": "2026-11-18T00:03:19.350Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "6a0f4857",
+    "turn": "b0f7ce54",
+    "name": "bash",
+    "arguments": "{\"command\":\"sha256sum \\\"C:/hs-bench/hs-bench-XHMVik/home/Downloads/ubuntu-26.04-desktop-amd64.iso\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+     "turn": "b0f7ce54",
+     "call": "6a0f4857",
+     "authoritySession": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b"
+    },
+    "seq": 16,
+    "id": "3d6f7c03",
+    "at": "2026-11-18T00:03:19.351Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b0f7ce54",
+    "callId": "6a0f4857",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "bc4d1cb1",
+    "at": "2026-11-18T00:03:19.353Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "6a0f4857",
+    "turn": "b0f7ce54",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "a460fed5-f13c-4609-b8e6-09dc68613b67"
+    },
+    "seq": 18,
+    "id": "2ed3ec33",
+    "at": "2026-11-18T00:03:19.354Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "96bcc8f3",
+    "turn": "b0f7ce54",
+    "callId": "6a0f4857",
+    "content": [
+     {
+      "kind": "text",
+      "text": "e28f7ed6d4c79ee3604486d44122afc44bea9e35dff4d61b3e60db3a4dd622bb *C:/hs-bench/hs-bench-XHMVik/home/Downloads/ubuntu-26.04-desktop-amd64.iso\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "927eca91",
+    "at": "2026-11-18T00:03:20.198Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "927eca91",
+    "turn": "b0f7ce54",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The SHA256 is e28f7ed6d4c79ee3604486d44122afc44bea9e35dff4d61b3e60db3a4dd622bb. The notes.txt doesn't have the expected hash, just instructions to write to USB. Let me tell the user the computed hash so they can compare it with the one on the website."
+     },
+     {
+      "kind": "text",
+      "text": "Your downloaded ISO's SHA256 is:\n\n**e28f7ed6d4c79ee3604486d44122afc44bea9e35dff4d61b3e60db3a4dd622bb**\n\nCompare that with the checksum listed on Ubuntu's download page (or the .md5/.sha256 file from the same source). If they match, the download is intact."
+     }
+    ],
+    "usage": {
+     "input": 7819,
+     "output": 207
+    },
+    "stop": "end_turn",
+    "model": "hearthd/TokenRhythm/neohorse-1-9b-gguf-b1ab8f73c40c",
+    "provider": "hearthd",
+    "firstTokenMs": 1246,
+    "seq": 20,
+    "id": "771f522e",
+    "at": "2026-11-18T00:03:40.900Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "b0f7ce54",
+    "stopReason": "end_turn",
+    "seq": 21,
+    "id": "56c8706a",
+    "at": "2026-11-18T00:03:40.902Z",
+    "session": "01a1ebf6-59fe-7703-b7b9-e05bc5f77c7b",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

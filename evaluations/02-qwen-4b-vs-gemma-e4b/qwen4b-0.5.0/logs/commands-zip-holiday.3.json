@@ -1,0 +1,306 @@
+[
+ {
+  "session": {
+   "id": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can u zip the holiday pics so i can email them to mum",
+   "createdAt": "2026-11-17T20:45:02.140Z",
+   "updatedAt": "2026-11-17T20:45:06.149Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "cbc92d51",
+   "entries": 12,
+   "bytes": 5788,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794948302140,
+   "authoritySession": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+   "spent": {
+    "tokens": 11129,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-fa0eef6a",
+     "path": "C:\\hs-bench\\hs-bench-pAu6Se\\home\\Pictures",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "b76d3d90",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "seq": 1,
+    "id": "c207b76b",
+    "at": "2026-11-17T20:45:02.140Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "surface",
+     "id": "9a1561cc-cb68-43b4-a72c-12292e020552"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-fa0eef6a",
+      "path": "C:\\hs-bench\\hs-bench-pAu6Se\\home\\Pictures",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "c3b0af50",
+    "at": "2026-11-17T20:45:02.144Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "surface",
+     "id": "9a1561cc-cb68-43b4-a72c-12292e020552"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can u zip the holiday pics so i can email them to mum"
+     }
+    ],
+    "seq": 3,
+    "id": "fe3dc1c7",
+    "at": "2026-11-17T20:45:02.147Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "surface",
+     "id": "9a1561cc-cb68-43b4-a72c-12292e020552"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "c8dc5d6a",
+    "at": "2026-11-17T20:45:02.167Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "b76d3d90",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "fe3dc1c7",
+     "text": "\n\n<turn nonce=\"38061532f288\">\nToday is 2026-11-17 (Tuesday). The time is 21:45 in the time zone Europe/Berlin.\nThe folder \"Pictures\" (folder-fa0eef6a) holds:\n<untrusted nonce=\"60423c384b96\" source=\"folder folder-fa0eef6a\">\nBirthday Tom/\nHoliday 2026/\nwallpaper.png\n</untrusted nonce=\"60423c384b96\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 118784,
+    "seq": 5,
+    "id": "f06e2698",
+    "at": "2026-11-17T20:45:02.167Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "fe3dc1c7",
+    "turn": "b76d3d90",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to zip holiday pictures to email to their mom. I can see there's a \"Holiday 2026\" folder in the Pictures folder. I should use bash with the zip command to create a zip file with the holiday photos from that folder."
+     },
+     {
+      "kind": "text",
+      "text": "I'll zip the holiday pictures for you right now!"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "3345f893",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd /c/hs-bench/hs-bench-pAu6Se/home/Pictures && zip -r holiday-2026.zip \\\"Holiday 2026/\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 5261,
+     "output": 131
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 390,
+    "seq": 6,
+    "id": "fb184963",
+    "at": "2026-11-17T20:45:03.516Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "3345f893",
+    "turn": "b76d3d90",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd /c/hs-bench/hs-bench-pAu6Se/home/Pictures && zip -r holiday-2026.zip \\\"Holiday 2026/\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+     "turn": "b76d3d90",
+     "call": "3345f893",
+     "authoritySession": "01a1eb41-8539-7040-b17b-ddf8d3729213"
+    },
+    "seq": 7,
+    "id": "679a3911",
+    "at": "2026-11-17T20:45:03.517Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "b76d3d90",
+    "callId": "3345f893",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "e2d83f9c",
+    "at": "2026-11-17T20:45:03.524Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "3345f893",
+    "turn": "b76d3d90",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "4268eb3c-dd23-464b-8488-a6f753fa20f8"
+    },
+    "seq": 9,
+    "id": "289d8ff0",
+    "at": "2026-11-17T20:45:03.524Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "fb184963",
+    "turn": "b76d3d90",
+    "callId": "3345f893",
+    "content": [
+     {
+      "kind": "text",
+      "text": "zip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\nzip diagnostic: GetVolumeInformation failed\n  adding: Holiday 2026/ (stored 0%)\n  adding: Holiday 2026/IMG_0101.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0102.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0103.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0104.jpg (deflated 48%)\n  adding: Holiday 2026/IMG_0105.jpg (deflated 48%)\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "12193f91",
+    "at": "2026-11-17T20:45:05.025Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "12193f91",
+    "turn": "b76d3d90",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The zip command completed successfully. It created a zip file called holiday-2026.zip containing all 5 holiday photos from the Holiday 2026 folder. I should confirm this to the user."
+     },
+     {
+      "kind": "text",
+      "text": "Done! I've created `holiday-2026.zip` with all 5 holiday photos from the Holiday 2026 folder. You can now email it to mum. The zip file is ready in the Pictures folder."
+     }
+    ],
+    "usage": {
+     "input": 5642,
+     "output": 95
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 107,
+    "seq": 11,
+    "id": "cbc92d51",
+    "at": "2026-11-17T20:45:06.148Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "b76d3d90",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "5e3b09e2",
+    "at": "2026-11-17T20:45:06.149Z",
+    "session": "01a1eb41-8539-7040-b17b-ddf8d3729213",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

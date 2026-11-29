@@ -1,0 +1,766 @@
+[
+ {
+  "session": {
+   "id": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wo hab ich nochmal omas apfelkuchen rezept gespeichert?",
+   "createdAt": "2026-11-11T16:19:55.308Z",
+   "updatedAt": "2026-11-11T16:20:03.402Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "1a8d0340",
+   "entries": 31,
+   "bytes": 13719,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794413995308,
+   "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+   "spent": {
+    "tokens": 64704,
+    "rounds": 6
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "e54dea73",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "seq": 1,
+    "id": "372cd0a0",
+    "at": "2026-11-11T16:19:55.308Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "surface",
+     "id": "55d4511c-9330-4e30-a09b-9f91a50f3f13"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wo hab ich nochmal omas apfelkuchen rezept gespeichert?"
+     }
+    ],
+    "seq": 2,
+    "id": "fe5fd05b",
+    "at": "2026-11-11T16:19:55.312Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "surface",
+     "id": "55d4511c-9330-4e30-a09b-9f91a50f3f13"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "b66c182a",
+    "at": "2026-11-11T16:19:55.328Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "e54dea73",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "fe5fd05b",
+     "text": "\n\n<turn nonce=\"fb16c93f2dc5\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 4,
+    "id": "c15c9d84",
+    "at": "2026-11-11T16:19:55.329Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "fe5fd05b",
+    "turn": "e54dea73",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Die Frage ist auf Deutsch und fragt nach dem Speicherort eines Apfelkuchen-Rezepts. Ich sollte auf Deutsch antworten und nach dem Rezept suchen."
+     },
+     {
+      "kind": "text",
+      "text": "Ich suche nach dem Apfelkuchen-Rezept in deinen Dateien:"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8646ae10",
+      "name": "bash",
+      "arguments": "{\"command\":\"find E:\\\\Coding_Worktrees\\\\_bench-scratch\\\\hs-bench-jxUJbA -type f -name \\\"*apfel*\\\" -o -name \\\"*apfelkuchen*\\\" -o -name \\\"*cake*\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 10382,
+     "output": 124
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 252,
+    "seq": 5,
+    "id": "cd9401df",
+    "at": "2026-11-11T16:19:56.505Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8646ae10",
+    "turn": "e54dea73",
+    "name": "bash",
+    "arguments": "{\"command\":\"find E:\\\\Coding_Worktrees\\\\_bench-scratch\\\\hs-bench-jxUJbA -type f -name \\\"*apfel*\\\" -o -name \\\"*apfelkuchen*\\\" -o -name \\\"*cake*\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+     "turn": "e54dea73",
+     "call": "8646ae10",
+     "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc"
+    },
+    "seq": 6,
+    "id": "95bc923b",
+    "at": "2026-11-11T16:19:56.505Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e54dea73",
+    "callId": "8646ae10",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "d0ed5ea4",
+    "at": "2026-11-11T16:19:56.512Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8646ae10",
+    "turn": "e54dea73",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2ada2474-0e83-4283-808d-7a8965c21bf5"
+    },
+    "seq": 8,
+    "id": "ee52d6ad",
+    "at": "2026-11-11T16:19:56.512Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "cd9401df",
+    "turn": "e54dea73",
+    "callId": "8646ae10",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1. Bash reads a backslash as an escape: write Windows paths with forward slashes (C:/Users/…) or in quotes."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 9,
+    "id": "34a0cbd7",
+    "at": "2026-11-11T16:19:57.007Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "34a0cbd7",
+    "turn": "e54dea73",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I need to search for files with \"apfelkuchen\" or \"apfel\" in the name. Let me try a different approach."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "29501e5e",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA\\\" -type f \\\\( -name \\\"*apfel*\\\" -o -name \\\"*apfelkuchen*\\\" -o -name \\\"*cake*\\\" \\\\) 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 10519,
+     "output": 113
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 134,
+    "seq": 10,
+    "id": "794bfcfc",
+    "at": "2026-11-11T16:19:57.975Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "29501e5e",
+    "turn": "e54dea73",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA\\\" -type f \\\\( -name \\\"*apfel*\\\" -o -name \\\"*apfelkuchen*\\\" -o -name \\\"*cake*\\\" \\\\) 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+     "turn": "e54dea73",
+     "call": "29501e5e",
+     "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc"
+    },
+    "seq": 11,
+    "id": "cae4f7bb",
+    "at": "2026-11-11T16:19:57.976Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e54dea73",
+    "callId": "29501e5e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "97b8da73",
+    "at": "2026-11-11T16:19:57.982Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "29501e5e",
+    "turn": "e54dea73",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2ada2474-0e83-4283-808d-7a8965c21bf5"
+    },
+    "seq": 13,
+    "id": "c1416719",
+    "at": "2026-11-11T16:19:57.982Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "794bfcfc",
+    "turn": "e54dea73",
+    "callId": "29501e5e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 14,
+    "id": "c2cef72f",
+    "at": "2026-11-11T16:19:58.468Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "c2cef72f",
+    "turn": "e54dea73",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Keine Dateien mit \"apfel\" oder \"cake\" im Namen gefunden. Ich suche jetzt im gesamten Arbeitsbereich nach Textdateien oder Rezepten."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "50b3897f",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA\\\" -type f \\\\( -name \\\"*.txt\\\" -o -name \\\"*.md\\\" -o -name \\\"*.json\\\" \\\\) 2>/dev/null | head -20\"}"
+     }
+    ],
+    "usage": {
+     "input": 10622,
+     "output": 116
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 144,
+    "seq": 15,
+    "id": "d4d134a9",
+    "at": "2026-11-11T16:19:59.471Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "50b3897f",
+    "turn": "e54dea73",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA\\\" -type f \\\\( -name \\\"*.txt\\\" -o -name \\\"*.md\\\" -o -name \\\"*.json\\\" \\\\) 2>/dev/null | head -20\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+     "turn": "e54dea73",
+     "call": "50b3897f",
+     "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc"
+    },
+    "seq": 16,
+    "id": "ffebbc83",
+    "at": "2026-11-11T16:19:59.471Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e54dea73",
+    "callId": "50b3897f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "7ad5362b",
+    "at": "2026-11-11T16:19:59.477Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "50b3897f",
+    "turn": "e54dea73",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2ada2474-0e83-4283-808d-7a8965c21bf5"
+    },
+    "seq": 18,
+    "id": "11a198fc",
+    "at": "2026-11-11T16:19:59.478Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "d4d134a9",
+    "turn": "e54dea73",
+    "callId": "50b3897f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "e41004be",
+    "at": "2026-11-11T16:19:59.950Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "e41004be",
+    "turn": "e54dea73",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I should explore the workspace directory structure to see what files are available there."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8603d9ea",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA/platform/workspace/ash/\\\" 2>/dev/null\"}"
+     }
+    ],
+    "usage": {
+     "input": 10726,
+     "output": 76
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 154,
+    "seq": 20,
+    "id": "49e1e85c",
+    "at": "2026-11-11T16:20:00.665Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8603d9ea",
+    "turn": "e54dea73",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA/platform/workspace/ash/\\\" 2>/dev/null\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+     "turn": "e54dea73",
+     "call": "8603d9ea",
+     "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc"
+    },
+    "seq": 21,
+    "id": "02306b0f",
+    "at": "2026-11-11T16:20:00.666Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e54dea73",
+    "callId": "8603d9ea",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "f4da5f7f",
+    "at": "2026-11-11T16:20:00.672Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8603d9ea",
+    "turn": "e54dea73",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2ada2474-0e83-4283-808d-7a8965c21bf5"
+    },
+    "seq": 23,
+    "id": "302b0b48",
+    "at": "2026-11-11T16:20:00.672Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "49e1e85c",
+    "turn": "e54dea73",
+    "callId": "8603d9ea",
+    "content": [
+     {
+      "kind": "text",
+      "text": "total 0\ndrwxr-xr-x 1 user 197609 0 Nov 11 17:19 .\ndrwxr-xr-x 1 user 197609 0 Jan  1  1601 ..\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 24,
+    "id": "36c2f566",
+    "at": "2026-11-11T16:20:01.142Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "36c2f566",
+    "turn": "e54dea73",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Der Ordner ist leer. Ich muss weiter nach Dateien suchen, vielleicht in einem anderen Verzeichnis."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "23fecb15",
+      "name": "bash",
+      "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA\\\" -type f 2>/dev/null | head -50\"}"
+     }
+    ],
+    "usage": {
+     "input": 10872,
+     "output": 83
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 136,
+    "seq": 25,
+    "id": "095d287c",
+    "at": "2026-11-11T16:20:01.894Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "23fecb15",
+    "turn": "e54dea73",
+    "name": "bash",
+    "arguments": "{\"command\":\"find \\\"E:/Coding_Worktrees/_bench-scratch/hs-bench-jxUJbA\\\" -type f 2>/dev/null | head -50\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+     "turn": "e54dea73",
+     "call": "23fecb15",
+     "authoritySession": "01a1cb68-a529-736c-adb2-427d8f5e6bcc"
+    },
+    "seq": 26,
+    "id": "39f7eb7b",
+    "at": "2026-11-11T16:20:01.894Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e54dea73",
+    "callId": "23fecb15",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "fd225235",
+    "at": "2026-11-11T16:20:01.900Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "23fecb15",
+    "turn": "e54dea73",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "2ada2474-0e83-4283-808d-7a8965c21bf5"
+    },
+    "seq": 28,
+    "id": "7b906f56",
+    "at": "2026-11-11T16:20:01.901Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "095d287c",
+    "turn": "e54dea73",
+    "callId": "23fecb15",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 29,
+    "id": "cce307fa",
+    "at": "2026-11-11T16:20:02.387Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "cce307fa",
+    "turn": "e54dea73",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Die Suche nach Dateien mit \"apfel\" oder \"cake\" im Namen hat nicht funktioniert. Das Arbeitsverzeichnis ist leer. Ich sollte auch nach allgemeinen Dokumenten suchen, die Rezepte enthalten könnten."
+     },
+     {
+      "kind": "text",
+      "text": "Ich kann im aktuellen Verzeichnis keine Dateien finden. Das Arbeitsverzeichnis ist leer. \n\nSobald du mir sagst, wo du deine Rezepte gespeichert hast oder in welchen Ordner du sie hast, kann ich genauer suchen. Möchtest du, dass ich nach Dokumenten in anderen Verzeichnissen suche, oder hast du die Rezepte in einer anderen Anwendung gespeichert?"
+     }
+    ],
+    "usage": {
+     "input": 10954,
+     "output": 117
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 127,
+    "seq": 30,
+    "id": "1a8d0340",
+    "at": "2026-11-11T16:20:03.401Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "e54dea73",
+    "stopReason": "end_turn",
+    "seq": 31,
+    "id": "e1c80f47",
+    "at": "2026-11-11T16:20:03.402Z",
+    "session": "01a1cb68-a529-736c-adb2-427d8f5e6bcc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

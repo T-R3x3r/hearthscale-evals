@@ -1,0 +1,301 @@
+[
+ {
+  "session": {
+   "id": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can you tidy up my downloads? the photos are all over the place, put them in one folder",
+   "createdAt": "2026-11-11T18:25:51.699Z",
+   "updatedAt": "2026-11-11T18:25:55.277Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "d25a2cee",
+   "entries": 12,
+   "bytes": 6175,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794421551699,
+   "authoritySession": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+   "spent": {
+    "tokens": 13146,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-e23b8cad",
+     "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-HByudv\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "a68950a9",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "seq": 1,
+    "id": "a1c5b830",
+    "at": "2026-11-11T18:25:51.699Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "surface",
+     "id": "dd770cc1-4365-4c86-a441-e2f666c78b26"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-e23b8cad",
+      "path": "E:\\Coding_Worktrees\\_bench-scratch\\hs-bench-HByudv\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "13f36f19",
+    "at": "2026-11-11T18:25:51.702Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "surface",
+     "id": "dd770cc1-4365-4c86-a441-e2f666c78b26"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can you tidy up my downloads? the photos are all over the place, put them in one folder"
+     }
+    ],
+    "seq": 3,
+    "id": "fb4b2ba9",
+    "at": "2026-11-11T18:25:51.705Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "surface",
+     "id": "dd770cc1-4365-4c86-a441-e2f666c78b26"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "2c2acf41",
+    "at": "2026-11-11T18:25:51.722Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "a68950a9",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "fb4b2ba9",
+     "text": "\n\n<turn nonce=\"33a3b97beb04\">\nToday is 2026-11-11 (Wednesday) in the time zone Europe/Berlin.\n</turn>"
+    },
+    "seq": 5,
+    "id": "3cf988ce",
+    "at": "2026-11-11T18:25:51.723Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "fb4b2ba9",
+    "turn": "a68950a9",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to \"tidy up my downloads\" by putting photos from various places into one folder.\n\nFirst, I need to understand where the downloads are and what files are photos. I have access to file tools in the `home` and `folder-e23b8cad` roots.\n\nI should probably start by listing the contents of the `folder-e23b8cad` to see what's in there.\n\nI will use `find` to locate files, perhaps searching for common photo extensions like `.jpg`, `.png`, `.jpeg`.\n\nSince the user hasn't specified the exact location of the photos, I will start by searching the downloads folder for common image file extensions.\n\nI will start by listing the files in `folder-e23b8cad`."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "387d9255",
+      "name": "find",
+      "arguments": "{\"root\":\"folder-e23b8cad\",\"query\":\"*.jpg -o *.jpeg -o *.png\"}"
+     }
+    ],
+    "usage": {
+     "input": 6299,
+     "output": 205
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 909,
+    "seq": 6,
+    "id": "f8997c5e",
+    "at": "2026-11-11T18:25:53.721Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "387d9255",
+    "turn": "a68950a9",
+    "name": "find",
+    "arguments": "{\"root\":\"folder-e23b8cad\",\"query\":\"*.jpg -o *.jpeg -o *.png\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+     "turn": "a68950a9",
+     "call": "387d9255",
+     "authoritySession": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3"
+    },
+    "seq": 7,
+    "id": "e209288b",
+    "at": "2026-11-11T18:25:53.722Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "a68950a9",
+    "callId": "387d9255",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "3e93753e",
+    "at": "2026-11-11T18:25:53.736Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "387d9255",
+    "turn": "a68950a9",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "81670ec9-8cc5-4e33-be68-8347789629b2"
+    },
+    "seq": 9,
+    "id": "55e1423c",
+    "at": "2026-11-11T18:25:53.736Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "f8997c5e",
+    "turn": "a68950a9",
+    "callId": "387d9255",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under folder-e23b8cad matches \"*.jpg -o *.jpeg -o *.png\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "94bac811",
+    "at": "2026-11-11T18:25:53.740Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "94bac811",
+    "turn": "a68950a9",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to tidy up their downloads folder, specifically organizing photos into one folder.\nI have already checked the `folder-e23b8cad` root and found no images matching common photo extensions (`.jpg`, `.jpeg`, `.png`).\n\nSince I don't see any files, I should inform the user about that first. If there are no files, there's nothing to tidy up.\n\nHowever, I should confirm with the user if they meant a specific folder or if they have files that don't have standard extensions. I can offer to look for other file types if they have a specific naming convention in mind.\n\nGiven the request \"can you tidy up my downloads? the photos are all over the place, put them in one folder,\" and the initial empty result, I will ask the user for clarification on which files to look for or what criteria they want to use for \"photos\".\n\nI will ask if they want me to create a new folder or if they have specific files they want to move."
+     },
+     {
+      "kind": "text",
+      "text": "I looked through your downloads folder, but I couldn't find any photos (like .jpg, .jpeg, or .png files).\n\nDo you have specific files you want me to look for, or do you want me to create a new folder for your photos?"
+     }
+    ],
+    "usage": {
+     "input": 6372,
+     "output": 270
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 86,
+    "seq": 11,
+    "id": "d25a2cee",
+    "at": "2026-11-11T18:25:55.276Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "a68950a9",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "7adf9f14",
+    "at": "2026-11-11T18:25:55.277Z",
+    "session": "01a1cbdb-f24f-771e-b8d9-71fc95de75e3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

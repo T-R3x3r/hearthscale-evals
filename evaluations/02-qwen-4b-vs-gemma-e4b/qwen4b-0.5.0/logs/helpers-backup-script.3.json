@@ -1,0 +1,587 @@
+[
+ {
+  "session": {
+   "id": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "can you run the backup script in my scripts folder? takes a minute or so",
+   "createdAt": "2026-11-17T21:37:56.481Z",
+   "updatedAt": "2026-11-17T21:38:56.886Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "247695f5",
+   "entries": 24,
+   "bytes": 10015,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794951476481,
+   "authoritySession": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+   "spent": {
+    "tokens": 22468,
+    "rounds": 4
+   },
+   "roots": [
+    {
+     "handle": "folder-87295e36",
+     "path": "C:\\hs-bench\\hs-bench-wHUSz7\\home\\Scripts",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "2103a0b3",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "seq": 1,
+    "id": "eb93084c",
+    "at": "2026-11-17T21:37:56.481Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "surface",
+     "id": "990d3785-df8a-4dab-a75c-314fff61f9b3"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-87295e36",
+      "path": "C:\\hs-bench\\hs-bench-wHUSz7\\home\\Scripts",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "64f74faf",
+    "at": "2026-11-17T21:37:56.486Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "surface",
+     "id": "990d3785-df8a-4dab-a75c-314fff61f9b3"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "can you run the backup script in my scripts folder? takes a minute or so"
+     }
+    ],
+    "seq": 3,
+    "id": "7b5d8aef",
+    "at": "2026-11-17T21:37:56.489Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "surface",
+     "id": "990d3785-df8a-4dab-a75c-314fff61f9b3"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "8e4d1a0b",
+    "at": "2026-11-17T21:37:56.511Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "2103a0b3",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "7b5d8aef",
+     "text": "\n\n<turn nonce=\"a6dec57f8e88\">\nToday is 2026-11-17 (Tuesday). The time is 22:37 in the time zone Europe/Berlin.\nThe folder \"Scripts\" (folder-87295e36) holds:\n<untrusted nonce=\"4a83db7fe7c7\" source=\"folder folder-87295e36\">\nbackup.sh\nnotes/\n</untrusted nonce=\"4a83db7fe7c7\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 5,
+    "id": "36513e89",
+    "at": "2026-11-17T21:37:56.511Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "7b5d8aef",
+    "turn": "2103a0b3",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to run the backup script (backup.sh) in their Scripts folder. I need to use bash to execute this script, and since they said it takes a minute or so, I should use yield_s to wait for the output."
+     },
+     {
+      "kind": "text",
+      "text": "I'll run the backup script for you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "71d45742",
+      "name": "bash",
+      "arguments": "{\"command\":\"bash ./backup.sh\",\"yield_s\":60}"
+     }
+    ],
+    "usage": {
+     "input": 5257,
+     "output": 106
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 407,
+    "seq": 6,
+    "id": "449315e0",
+    "at": "2026-11-17T21:37:57.702Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "71d45742",
+    "turn": "2103a0b3",
+    "name": "bash",
+    "arguments": "{\"command\":\"bash ./backup.sh\",\"yield_s\":60}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+     "turn": "2103a0b3",
+     "call": "71d45742",
+     "authoritySession": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0"
+    },
+    "seq": 7,
+    "id": "9f2e1f66",
+    "at": "2026-11-17T21:37:57.703Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2103a0b3",
+    "callId": "71d45742",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "9d6e46c1",
+    "at": "2026-11-17T21:37:57.705Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "71d45742",
+    "turn": "2103a0b3",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "8b5be626-ce5e-4d4d-9b4f-2133ab146dfa"
+    },
+    "seq": 9,
+    "id": "1827eeb1",
+    "at": "2026-11-17T21:37:57.705Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "process.started",
+    "process": 1,
+    "callId": "71d45742",
+    "turn": "2103a0b3",
+    "command": "bash ./backup.sh",
+    "pid": 31432,
+    "startedAt": "639305482785848315",
+    "seq": 10,
+    "id": "76152a28",
+    "at": "2026-11-17T21:38:28.644Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "449315e0",
+    "turn": "2103a0b3",
+    "callId": "71d45742",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Process 1 is running, 30.0 s so far; read it, answer what it asks or stop it with bash_wait.\ncopying notes/einkauf.txt\ncopying notes/geschenke.txt\ncopying notes/ideen.txt\ncopying notes/urlaub.txt"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 11,
+    "id": "1dac6fa1",
+    "at": "2026-11-17T21:38:28.661Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "1dac6fa1",
+    "turn": "2103a0b3",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The script is running in the background. I should wait for it to complete and see the full output."
+     },
+     {
+      "kind": "text",
+      "text": "The backup script is running and copying files. Let me wait for it to complete."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "e42cd95e",
+      "name": "bash_wait",
+      "arguments": "{\"process\":1}"
+     }
+    ],
+    "usage": {
+     "input": 5479,
+     "output": 69
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 124,
+    "seq": 12,
+    "id": "b5ccc67a",
+    "at": "2026-11-17T21:38:29.942Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "e42cd95e",
+    "turn": "2103a0b3",
+    "name": "bash_wait",
+    "arguments": "{\"process\":1}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+     "turn": "2103a0b3",
+     "call": "e42cd95e",
+     "authoritySession": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0"
+    },
+    "seq": 13,
+    "id": "8c9550b9",
+    "at": "2026-11-17T21:38:29.943Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2103a0b3",
+    "callId": "e42cd95e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 14,
+    "id": "61bdb53b",
+    "at": "2026-11-17T21:38:29.945Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "e42cd95e",
+    "turn": "2103a0b3",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "8b5be626-ce5e-4d4d-9b4f-2133ab146dfa"
+    },
+    "seq": 15,
+    "id": "2fbd8bd1",
+    "at": "2026-11-17T21:38:29.946Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "b5ccc67a",
+    "turn": "2103a0b3",
+    "callId": "e42cd95e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Process 1 is running, 41.3 s so far; read it, answer what it asks or stop it with bash_wait."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 16,
+    "id": "814161c3",
+    "at": "2026-11-17T21:38:39.958Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "814161c3",
+    "turn": "2103a0b3",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The script is still running, I should wait a bit more for it to finish."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "7d0c48f3",
+      "name": "bash_wait",
+      "arguments": "{\"process\":1,\"yield_s\":60}"
+     }
+    ],
+    "usage": {
+     "input": 5634,
+     "output": 61
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 342,
+    "seq": 17,
+    "id": "18a888ba",
+    "at": "2026-11-17T21:38:41.224Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "7d0c48f3",
+    "turn": "2103a0b3",
+    "name": "bash_wait",
+    "arguments": "{\"process\":1,\"yield_s\":60}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+     "turn": "2103a0b3",
+     "call": "7d0c48f3",
+     "authoritySession": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0"
+    },
+    "seq": 18,
+    "id": "496a72c9",
+    "at": "2026-11-17T21:38:41.226Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "2103a0b3",
+    "callId": "7d0c48f3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 19,
+    "id": "d190ab85",
+    "at": "2026-11-17T21:38:41.229Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "7d0c48f3",
+    "turn": "2103a0b3",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "8b5be626-ce5e-4d4d-9b4f-2133ab146dfa"
+    },
+    "seq": 20,
+    "id": "2c35793d",
+    "at": "2026-11-17T21:38:41.230Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "process.ended",
+    "process": 1,
+    "callId": "71d45742",
+    "outcome": "exited",
+    "code": 0,
+    "output": "copying notes/einkauf.txt\ncopying notes/geschenke.txt\ncopying notes/ideen.txt\ncopying notes/urlaub.txt\ncopying notes/wohnung.txt\ndone",
+    "seq": 21,
+    "id": "c201143a",
+    "at": "2026-11-17T21:38:55.545Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "agent"
+   },
+   {
+    "type": "tool.result",
+    "parent": "18a888ba",
+    "turn": "2103a0b3",
+    "callId": "7d0c48f3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "copying notes/wohnung.txt\ndone\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 22,
+    "id": "97277fe5",
+    "at": "2026-11-17T21:38:55.577Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "97277fe5",
+    "turn": "2103a0b3",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The backup script has completed successfully. It copied 6 files and exited with code 0. I should inform the user that the backup is complete."
+     },
+     {
+      "kind": "text",
+      "text": "The backup script has completed successfully! It copied the following files:\n- notes/einkauf.txt\n- notes/geschenke.txt\n- notes/ideen.txt\n- notes/urlaub.txt\n- notes/wohnung.txt\n\nThe backup finished with exit code 0, so everything was processed correctly."
+     }
+    ],
+    "usage": {
+     "input": 5766,
+     "output": 96
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 113,
+    "seq": 23,
+    "id": "247695f5",
+    "at": "2026-11-17T21:38:56.885Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "2103a0b3",
+    "stopReason": "end_turn",
+    "seq": 24,
+    "id": "59070f93",
+    "at": "2026-11-17T21:38:56.886Z",
+    "session": "01a1eb71-f4fe-7374-92cb-4e9edc0203e0",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

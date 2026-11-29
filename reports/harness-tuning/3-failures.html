@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Failures on Qwen 3.5 4B before tuning</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<h1>Failures on Qwen 3.5 4B before tuning</h1>
+<div class="chart" id="c"></div>
+<footer>
+  <div class="brand">Hearthscale</div>
+  <div class="note">Each of the 95 failed tries was read and given one cause.</div>
+</footer>
+<script src="chart.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  brand();
+  bars('c', [
+    { label: 'Files looked for or saved in the wrong folder', value: 42, gold: true, strong: true },
+    { label: 'Wrong number, worked out without running code', value: 11 },
+    { label: 'Office or PDF file that could not be read or made', value: 10 },
+    { label: 'Question asked in plain text, not with the ask tool', value: 9 },
+    { label: 'Task left half done', value: 6 },
+    { label: 'Other causes', value: 16 },
+    { label: 'Malformed tool call', value: 1, split: true, strong: true },
+  ], {
+    labelWidth: 740, valueRoom: 80, max: 45, bar: 30,
+    labelSize: 26, valueSize: 30, fmt: (v) => String(v),
+  });
+});
+</script>
+</body>
+</html>

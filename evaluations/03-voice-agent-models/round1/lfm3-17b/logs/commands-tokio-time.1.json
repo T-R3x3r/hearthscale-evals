@@ -1,0 +1,287 @@
+[
+ {
+  "session": {
+   "id": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "Current time in Tokyo",
+   "preview": "wie spät ist es gerade in tokio?",
+   "createdAt": "2026-11-17T14:30:23.866Z",
+   "updatedAt": "2026-11-17T14:30:31.981Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "10785cf8",
+   "entries": 12,
+   "bytes": 6000,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794925823866,
+   "authoritySession": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+   "spent": {
+    "tokens": 14028,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "ab9e98c2",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/LiquidAI/lfm3-1.7b-gguf-6fddb7b1f23b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "seq": 1,
+    "id": "2236bc36",
+    "at": "2026-11-17T14:30:23.866Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "surface",
+     "id": "dcd24103-8199-4b7d-9a76-f02bfa2b6e44"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie spät ist es gerade in tokio?"
+     }
+    ],
+    "seq": 2,
+    "id": "96f7a893",
+    "at": "2026-11-17T14:30:23.872Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "surface",
+     "id": "dcd24103-8199-4b7d-9a76-f02bfa2b6e44"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "26d59bbb",
+    "at": "2026-11-17T14:30:23.900Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "ab9e98c2",
+    "model": "hearthd/LiquidAI/lfm3-1.7b-gguf-6fddb7b1f23b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "96f7a893",
+     "text": "\n\n<turn nonce=\"684f9803a49b\">\nToday is 2026-11-17 (Tuesday). The time is 15:30 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 139264,
+    "seq": 4,
+    "id": "0ca97aa0",
+    "at": "2026-11-17T14:30:23.901Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "96f7a893",
+    "turn": "ab9e98c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user asks \"Wie spät ist es gerade in Tokio?\" (What time is it right now in Tokyo?). I need to find the current time in Tokyo. I know the system says today is 2026-11-17, Tuesday, and the time is 15:30 in Europe/Berlin timezone. But I don't have a direct tool to get current time in another timezone. However, I can use the browser or maybe there's a way? Let me think about available tools.\n\nI could compute the difference between Europe/Berlin (CET/CEST) and Tokyo (JST). On 2026-11-17, what is the offset?\n\nEurope/Berlin in November: In winter, Berlin is CET (UTC+1), but daylight saving ends last Sunday of October. November 17, 2026 — DST ended on Oct 25, 2026? Actually DST in Europe ends last Sunday of October. So by Nov 17, Berlin is standard time CET = UTC+1.\n\nTokyo is JST = UTC+9.\n\nSo difference: Tokyo is 8 hours ahead of Berlin (UTC+9 vs UTC+1). So if it's 15:30 in Berlin on Nov "
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "42c689fe",
+      "name": "bash",
+      "arguments": "{\"command\":\"date -u && TZ='Europe/Berlin' date && TZ='Asia/Tokyo' date\"}"
+     }
+    ],
+    "usage": {
+     "input": 6510,
+     "output": 297
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/LiquidAI/lfm3-1.7b-gguf-6fddb7b1f23b",
+    "provider": "hearthd",
+    "firstTokenMs": 790,
+    "seq": 5,
+    "id": "ebf754ff",
+    "at": "2026-11-17T14:30:26.764Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "42c689fe",
+    "turn": "ab9e98c2",
+    "name": "bash",
+    "arguments": "{\"command\":\"date -u && TZ='Europe/Berlin' date && TZ='Asia/Tokyo' date\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+     "turn": "ab9e98c2",
+     "call": "42c689fe",
+     "authoritySession": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6"
+    },
+    "seq": 6,
+    "id": "ca9a3c44",
+    "at": "2026-11-17T14:30:26.766Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "ab9e98c2",
+    "callId": "42c689fe",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "1dabb50f",
+    "at": "2026-11-17T14:30:26.768Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "42c689fe",
+    "turn": "ab9e98c2",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "daf0f8b5-6396-4baa-9dda-1d5dcfec18b3"
+    },
+    "seq": 8,
+    "id": "149704e4",
+    "at": "2026-11-17T14:30:26.768Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ebf754ff",
+    "turn": "ab9e98c2",
+    "callId": "42c689fe",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Tue Nov 17 14:30:28 UTC 2026\nTue Nov 17 14:30:28 GMT 2026\nTue Nov 17 14:30:28 GMT 2026\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "4d489e06",
+    "at": "2026-11-17T14:30:28.903Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4d489e06",
+    "turn": "ab9e98c2",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The `date` command without TZ shows UTC time: Tue Nov 17 14:30:28 UTC 2026. The system says the current time is 15:30 in Europe/Berlin. Let me check: In November, Europe/Berlin is CET (UTC+1) or CEST (UTC+2)? DST ends last Sunday of October. Nov 17, 2026 — DST ended on Oct 26, 2026? Actually DST in Europe ends last Sunday of October. So by Nov 17, Berlin is standard time CET = UTC+1.\n\nSo UTC 14:30:28 corresponds to Berlin 15:30:28 (UTC+1). That matches the turn nonce info: \"The time is 15:30 in the time zone Europe/Berlin.\"\n\nNow Tokyo is JST = UTC+9. So Tokyo time = UTC 14:30:28 + 9h = 23:30:28 on Nov 17.\n\nSo it's 11:30 PM (23:30) in Tokyo right now.\n\nLet me double-check with the TZ command output above: `TZ='Asia/Tokyo' date` returned \"T"
+     },
+     {
+      "kind": "text",
+      "text": "It's currently **23:30** in Tokyo (Asia/Tokyo), which is 8 hours ahead of Berlin. Right now it's 15:30 in Europe/Berlin, so Tokyo is at 23:30 on Tuesday, Nov 17, 2026."
+     }
+    ],
+    "usage": {
+     "input": 6903,
+     "output": 318
+    },
+    "stop": "end_turn",
+    "model": "hearthd/LiquidAI/lfm3-1.7b-gguf-6fddb7b1f23b",
+    "provider": "hearthd",
+    "firstTokenMs": 131,
+    "seq": 10,
+    "id": "10785cf8",
+    "at": "2026-11-17T14:30:31.709Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "ab9e98c2",
+    "stopReason": "end_turn",
+    "seq": 11,
+    "id": "36bd48bf",
+    "at": "2026-11-17T14:30:31.711Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Current time in Tokyo",
+    "seq": 12,
+    "id": "ad1d27d4",
+    "at": "2026-11-17T14:30:31.981Z",
+    "session": "01a1e9ea-8776-75eb-b6dc-dababdd0a4a6",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

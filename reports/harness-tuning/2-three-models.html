@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic tasks done right on three small models</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<h1>Agentic tasks done right on three small models</h1>
+<div class="chart" id="c"></div>
+<footer>
+  <div class="brand">Hearthscale</div>
+  <div class="note">60 tasks, 3 tries each, on one RTX 3080 with 10 GB. No fine-tuning.</div>
+</footer>
+<script src="chart.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  brand();
+  dumbbell('c', [
+    { label: 'Qwen 3.5 4B', before: 47.2, after: 71.7 },
+    { label: 'Qwen 3.5 9B', before: 53.3, after: 73.3 },
+    { label: 'Gemma 4 E2B', before: 15.0, after: 36.1 },
+  ], {
+    labelWidth: 330, labelSize: 34, valueSize: 36, dot: 13, bar: 10,
+    fmt: (v) => `${Math.round(v)}%`,
+  });
+});
+</script>
+</body>
+</html>

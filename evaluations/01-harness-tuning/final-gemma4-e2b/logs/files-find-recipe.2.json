@@ -1,0 +1,519 @@
+[
+ {
+  "session": {
+   "id": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+   "app": "ash",
+   "appVersion": "6.2.3",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wo hab ich nochmal omas apfelkuchen rezept gespeichert?",
+   "createdAt": "2026-11-12T17:53:43.794Z",
+   "updatedAt": "2026-11-12T17:53:48.028Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "dc4a246c",
+   "entries": 21,
+   "bytes": 10193,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794506023794,
+   "authoritySession": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+   "spent": {
+    "tokens": 23682,
+    "rounds": 4
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "d277f747",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.2.3",
+    "agent": "agent",
+    "authoritySession": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "seq": 1,
+    "id": "d50b1476",
+    "at": "2026-11-12T17:53:43.794Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "surface",
+     "id": "d9c7f073-e739-43fa-9498-4157abdd15dd"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wo hab ich nochmal omas apfelkuchen rezept gespeichert?"
+     }
+    ],
+    "seq": 2,
+    "id": "7a098484",
+    "at": "2026-11-12T17:53:43.797Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "surface",
+     "id": "d9c7f073-e739-43fa-9498-4157abdd15dd"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "372e24e1",
+    "at": "2026-11-12T17:53:43.815Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "d277f747",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.2.3+0",
+    "block": {
+     "after": "7a098484",
+     "text": "\n\n<turn nonce=\"4a6251bb2744\">\nToday is 2026-11-12 (Thursday). The time is 18:53 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 131072,
+    "seq": 4,
+    "id": "bc41cdbe",
+    "at": "2026-11-12T17:53:43.816Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "7a098484",
+    "turn": "d277f747",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking where they saved the Apple Pie recipe for their grandmother. I need to search the files in their workspace to find a file related to \"apple pie recipe\".\n\nI should use the `find` tool to search for relevant files in the `workspace` root, or perhaps search for files containing \"apple pie recipe\". Since I don't know the exact location, searching the entire workspace seems like a good first step.\n\nPlan:\n1. Use `find` on the `workspace` root to look for files related to \"apple pie recipe\"."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "f7a51b23",
+      "name": "find",
+      "arguments": "{\"root\":\"workspace\",\"query\":\"apple pie recipe\"}"
+     }
+    ],
+    "usage": {
+     "input": 5436,
+     "output": 140
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 708,
+    "seq": 5,
+    "id": "fc4869fb",
+    "at": "2026-11-12T17:53:45.231Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "f7a51b23",
+    "turn": "d277f747",
+    "name": "find",
+    "arguments": "{\"root\":\"workspace\",\"query\":\"apple pie recipe\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+     "turn": "d277f747",
+     "call": "f7a51b23",
+     "authoritySession": "01a1d0e4-e370-77c0-b129-8b9df47ce25e"
+    },
+    "seq": 6,
+    "id": "ea3e04bb",
+    "at": "2026-11-12T17:53:45.232Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d277f747",
+    "callId": "f7a51b23",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "eede1a44",
+    "at": "2026-11-12T17:53:45.246Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "f7a51b23",
+    "turn": "d277f747",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "30600b85-588d-4508-8ba6-0604a7a87a40"
+    },
+    "seq": 8,
+    "id": "d7e006ee",
+    "at": "2026-11-12T17:53:45.246Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "fc4869fb",
+    "turn": "d277f747",
+    "callId": "f7a51b23",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under workspace matches \"apple pie recipe\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 9,
+    "id": "b3b3cdd6",
+    "at": "2026-11-12T17:53:45.249Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "b3b3cdd6",
+    "turn": "d277f747",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The initial search didn't yield any files matching \"apple pie recipe\". I need to try a broader search or check common file extensions if I suspect the file exists but the name is different. Since I have no context on what the files look like, I will try searching for files ending in common recipe extensions like `.txt` or `.md` that might contain the recipe.\n\nHowever, the user asked where they *saved* it, implying it exists somewhere. Let's try a broader search just for \"recipe\" in case the file name is something like \"recipe.txt\".\n\nI will perform another `find` search, this time looking for files containing the word \"recipe\".\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "7ac69bfd",
+      "name": "find",
+      "arguments": "{\"query\":\"recipe\",\"root\":\"workspace\"}"
+     }
+    ],
+    "usage": {
+     "input": 5637,
+     "output": 161
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 78,
+    "seq": 10,
+    "id": "293b81bc",
+    "at": "2026-11-12T17:53:46.163Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "7ac69bfd",
+    "turn": "d277f747",
+    "name": "find",
+    "arguments": "{\"query\":\"recipe\",\"root\":\"workspace\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+     "turn": "d277f747",
+     "call": "7ac69bfd",
+     "authoritySession": "01a1d0e4-e370-77c0-b129-8b9df47ce25e"
+    },
+    "seq": 11,
+    "id": "c8f2e603",
+    "at": "2026-11-12T17:53:46.164Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d277f747",
+    "callId": "7ac69bfd",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "565ef52e",
+    "at": "2026-11-12T17:53:46.180Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "7ac69bfd",
+    "turn": "d277f747",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "30600b85-588d-4508-8ba6-0604a7a87a40"
+    },
+    "seq": 13,
+    "id": "5e7e8426",
+    "at": "2026-11-12T17:53:46.180Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "293b81bc",
+    "turn": "d277f747",
+    "callId": "7ac69bfd",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under workspace matches \"recipe\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 14,
+    "id": "044e8e3a",
+    "at": "2026-11-12T17:53:46.184Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "044e8e3a",
+    "turn": "d277f747",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Both specific searches for \"apple pie recipe\" and just \"recipe\" in the `workspace` root returned no results.\n\nI should check the `home` root just in case, although the context suggests it's likely in the `workspace`. I'll start with the workspace again, but this time I'll check for files with a general pattern. Since I don't have a specific file name, I'll use a broader search for common file types.\n\nGiven the limited information, I can't find it. I need to inform the user about this and ask for more information, like a filename, or suggest a search method. Since the user is asking \"where do I have it saved\", I should try to find anything that *might* be it.\n\nI will try searching for all `.txt` files, as recipes are often saved in text files.\n\n"
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "5ef380e2",
+      "name": "find",
+      "arguments": "{\"limit\":50,\"query\":\"*.txt\",\"root\":\"workspace\"}"
+     }
+    ],
+    "usage": {
+     "input": 5864,
+     "output": 207
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 87,
+    "seq": 15,
+    "id": "9a75f27c",
+    "at": "2026-11-12T17:53:47.359Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "5ef380e2",
+    "turn": "d277f747",
+    "name": "find",
+    "arguments": "{\"limit\":50,\"query\":\"*.txt\",\"root\":\"workspace\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+     "turn": "d277f747",
+     "call": "5ef380e2",
+     "authoritySession": "01a1d0e4-e370-77c0-b129-8b9df47ce25e"
+    },
+    "seq": 16,
+    "id": "2438f256",
+    "at": "2026-11-12T17:53:47.359Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d277f747",
+    "callId": "5ef380e2",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "c09376b2",
+    "at": "2026-11-12T17:53:47.380Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "5ef380e2",
+    "turn": "d277f747",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "30600b85-588d-4508-8ba6-0604a7a87a40"
+    },
+    "seq": 18,
+    "id": "ee3966e1",
+    "at": "2026-11-12T17:53:47.380Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "9a75f27c",
+    "turn": "d277f747",
+    "callId": "5ef380e2",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under workspace matches \"*.txt\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "b5bfcc66",
+    "at": "2026-11-12T17:53:47.383Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "b5bfcc66",
+    "turn": "d277f747",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "It seems I am unable to locate the file. I have checked for specific phrases and general file types. I must inform the user that I cannot find it and ask for more details. I will suggest they provide a filename or a snippet."
+     },
+     {
+      "kind": "text",
+      "text": "I've looked in your workspace, but I couldn't find a file for your grandmother's apple pie recipe.\n\nCould you tell me the name of the file, or perhaps a few words from the recipe? That would help me find it!"
+     }
+    ],
+    "usage": {
+     "input": 6135,
+     "output": 102
+    },
+    "stop": "end_turn",
+    "model": "hearthd/google/gemma-4-e2b-it-qat-q4_0-gguf-0c7f45c27b29",
+    "provider": "hearthd",
+    "firstTokenMs": 105,
+    "seq": 20,
+    "id": "dc4a246c",
+    "at": "2026-11-12T17:53:48.027Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "d277f747",
+    "stopReason": "end_turn",
+    "seq": 21,
+    "id": "3c1a8696",
+    "at": "2026-11-12T17:53:48.028Z",
+    "session": "01a1d0e4-e370-77c0-b129-8b9df47ce25e",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

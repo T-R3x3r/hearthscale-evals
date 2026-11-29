@@ -1,0 +1,1129 @@
+[
+ {
+  "session": {
+   "id": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "wie viel platz hab ich noch auf der festplatte?",
+   "createdAt": "2026-11-17T13:41:28.953Z",
+   "updatedAt": "2026-11-17T13:42:25.310Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "dc8b5449",
+   "entries": 46,
+   "bytes": 22877,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794922888953,
+   "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+   "spent": {
+    "tokens": 72520,
+    "rounds": 9
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "e05166ac",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "seq": 1,
+    "id": "ef76bce2",
+    "at": "2026-11-17T13:41:28.953Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "surface",
+     "id": "f5b5d8cd-f667-4c88-b505-1dda4794d35a"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "wie viel platz hab ich noch auf der festplatte?"
+     }
+    ],
+    "seq": 2,
+    "id": "34e0bb17",
+    "at": "2026-11-17T13:41:28.960Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "surface",
+     "id": "f5b5d8cd-f667-4c88-b505-1dda4794d35a"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "44e54a18",
+    "at": "2026-11-17T13:41:28.993Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "e05166ac",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "34e0bb17",
+     "text": "\n\n<turn nonce=\"ebd106b3e273\">\nToday is 2026-11-17 (Tuesday). The time is 14:41 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 62976,
+    "seq": 4,
+    "id": "b6d8e817",
+    "at": "2026-11-17T13:41:28.994Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "34e0bb17",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking how much free space they have left on their disk. I need to run a command to check the disk usage. On Windows/Git Bash, I can use the `du` or `wmic` command, or check system information. Let me use `wmic` or `powershell` to get disk space information.\n\nActually, let me use `wmic logicaldisk get free,size` or check with `du` on the home folder. Since we're on Windows with Git Bash, I'll use a Windows-native command like `wmic` or `powershell` to get disk space.\n\nLet me run `wmic logicaldisk get free,size,caption` to get the free space information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "875b39bf",
+      "name": "bash",
+      "arguments": "{\"command\":\"wmic logicaldisk get free,size,caption\"}"
+     }
+    ],
+    "usage": {
+     "input": 6954,
+     "output": 189
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 9548,
+    "seq": 5,
+    "id": "75d2949c",
+    "at": "2026-11-17T13:41:43.097Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "875b39bf",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"wmic logicaldisk get free,size,caption\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "875b39bf",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 6,
+    "id": "b4e27122",
+    "at": "2026-11-17T13:41:43.098Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "875b39bf",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "e04552ca",
+    "at": "2026-11-17T13:41:43.100Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "875b39bf",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 8,
+    "id": "d698d59e",
+    "at": "2026-11-17T13:41:43.100Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "75d2949c",
+    "turn": "e05166ac",
+    "callId": "875b39bf",
+    "content": [
+     {
+      "kind": "text",
+      "text": "/usr/bin/bash: line 1: wmic: command not found\n\nExit code 127."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 9,
+    "id": "aeedafcd",
+    "at": "2026-11-17T13:41:46.231Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "aeedafcd",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "wmic is not available. Let me try using PowerShell or another approach. I'll try `powershell` command instead."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "1e3f960c",
+      "name": "bash",
+      "arguments": "{\"command\":\"powershell -Command \\\"Get-CimInstance Win32_LogicalDisk | Select-Object DriveLetter, Size, FreeSpace, FileSystem | Format-List\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7214,
+     "output": 86
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 347,
+    "seq": 10,
+    "id": "a78be189",
+    "at": "2026-11-17T13:41:49.358Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "1e3f960c",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"powershell -Command \\\"Get-CimInstance Win32_LogicalDisk | Select-Object DriveLetter, Size, FreeSpace, FileSystem | Format-List\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "1e3f960c",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 11,
+    "id": "2f5cc5e7",
+    "at": "2026-11-17T13:41:49.358Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "1e3f960c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "45996e92",
+    "at": "2026-11-17T13:41:49.360Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "1e3f960c",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 13,
+    "id": "15ab1449",
+    "at": "2026-11-17T13:41:49.361Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "a78be189",
+    "turn": "e05166ac",
+    "callId": "1e3f960c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Get-CimInstance : Access to a CIM resource was not available to the client.\nAt line:1 char:1\n+ Get-CimInstance Win32_LogicalDisk | Select-Object DriveLetter, Size,  ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [Get-CimInstance], CimException\n    + FullyQualifiedErrorId : Microsoft.Management.Infrastructure.CimException,Microsoft.Management.Infrastructure.Cim \n   Cmdlets.GetCimInstanceCommand\n \n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 14,
+    "id": "3c79397e",
+    "at": "2026-11-17T13:41:51.407Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "3c79397e",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "PowerShell CIM access is not available either. Let me try using `du` to check the disk usage, or maybe use a different approach. Let me try checking the home directory size."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "54c39077",
+      "name": "bash",
+      "arguments": "{\"command\":\"du -sh home/* 2>/dev/null | tail -1\"}"
+     }
+    ],
+    "usage": {
+     "input": 7467,
+     "output": 80
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 194,
+    "seq": 15,
+    "id": "072dcf57",
+    "at": "2026-11-17T13:41:53.749Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "54c39077",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"du -sh home/* 2>/dev/null | tail -1\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "54c39077",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 16,
+    "id": "4b337035",
+    "at": "2026-11-17T13:41:53.750Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "54c39077",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 17,
+    "id": "446fdc2a",
+    "at": "2026-11-17T13:41:53.752Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "54c39077",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 18,
+    "id": "12b3c992",
+    "at": "2026-11-17T13:41:53.753Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "072dcf57",
+    "turn": "e05166ac",
+    "callId": "54c39077",
+    "content": [
+     {
+      "kind": "text",
+      "text": "\"home\" is a root handle, not a path: in bash, use its path \"C:/hs-bench/hs-bench-EKdnU1/home\".\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "f27b3ba2",
+    "at": "2026-11-17T13:41:54.391Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "f27b3ba2",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The error message is telling me that \"home\" is a root handle, not a path. But it says exit code 0, which means it might have worked. Let me try with the correct path. Actually, wait - that command didn't execute properly because of the error. Let me try again with the correct path."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "b768f3d3",
+      "name": "bash",
+      "arguments": "{\"command\":\"du -sh C:/hs-bench/hs-bench-EKdnU1/home/* 2>/dev/null | tail -1\"}"
+     }
+    ],
+    "usage": {
+     "input": 7646,
+     "output": 122
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 194,
+    "seq": 20,
+    "id": "0dd23227",
+    "at": "2026-11-17T13:41:58.183Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "b768f3d3",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"du -sh C:/hs-bench/hs-bench-EKdnU1/home/* 2>/dev/null | tail -1\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "b768f3d3",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 21,
+    "id": "a6b92515",
+    "at": "2026-11-17T13:41:58.184Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "b768f3d3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 22,
+    "id": "a2b0d511",
+    "at": "2026-11-17T13:41:58.186Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "b768f3d3",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 23,
+    "id": "9ea45b9e",
+    "at": "2026-11-17T13:41:58.187Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "0dd23227",
+    "turn": "e05166ac",
+    "callId": "b768f3d3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "13K\tC:/hs-bench/hs-bench-EKdnU1/home/Pictures\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 24,
+    "id": "7ed4a091",
+    "at": "2026-11-17T13:41:58.857Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "7ed4a091",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "That only shows the Pictures folder size. Let me try to get the actual disk usage of the entire drive. I'll try using `powershell` with a different approach."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "e8219872",
+      "name": "bash",
+      "arguments": "{\"command\":\"powershell -Command \\\"Get-Volume | Select-Object DriveLetter, Name, FileSystem, Size, FreeSpace\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 7848,
+     "output": 87
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 220,
+    "seq": 25,
+    "id": "4ae0c5b7",
+    "at": "2026-11-17T13:42:01.982Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "e8219872",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"powershell -Command \\\"Get-Volume | Select-Object DriveLetter, Name, FileSystem, Size, FreeSpace\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "e8219872",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 26,
+    "id": "1a00d74f",
+    "at": "2026-11-17T13:42:01.983Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "e8219872",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 27,
+    "id": "c0294bb6",
+    "at": "2026-11-17T13:42:01.985Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "e8219872",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 28,
+    "id": "8a25186e",
+    "at": "2026-11-17T13:42:01.985Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "4ae0c5b7",
+    "turn": "e05166ac",
+    "callId": "e8219872",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\"\nAt line:278 char:5\n+     $__cmdletization_objectModelWrapper.ProcessRecord($__cmdletizatio ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CimException\n \n\nExit code 1."
+     }
+    ],
+    "isError": true,
+    "outcome": "failed",
+    "seq": 29,
+    "id": "daf97d3a",
+    "at": "2026-11-17T13:42:07.319Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "daf97d3a",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "PowerShell isn't working either. Let me try the `df` command which is often available in Git Bash."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "946a602a",
+      "name": "bash",
+      "arguments": "{\"command\":\"df -h\"}"
+     }
+    ],
+    "usage": {
+     "input": 8089,
+     "output": 54
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 436,
+    "seq": 30,
+    "id": "7c51c871",
+    "at": "2026-11-17T13:42:09.001Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "946a602a",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"df -h\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "946a602a",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 31,
+    "id": "364dd429",
+    "at": "2026-11-17T13:42:09.002Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "946a602a",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 32,
+    "id": "5f5c2173",
+    "at": "2026-11-17T13:42:09.004Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "946a602a",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 33,
+    "id": "f5a9dc7e",
+    "at": "2026-11-17T13:42:09.004Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "7c51c871",
+    "turn": "e05166ac",
+    "callId": "946a602a",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Filesystem                                                                                    Size  Used Avail Use% Mounted on\nE:/Coding_Worktrees/hearthy-core/apps/platform/target/release/shell                           1.9T  944G  920G  51% /\nC:/Users/user/AppData/Local/Packages/sandbox.{04d54465-0d84-4cb3-bc0d-53d16aa1f585}/AC/Temp  931G  809G  122G  87% /tmp\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 34,
+    "id": "406f4099",
+    "at": "2026-11-17T13:42:09.565Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "406f4099",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "This shows disk space for different mount points, but not the main system drive. The user asked about their disk space. Let me try to find the main system drive. Actually, I should check what drives are available. The shell output shows different mount points. Let me try to get the main disk information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "564a40be",
+      "name": "bash",
+      "arguments": "{\"command\":\"powershell -Command \\\"Get-PhysicalDisk\\\"\"}"
+     }
+    ],
+    "usage": {
+     "input": 8336,
+     "output": 100
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 217,
+    "seq": 35,
+    "id": "265dd8b5",
+    "at": "2026-11-17T13:42:12.714Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "564a40be",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"powershell -Command \\\"Get-PhysicalDisk\\\"\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "564a40be",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 36,
+    "id": "7628f032",
+    "at": "2026-11-17T13:42:12.715Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "564a40be",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 37,
+    "id": "2e21b088",
+    "at": "2026-11-17T13:42:12.719Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "564a40be",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 38,
+    "id": "bb84c3c3",
+    "at": "2026-11-17T13:42:12.719Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "265dd8b5",
+    "turn": "e05166ac",
+    "callId": "564a40be",
+    "content": [
+     {
+      "kind": "text",
+      "text": "New-CimSession : Access to a CIM resource was not available to the client.\nAt C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Storage\\StorageScripts.psm1:3233 char:33\n+             $CimSession       = New-CimSession\n+                                 ~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [New-CimSession], CimException\n    + FullyQualifiedErrorId : Microsoft.Management.Infrastructure.CimException,Microsoft.Management.Infrastructure.Cim \n   Cmdlets.NewCimSessionCommand\n \nYou cannot call a method on a null-valued expression.\nAt C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Storage\\StorageScripts.psm1:3269 char:21\n+ ...             $results = $CimSession.EnumerateInstances($StorageNamespa ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 39,
+    "id": "a2727f3f",
+    "at": "2026-11-17T13:42:15.966Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "a2727f3f",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The PowerShell commands are having issues. Let me try a different approach - checking the shell environment to understand the disk structure better, or using the read tool to see what files are in the home directory."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "7930f03b",
+      "name": "bash",
+      "arguments": "{\"command\":\"ls -la /\"}"
+     }
+    ],
+    "usage": {
+     "input": 8714,
+     "output": 72
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 386,
+    "seq": 40,
+    "id": "5c56a1e6",
+    "at": "2026-11-17T13:42:17.964Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "7930f03b",
+    "turn": "e05166ac",
+    "name": "bash",
+    "arguments": "{\"command\":\"ls -la /\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+     "turn": "e05166ac",
+     "call": "7930f03b",
+     "authoritySession": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f"
+    },
+    "seq": 41,
+    "id": "22db8ce1",
+    "at": "2026-11-17T13:42:17.965Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "e05166ac",
+    "callId": "7930f03b",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 42,
+    "id": "3defe937",
+    "at": "2026-11-17T13:42:17.982Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "7930f03b",
+    "turn": "e05166ac",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "9fc4692e-ae86-4007-af03-d283dbc0018e"
+    },
+    "seq": 43,
+    "id": "3781466a",
+    "at": "2026-11-17T13:42:17.983Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "5c56a1e6",
+    "turn": "e05166ac",
+    "callId": "7930f03b",
+    "content": [
+     {
+      "kind": "text",
+      "text": "total 137\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 .\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 ..\n-rw-r--r-- 1 user 197609 18765 Oct 26 07:26 LICENSE.txt\n-rw-r--r-- 1 user 197609   606 Nov  5 18:02 SOURCES.txt\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 bin\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 cmd\n-rw-r--r-- 1 user 197609 18902 Nov  5 14:11 cygwin-winsup.patch\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 dev\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 etc\ndr-xr-xr-x 7 user 197609     0 Nov 17 14:42 proc\ndrwxr-xr-x 1 user 197609     0 Nov 17 14:42 tmp\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 ucrt64\ndrwxr-xr-x 1 user 197609     0 Nov  5 18:02 usr\n\nExit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 44,
+    "id": "cb05a0f8",
+    "at": "2026-11-17T13:42:18.559Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "cb05a0f8",
+    "turn": "e05166ac",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "This is a Linux-like environment with Git Bash. The disk space shown earlier from `df -h` shows:\n- The main drive (E:/Coding_Worktrees/hearthy-core/apps/platform/target/release/shell) has 920G available (51% used)\n- A temp directory (AC/Temp) has 122G available (87% used)\n\nThe user is asking about their disk space. Based on the `df -h` output, the main filesystem has 920G available out of 1.9T total size. This appears to be the primary disk.\n\nLet me provide this information to the user."
+     },
+     {
+      "kind": "text",
+      "text": "I have 920 GB free on your main drive (out of 1.9 TB total, 51% used)."
+     }
+    ],
+    "usage": {
+     "input": 9291,
+     "output": 171
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 319,
+    "seq": 45,
+    "id": "dc8b5449",
+    "at": "2026-11-17T13:42:25.309Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "e05166ac",
+    "stopReason": "end_turn",
+    "seq": 46,
+    "id": "fa2f164f",
+    "at": "2026-11-17T13:42:25.310Z",
+    "session": "01a1e9bd-bef5-72b8-8ed9-ea418382b56f",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

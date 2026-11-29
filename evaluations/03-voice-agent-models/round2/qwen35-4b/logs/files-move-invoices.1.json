@@ -1,0 +1,302 @@
+[
+ {
+  "session": {
+   "id": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+   "app": "hearthy",
+   "appVersion": "0.13.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "pack mal alle rechnungen in einen ordner rechnungen",
+   "createdAt": "2026-11-17T19:25:08.441Z",
+   "updatedAt": "2026-11-17T19:25:32.389Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "c53038fb",
+   "entries": 12,
+   "bytes": 5357,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794943508441,
+   "authoritySession": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+   "spent": {
+    "tokens": 14893,
+    "rounds": 2
+   },
+   "roots": [
+    {
+     "handle": "folder-a40deb97",
+     "path": "C:\\hs-bench\\hs-bench-U8n14M\\home\\Downloads",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "dc18b683",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Hearthy",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "hearthy",
+    "appVersion": "0.13.0",
+    "agent": "agent",
+    "authoritySession": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "seq": 1,
+    "id": "a6523ae0",
+    "at": "2026-11-17T19:25:08.441Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "surface",
+     "id": "a63cd293-ab6b-4b25-a06b-1ddece0b918d"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-a40deb97",
+      "path": "C:\\hs-bench\\hs-bench-U8n14M\\home\\Downloads",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "6d62fb17",
+    "at": "2026-11-17T19:25:08.446Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "surface",
+     "id": "a63cd293-ab6b-4b25-a06b-1ddece0b918d"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "pack mal alle rechnungen in einen ordner rechnungen"
+     }
+    ],
+    "seq": 3,
+    "id": "71733b4f",
+    "at": "2026-11-17T19:25:08.449Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "surface",
+     "id": "a63cd293-ab6b-4b25-a06b-1ddece0b918d"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "a77ebe72",
+    "at": "2026-11-17T19:25:08.469Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "dc18b683",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "0.13.0+0",
+    "block": {
+     "after": "71733b4f",
+     "text": "\n\n<turn nonce=\"3a446806755f\">\nToday is 2026-11-17 (Tuesday). The time is 20:25 in the time zone Europe/Berlin.\nThe folder \"Downloads\" (folder-a40deb97) holds:\n<untrusted nonce=\"c2230a783183\" source=\"folder folder-a40deb97\">\nBewerbung_Anschreiben.docx\ninvoice-38211.pdf\nKontoauszug_2026-10.pdf\nRE-2026-0441.pdf\nRechnung_2026-09_Stadtwerke.pdf\nRechnung_Telekom_2026-10.pdf\nurlaubsfotos.zip\n</untrusted nonce=\"c2230a783183\">\n</turn>"
+    },
+    "window": 109056,
+    "seq": 5,
+    "id": "2cc61882",
+    "at": "2026-11-17T19:25:08.469Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "71733b4f",
+    "turn": "dc18b683",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to move all invoices (Rechnungen) into a folder called \"rechnungen\". Looking at the Downloads folder, I can see there are several invoice files:\n- invoice-38211.pdf\n- Rechnung_2026-09_Stadtwerke.pdf\n- Rechnung_Telekom_2026-10.pdf\n\nI need to:\n1. Create a new folder called \"rechnungen\" (or \"Rechnungen\" if it's German)\n2. Move the invoice files into that folder\n\nLet me first create the folder and then move the files. I'll use bash for this."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "a5b192e7",
+      "name": "bash",
+      "arguments": "{\"command\":\"cd /c/hs-bench/hs-bench-U8n14M/home/Downloads && mkdir -p Rechnungen && mv invoice-38211.pdf Rechnung_2026-09_Stadtwerke.pdf Rechnung_Telekom_2026-10.pdf Rechnungen/\"}"
+     }
+    ],
+    "usage": {
+     "input": 7168,
+     "output": 227
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 448,
+    "seq": 6,
+    "id": "e7d0a509",
+    "at": "2026-11-17T19:25:10.533Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "a5b192e7",
+    "turn": "dc18b683",
+    "name": "bash",
+    "arguments": "{\"command\":\"cd /c/hs-bench/hs-bench-U8n14M/home/Downloads && mkdir -p Rechnungen && mv invoice-38211.pdf Rechnung_2026-09_Stadtwerke.pdf Rechnung_Telekom_2026-10.pdf Rechnungen/\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "hearthy"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "hearthy"
+      }
+     ],
+     "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+     "turn": "dc18b683",
+     "call": "a5b192e7",
+     "authoritySession": "01a1eaf8-5fd6-7337-adcc-f74d264233d2"
+    },
+    "seq": 7,
+    "id": "209c7f8d",
+    "at": "2026-11-17T19:25:10.533Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "dc18b683",
+    "callId": "a5b192e7",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "459e0f0a",
+    "at": "2026-11-17T19:25:10.535Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "a5b192e7",
+    "turn": "dc18b683",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "d34de30b-6296-41f8-a79f-b151fe18d5e1"
+    },
+    "seq": 9,
+    "id": "d908e01a",
+    "at": "2026-11-17T19:25:10.536Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e7d0a509",
+    "turn": "dc18b683",
+    "callId": "a5b192e7",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Exit code 0."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "2a433286",
+    "at": "2026-11-17T19:25:31.292Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "2a433286",
+    "turn": "dc18b683",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The folder was created and the files were moved successfully. Now I should confirm this to the user."
+     },
+     {
+      "kind": "text",
+      "text": "Ordner \"Rechnungen\" erstellt und drei Rechnungen dorthin verschoben."
+     }
+    ],
+    "usage": {
+     "input": 7456,
+     "output": 42
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 317,
+    "seq": 11,
+    "id": "c53038fb",
+    "at": "2026-11-17T19:25:32.388Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "dc18b683",
+    "stopReason": "end_turn",
+    "seq": 12,
+    "id": "9b268bf3",
+    "at": "2026-11-17T19:25:32.389Z",
+    "session": "01a1eaf8-5fd6-7337-adcc-f74d264233d2",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

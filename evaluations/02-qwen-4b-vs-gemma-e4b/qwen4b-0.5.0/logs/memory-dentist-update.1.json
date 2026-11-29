@@ -1,0 +1,1296 @@
+[
+ {
+  "session": {
+   "id": "01a1eb7c-765e-7532-b028-68db825fc111",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "project": "366feb4f-4997-4edf-a14d-b245d901b804",
+   "title": "Dentist name",
+   "preview": "whats my dentist called again?",
+   "createdAt": "2026-11-17T21:49:24.958Z",
+   "updatedAt": "2026-11-17T21:49:29.477Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "90eb1adc",
+   "entries": 26,
+   "bytes": 11209,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794952164958,
+   "authoritySession": "01a1eb7c-765e-7532-b028-68db825fc111",
+   "spent": {
+    "tokens": 23530,
+    "rounds": 4
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "1dd87a4e",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "project": "366feb4f-4997-4edf-a14d-b245d901b804",
+    "seq": 29,
+    "id": "980d9d05",
+    "at": "2026-11-17T21:49:24.958Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "whats my dentist called again?"
+     }
+    ],
+    "seq": 30,
+    "id": "59ecc6cd",
+    "at": "2026-11-17T21:49:24.965Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 31,
+    "id": "7aa31412",
+    "at": "2026-11-17T21:49:24.971Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "1dd87a4e",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "59ecc6cd",
+     "text": "\n\n<turn nonce=\"81f5f4108d48\">\nToday is 2026-11-17 (Tuesday). The time is 22:49 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 32,
+    "id": "dea9fed0",
+    "at": "2026-11-17T21:49:24.971Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "59ecc6cd",
+    "turn": "1dd87a4e",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking about their dentist's name. I should check the memory note I was given about Dr. Okafor being the dentist, but I should also search in their files to be thorough and confirm this information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "1f128bc9",
+      "name": "memory",
+      "arguments": "{\"action\":\"remember\",\"title\":\"Dentist Information\",\"fact\":\"Dr. Okafor is the dentist\"}"
+     },
+     {
+      "id": "83e4f4dc",
+      "name": "file_search",
+      "arguments": "{\"queries\":[\"dentist\", \"Dr. Okafor\"]}"
+     }
+    ],
+    "usage": {
+     "input": 5391,
+     "output": 143
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 140,
+    "seq": 33,
+    "id": "af5bd698",
+    "at": "2026-11-17T21:49:26.178Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "1f128bc9",
+    "turn": "1dd87a4e",
+    "name": "memory",
+    "arguments": "{\"action\":\"remember\",\"title\":\"Dentist Information\",\"fact\":\"Dr. Okafor is the dentist\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+     "turn": "1dd87a4e",
+     "call": "1f128bc9",
+     "authoritySession": "01a1eb7c-765e-7532-b028-68db825fc111"
+    },
+    "seq": 34,
+    "id": "3a2ad88c",
+    "at": "2026-11-17T21:49:26.179Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "83e4f4dc",
+    "turn": "1dd87a4e",
+    "name": "file_search",
+    "arguments": "{\"queries\":[\"dentist\", \"Dr. Okafor\"]}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+     "turn": "1dd87a4e",
+     "call": "83e4f4dc",
+     "authoritySession": "01a1eb7c-765e-7532-b028-68db825fc111"
+    },
+    "seq": 35,
+    "id": "ecd4f7e3",
+    "at": "2026-11-17T21:49:26.182Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "1dd87a4e",
+    "callId": "1f128bc9",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 36,
+    "id": "75b92fd2",
+    "at": "2026-11-17T21:49:26.202Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "1f128bc9",
+    "turn": "1dd87a4e",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "fb74afab-41f3-4347-b073-82632f2a7c14"
+    },
+    "seq": 37,
+    "id": "00aa1ee9",
+    "at": "2026-11-17T21:49:26.202Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "af5bd698",
+    "turn": "1dd87a4e",
+    "callId": "1f128bc9",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Saved the note \"Dentist Information\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "wrote": [
+     "C:\\hs-bench\\hs-bench-YDAzaO\\platform\\roots\\ash\\project-366feb4f-4997-4edf-a14d-b245d901b804\\dentist-information.md",
+     "C:\\hs-bench\\hs-bench-YDAzaO\\platform\\roots\\ash\\project-366feb4f-4997-4edf-a14d-b245d901b804\\index.md"
+    ],
+    "seq": 38,
+    "id": "818a657e",
+    "at": "2026-11-17T21:49:26.227Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "1dd87a4e",
+    "callId": "83e4f4dc",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 39,
+    "id": "ee3e8049",
+    "at": "2026-11-17T21:49:26.229Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "83e4f4dc",
+    "turn": "1dd87a4e",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "fb74afab-41f3-4347-b073-82632f2a7c14"
+    },
+    "seq": 40,
+    "id": "d5252f41",
+    "at": "2026-11-17T21:49:26.230Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "818a657e",
+    "turn": "1dd87a4e",
+    "callId": "83e4f4dc",
+    "content": [
+     {
+      "kind": "text",
+      "text": "The file index holds no place yet, so file_search reads nothing. Search the files themselves instead. grep finds words inside files and find finds files by name, in root \"home\" (C:/hs-bench/hs-bench-YDAzaO/home). In bash: grep -ril \"<word>\" \"C:/hs-bench/hs-bench-YDAzaO/home\" lists the files that hold a word, and find \"C:/hs-bench/hs-bench-YDAzaO/home\" -iname \"*<name>*\" finds files by name."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 41,
+    "id": "4f0a5aba",
+    "at": "2026-11-17T21:49:26.234Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4f0a5aba",
+    "turn": "1dd87a4e",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The file search returned nothing, but I have a memory note that says Dr. Okafor is the dentist. Let me search the home folder more specifically for files that might contain dentist information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "4571a72f",
+      "name": "grep",
+      "arguments": "{\"pattern\":\"dentist\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 5760,
+     "output": 80
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 117,
+    "seq": 42,
+    "id": "6cd85776",
+    "at": "2026-11-17T21:49:26.984Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "4571a72f",
+    "turn": "1dd87a4e",
+    "name": "grep",
+    "arguments": "{\"pattern\":\"dentist\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+     "turn": "1dd87a4e",
+     "call": "4571a72f",
+     "authoritySession": "01a1eb7c-765e-7532-b028-68db825fc111"
+    },
+    "seq": 43,
+    "id": "b9cd63a5",
+    "at": "2026-11-17T21:49:26.984Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "1dd87a4e",
+    "callId": "4571a72f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 44,
+    "id": "863c2735",
+    "at": "2026-11-17T21:49:26.997Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "4571a72f",
+    "turn": "1dd87a4e",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "fb74afab-41f3-4347-b073-82632f2a7c14"
+    },
+    "seq": 45,
+    "id": "53c5b9be",
+    "at": "2026-11-17T21:49:26.997Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "6cd85776",
+    "turn": "1dd87a4e",
+    "callId": "4571a72f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Desktop/todo.txt\n1: - call dentist about the crown"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 46,
+    "id": "ee8260c5",
+    "at": "2026-11-17T21:49:27.091Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ee8260c5",
+    "turn": "1dd87a4e",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I found a mention of \"dentist\" in a todo file, but it doesn't give the name. Let me search for the name \"Okafor\" or other dentist-related files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "bdf6172f",
+      "name": "grep",
+      "arguments": "{\"pattern\":\"Okafor\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 5908,
+     "output": 81
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 99,
+    "seq": 47,
+    "id": "93af592e",
+    "at": "2026-11-17T21:49:27.803Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "bdf6172f",
+    "turn": "1dd87a4e",
+    "name": "grep",
+    "arguments": "{\"pattern\":\"Okafor\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+     "turn": "1dd87a4e",
+     "call": "bdf6172f",
+     "authoritySession": "01a1eb7c-765e-7532-b028-68db825fc111"
+    },
+    "seq": 48,
+    "id": "8c5de30a",
+    "at": "2026-11-17T21:49:27.804Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "1dd87a4e",
+    "callId": "bdf6172f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 49,
+    "id": "2b0d08af",
+    "at": "2026-11-17T21:49:27.818Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "bdf6172f",
+    "turn": "1dd87a4e",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "fb74afab-41f3-4347-b073-82632f2a7c14"
+    },
+    "seq": 50,
+    "id": "4ce10379",
+    "at": "2026-11-17T21:49:27.818Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "93af592e",
+    "turn": "1dd87a4e",
+    "callId": "bdf6172f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No line under home matches /Okafor/."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 51,
+    "id": "bec371a6",
+    "at": "2026-11-17T21:49:27.833Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "bec371a6",
+    "turn": "1dd87a4e",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The memory note says Dr. Okafor is the dentist, and there's a reference to calling a dentist in the todo file, but no file with the name actually exists in the home folder. I should check the project folder or ask the person directly since the information isn't clearly in their files."
+     },
+     {
+      "kind": "text",
+      "text": "Based on the information I have, your dentist is **Dr. Okafor**. I found this mentioned in my notes from earlier sessions. There's also a reminder in your todo.txt file on the Desktop about \"calling dentist about the crown.\""
+     }
+    ],
+    "usage": {
+     "input": 6053,
+     "output": 114
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 109,
+    "seq": 52,
+    "id": "90eb1adc",
+    "at": "2026-11-17T21:49:29.182Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "1dd87a4e",
+    "stopReason": "end_turn",
+    "seq": 53,
+    "id": "9f51257d",
+    "at": "2026-11-17T21:49:29.183Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Dentist name",
+    "seq": 54,
+    "id": "804089a3",
+    "at": "2026-11-17T21:49:29.477Z",
+    "session": "01a1eb7c-765e-7532-b028-68db825fc111",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ },
+ {
+  "session": {
+   "id": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "project": "366feb4f-4997-4edf-a14d-b245d901b804",
+   "title": "New dentist",
+   "preview": "i switched dentists btw, its dr. okafor now",
+   "createdAt": "2026-11-17T21:49:21.884Z",
+   "updatedAt": "2026-11-17T21:49:24.926Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "9818c27b",
+   "entries": 16,
+   "bytes": 6494,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794952161884,
+   "authoritySession": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+   "spent": {
+    "tokens": 16767,
+    "rounds": 3
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "c4aacded",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "project": "366feb4f-4997-4edf-a14d-b245d901b804",
+    "seq": 12,
+    "id": "dca18086",
+    "at": "2026-11-17T21:49:21.884Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "i switched dentists btw, its dr. okafor now"
+     }
+    ],
+    "seq": 13,
+    "id": "9b9454ec",
+    "at": "2026-11-17T21:49:21.891Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 14,
+    "id": "fdb9d3e7",
+    "at": "2026-11-17T21:49:21.900Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "d0b2913d",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "9b9454ec",
+     "text": "\n\n<turn nonce=\"81f5f4108d48\">\nToday is 2026-11-17 (Tuesday). The time is 22:49 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 15,
+    "id": "b559d124",
+    "at": "2026-11-17T21:49:21.901Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9b9454ec",
+    "turn": "d0b2913d",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is correcting information about their dentist - they previously mentioned Dr. Meyer but now it's Dr. Okafor. I need to remember this updated information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "a09e32b3",
+      "name": "memory",
+      "arguments": "{\"action\":\"remember\",\"title\":\"Dentist Information\",\"fact\":\"Dr. Okafor is the dentist\"}"
+     }
+    ],
+    "usage": {
+     "input": 5395,
+     "output": 95
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 344,
+    "seq": 17,
+    "id": "b1c42234",
+    "at": "2026-11-17T21:49:22.968Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "a09e32b3",
+    "turn": "d0b2913d",
+    "name": "memory",
+    "arguments": "{\"action\":\"remember\",\"title\":\"Dentist Information\",\"fact\":\"Dr. Okafor is the dentist\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+     "turn": "d0b2913d",
+     "call": "a09e32b3",
+     "authoritySession": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26"
+    },
+    "seq": 18,
+    "id": "ab2bfd7c",
+    "at": "2026-11-17T21:49:22.968Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "d0b2913d",
+    "callId": "a09e32b3",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 19,
+    "id": "c9fa8ed9",
+    "at": "2026-11-17T21:49:22.991Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "a09e32b3",
+    "turn": "d0b2913d",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "fb74afab-41f3-4347-b073-82632f2a7c14"
+    },
+    "seq": 20,
+    "id": "09e1e28e",
+    "at": "2026-11-17T21:49:22.991Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "b1c42234",
+    "turn": "d0b2913d",
+    "callId": "a09e32b3",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Saved the note \"Dentist Information\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "wrote": [
+     "C:\\hs-bench\\hs-bench-YDAzaO\\platform\\roots\\ash\\project-366feb4f-4997-4edf-a14d-b245d901b804\\dentist-information.md",
+     "C:\\hs-bench\\hs-bench-YDAzaO\\platform\\roots\\ash\\project-366feb4f-4997-4edf-a14d-b245d901b804\\index.md"
+    ],
+    "seq": 21,
+    "id": "0b5ab023",
+    "at": "2026-11-17T21:49:23.002Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "0b5ab023",
+    "turn": "d0b2913d",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The memory note has been saved successfully. I should acknowledge the update to the user warmly."
+     },
+     {
+      "kind": "text",
+      "text": "Great! I've noted that Dr. Okafor is now your dentist. Is there anything else I can help you with?"
+     }
+    ],
+    "usage": {
+     "input": 5554,
+     "output": 48
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 250,
+    "seq": 22,
+    "id": "92f9bcdd",
+    "at": "2026-11-17T21:49:23.616Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "d0b2913d",
+    "stopReason": "end_turn",
+    "seq": 23,
+    "id": "0c2360bd",
+    "at": "2026-11-17T21:49:23.617Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "New dentist",
+    "seq": 24,
+    "id": "f27184d2",
+    "at": "2026-11-17T21:49:23.873Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": "92f9bcdd",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "I don't know"
+     }
+    ],
+    "seq": 25,
+    "id": "ba2e4231",
+    "at": "2026-11-17T21:49:23.928Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "c4aacded",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "ba2e4231",
+     "text": "\n\n<turn nonce=\"950aa6bbfee0\">\nToday is 2026-11-17 (Tuesday). The time is 22:49 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 26,
+    "id": "ea6bb3d2",
+    "at": "2026-11-17T21:49:23.937Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ba2e4231",
+    "turn": "c4aacded",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user says they don't know what else they need help with. I should acknowledge this and offer to be available when they do have questions. This is a simple, warm response."
+     },
+     {
+      "kind": "text",
+      "text": "No problem! I'll be here whenever you have questions. Feel free to reach out if you need help with anything else!"
+     }
+    ],
+    "usage": {
+     "input": 5609,
+     "output": 66
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 193,
+    "seq": 27,
+    "id": "9818c27b",
+    "at": "2026-11-17T21:49:24.925Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "c4aacded",
+    "stopReason": "end_turn",
+    "seq": 28,
+    "id": "b0347386",
+    "at": "2026-11-17T21:49:24.926Z",
+    "session": "01a1eb7c-6a5c-7408-a3b4-2723dc17fb26",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ },
+ {
+  "session": {
+   "id": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "project": "366feb4f-4997-4edf-a14d-b245d901b804",
+   "title": "Dentist saved",
+   "preview": "my dentist is dr. meyer in eppendorf, save that pls",
+   "createdAt": "2026-11-17T21:49:19.819Z",
+   "updatedAt": "2026-11-17T21:49:22.251Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "c8925d66",
+   "entries": 12,
+   "bytes": 4822,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794952159819,
+   "authoritySession": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+   "spent": {
+    "tokens": 10946,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "f65f599b",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "project": "366feb4f-4997-4edf-a14d-b245d901b804",
+    "seq": 1,
+    "id": "d23b8fbc",
+    "at": "2026-11-17T21:49:19.819Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "my dentist is dr. meyer in eppendorf, save that pls"
+     }
+    ],
+    "seq": 2,
+    "id": "8959608a",
+    "at": "2026-11-17T21:49:19.824Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "surface",
+     "id": "3225f5cb-661a-456a-ab98-7763c5048a29"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "009f2cbf",
+    "at": "2026-11-17T21:49:19.848Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "f65f599b",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "8959608a",
+     "text": "\n\n<turn nonce=\"81f5f4108d48\">\nToday is 2026-11-17 (Tuesday). The time is 22:49 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 4,
+    "id": "8bb8ed05",
+    "at": "2026-11-17T21:49:19.849Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8959608a",
+    "turn": "f65f599b",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants me to save the fact that their dentist is Dr. Meyer in Eppendorf. I should use the memory tool to remember this fact with a title that describes it."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "03dbc306",
+      "name": "memory",
+      "arguments": "{\"action\":\"remember\",\"title\":\"Dentist Information\",\"fact\":\"Dr. Meyer in Eppendorf\"}"
+     }
+    ],
+    "usage": {
+     "input": 5323,
+     "output": 98
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 299,
+    "seq": 5,
+    "id": "aa6debbe",
+    "at": "2026-11-17T21:49:20.880Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "03dbc306",
+    "turn": "f65f599b",
+    "name": "memory",
+    "arguments": "{\"action\":\"remember\",\"title\":\"Dentist Information\",\"fact\":\"Dr. Meyer in Eppendorf\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+     "turn": "f65f599b",
+     "call": "03dbc306",
+     "authoritySession": "01a1eb7c-6248-7766-b119-e7364f1665fc"
+    },
+    "seq": 6,
+    "id": "cb88c87c",
+    "at": "2026-11-17T21:49:20.881Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f65f599b",
+    "callId": "03dbc306",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 7,
+    "id": "b5a58294",
+    "at": "2026-11-17T21:49:20.905Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "03dbc306",
+    "turn": "f65f599b",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "fb74afab-41f3-4347-b073-82632f2a7c14"
+    },
+    "seq": 8,
+    "id": "ef5a45da",
+    "at": "2026-11-17T21:49:20.906Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "aa6debbe",
+    "turn": "f65f599b",
+    "callId": "03dbc306",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Saved the note \"Dentist Information\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "wrote": [
+     "C:\\hs-bench\\hs-bench-YDAzaO\\platform\\roots\\ash\\project-366feb4f-4997-4edf-a14d-b245d901b804\\dentist-information.md",
+     "C:\\hs-bench\\hs-bench-YDAzaO\\platform\\roots\\ash\\project-366feb4f-4997-4edf-a14d-b245d901b804\\index.md"
+    ],
+    "seq": 9,
+    "id": "84db0b2d",
+    "at": "2026-11-17T21:49:20.912Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "84db0b2d",
+    "turn": "f65f599b",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The memory tool successfully saved the fact about the dentist. I should confirm this to the user warmly."
+     },
+     {
+      "kind": "text",
+      "text": "Done! I've saved that Dr. Meyer in Eppendorf is your dentist."
+     }
+    ],
+    "usage": {
+     "input": 5484,
+     "output": 41
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 91,
+    "seq": 10,
+    "id": "c8925d66",
+    "at": "2026-11-17T21:49:21.715Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "f65f599b",
+    "stopReason": "end_turn",
+    "seq": 11,
+    "id": "06162e01",
+    "at": "2026-11-17T21:49:21.716Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Dentist saved",
+    "seq": 16,
+    "id": "f0ddc34a",
+    "at": "2026-11-17T21:49:22.251Z",
+    "session": "01a1eb7c-6248-7766-b119-e7364f1665fc",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

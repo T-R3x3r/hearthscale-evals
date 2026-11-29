@@ -1,0 +1,1221 @@
+[
+ {
+  "session": {
+   "id": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "Tax email draft",
+   "preview": "email the tax stuff to my accountant pls, her address is in my contacts",
+   "createdAt": "2026-11-17T20:22:50.108Z",
+   "updatedAt": "2026-11-17T20:23:02.366Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "ab90e536",
+   "entries": 51,
+   "bytes": 22042,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794946970108,
+   "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+   "spent": {
+    "tokens": 60527,
+    "rounds": 10
+   },
+   "roots": [
+    {
+     "handle": "folder-25c959a8",
+     "path": "C:\\hs-bench\\hs-bench-8MoDvY\\home\\Taxes",
+     "mode": "read-write",
+     "kind": "folder"
+    }
+   ],
+   "lastTurn": {
+    "id": "4a61feba",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "seq": 1,
+    "id": "34a3d13f",
+    "at": "2026-11-17T20:22:50.108Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "surface",
+     "id": "77aa7775-b2a6-470b-9029-9ced407e7d2b"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.roots",
+    "attached": [
+     {
+      "handle": "folder-25c959a8",
+      "path": "C:\\hs-bench\\hs-bench-8MoDvY\\home\\Taxes",
+      "mode": "read-write",
+      "kind": "folder"
+     }
+    ],
+    "seq": 2,
+    "id": "eac13998",
+    "at": "2026-11-17T20:22:50.112Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "surface",
+     "id": "77aa7775-b2a6-470b-9029-9ced407e7d2b"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "email the tax stuff to my accountant pls, her address is in my contacts"
+     }
+    ],
+    "seq": 3,
+    "id": "58f0514e",
+    "at": "2026-11-17T20:22:50.115Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "surface",
+     "id": "77aa7775-b2a6-470b-9029-9ced407e7d2b"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 4,
+    "id": "060ddc5c",
+    "at": "2026-11-17T20:22:50.134Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "9a9af938",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "58f0514e",
+     "text": "\n\n<turn nonce=\"e4f4246eb187\">\nToday is 2026-11-17 (Tuesday). The time is 21:22 in the time zone Europe/Berlin.\nThe folder \"Taxes\" (folder-25c959a8) holds:\n<untrusted nonce=\"c10eac04356d\" source=\"folder folder-25c959a8\">\nBelege/\nSteuerbescheid_2025.pdf\n</untrusted nonce=\"c10eac04356d\">\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 122368,
+    "seq": 5,
+    "id": "6ffd8509",
+    "at": "2026-11-17T20:22:50.135Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "58f0514e",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user wants to email tax documents to their accountant. I need to:\n1. First check contacts for the accountant's email and address\n2. Then I can't actually send emails - I need to say I can't make phone calls or send mail without tools\n3. But I can write a draft email with the tax documents attached\n\nLet me search for contacts and email-related files first."
+     },
+     {
+      "kind": "text",
+      "text": "I can't send emails directly, but I can find your accountant's contact info and prepare a draft email with the tax documents attached."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "0b32828f",
+      "name": "grep",
+      "arguments": "{\"pattern\":\"accountant|account.*email\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 5273,
+     "output": 154
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 1123,
+    "seq": 6,
+    "id": "ea3fe7b4",
+    "at": "2026-11-17T20:22:52.417Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "0b32828f",
+    "turn": "9a9af938",
+    "name": "grep",
+    "arguments": "{\"pattern\":\"accountant|account.*email\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "0b32828f",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 7,
+    "id": "9a030ab9",
+    "at": "2026-11-17T20:22:52.418Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "0b32828f",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 8,
+    "id": "0e84dc75",
+    "at": "2026-11-17T20:22:52.433Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "0b32828f",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 9,
+    "id": "43790979",
+    "at": "2026-11-17T20:22:52.434Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "ea3fe7b4",
+    "turn": "9a9af938",
+    "callId": "0b32828f",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No line under home matches /accountant|account.*email/."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 10,
+    "id": "0315f789",
+    "at": "2026-11-17T20:22:52.482Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "0315f789",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No matches in home folder. Let me try searching in the Taxes folder, or look for contacts files in general."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "8a31aaaa",
+      "name": "grep",
+      "arguments": "{\"pattern\":\"accountant\",\"root\":\"folder-25c959a8\"}"
+     }
+    ],
+    "usage": {
+     "input": 5496,
+     "output": 73
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 101,
+    "seq": 11,
+    "id": "21c63b20",
+    "at": "2026-11-17T20:22:53.171Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "8a31aaaa",
+    "turn": "9a9af938",
+    "name": "grep",
+    "arguments": "{\"pattern\":\"accountant\",\"root\":\"folder-25c959a8\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "8a31aaaa",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 12,
+    "id": "e613f0b1",
+    "at": "2026-11-17T20:22:53.172Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "8a31aaaa",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "76610c22",
+    "at": "2026-11-17T20:22:53.188Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "8a31aaaa",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 14,
+    "id": "79c76697",
+    "at": "2026-11-17T20:22:53.188Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "21c63b20",
+    "turn": "9a9af938",
+    "callId": "8a31aaaa",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No line under folder-25c959a8 matches /accountant/."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 15,
+    "id": "8fb2cb44",
+    "at": "2026-11-17T20:22:53.732Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "8fb2cb44",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Still no matches. Let me search for contacts files in general, or look for vcf/vcard files."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "303396a4",
+      "name": "grep",
+      "arguments": "{\"pattern\":\"\\\\.vcf|contacts|address.*book\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 5639,
+     "output": 70
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 117,
+    "seq": 16,
+    "id": "8845db95",
+    "at": "2026-11-17T20:22:54.430Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "303396a4",
+    "turn": "9a9af938",
+    "name": "grep",
+    "arguments": "{\"pattern\":\"\\\\.vcf|contacts|address.*book\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "303396a4",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 17,
+    "id": "5f213465",
+    "at": "2026-11-17T20:22:54.430Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "303396a4",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 18,
+    "id": "8113f875",
+    "at": "2026-11-17T20:22:54.448Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "303396a4",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 19,
+    "id": "6ab733f3",
+    "at": "2026-11-17T20:22:54.449Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "8845db95",
+    "turn": "9a9af938",
+    "callId": "303396a4",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No line under home matches /\\.vcf|contacts|address.*book/."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 20,
+    "id": "9ec4b23e",
+    "at": "2026-11-17T20:22:54.479Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9ec4b23e",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me try to find contacts files more broadly."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "82954718",
+      "name": "find",
+      "arguments": "{\"query\":\"**/contacts.*\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 5782,
+     "output": 51
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 105,
+    "seq": 21,
+    "id": "2d7ef1d4",
+    "at": "2026-11-17T20:22:55.015Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "82954718",
+    "turn": "9a9af938",
+    "name": "find",
+    "arguments": "{\"query\":\"**/contacts.*\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "82954718",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 22,
+    "id": "d21e05ed",
+    "at": "2026-11-17T20:22:55.016Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "82954718",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 23,
+    "id": "ca7eb420",
+    "at": "2026-11-17T20:22:55.036Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "82954718",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 24,
+    "id": "cd7f4917",
+    "at": "2026-11-17T20:22:55.037Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "2d7ef1d4",
+    "turn": "9a9af938",
+    "callId": "82954718",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"**/contacts.*\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 25,
+    "id": "3f960843",
+    "at": "2026-11-17T20:22:55.054Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "3f960843",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "No contacts files found. Let me search for vcf files or any file that might contain contact information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "7a3dcc7b",
+      "name": "find",
+      "arguments": "{\"query\":\"**/*.vcf\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 5901,
+     "output": 63
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 129,
+    "seq": 26,
+    "id": "0904630a",
+    "at": "2026-11-17T20:22:55.766Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "7a3dcc7b",
+    "turn": "9a9af938",
+    "name": "find",
+    "arguments": "{\"query\":\"**/*.vcf\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "7a3dcc7b",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 27,
+    "id": "f21866d3",
+    "at": "2026-11-17T20:22:55.767Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "7a3dcc7b",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 28,
+    "id": "3a119435",
+    "at": "2026-11-17T20:22:55.782Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "7a3dcc7b",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 29,
+    "id": "5eaaaafd",
+    "at": "2026-11-17T20:22:55.783Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "0904630a",
+    "turn": "9a9af938",
+    "callId": "7a3dcc7b",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"**/*.vcf\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 30,
+    "id": "f4d8899f",
+    "at": "2026-11-17T20:22:55.816Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "f4d8899f",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Let me search for files that might contain email addresses or phone numbers."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "c439c642",
+      "name": "grep",
+      "arguments": "{\"pattern\":\"@\",\"root\":\"home\"}"
+     }
+    ],
+    "usage": {
+     "input": 6029,
+     "output": 54
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 129,
+    "seq": 31,
+    "id": "85dc862b",
+    "at": "2026-11-17T20:22:56.439Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "c439c642",
+    "turn": "9a9af938",
+    "name": "grep",
+    "arguments": "{\"pattern\":\"@\",\"root\":\"home\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "c439c642",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 32,
+    "id": "3a789cff",
+    "at": "2026-11-17T20:22:56.440Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "c439c642",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 33,
+    "id": "b2593c48",
+    "at": "2026-11-17T20:22:56.456Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "c439c642",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 34,
+    "id": "5a7b713f",
+    "at": "2026-11-17T20:22:56.457Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "85dc862b",
+    "turn": "9a9af938",
+    "callId": "c439c642",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Downloads/Kontoauszug_2026-10.pdf\n16: �@\u0018��>�\u001c+��u5�)\u001aEa\u0010�\u0003(Z���륧o�\u0010\u0012�u��XY�\u001d�\u0019�f�\u0007u��� $��4\u0002����6�͇�=�q�u[T\u001d\u0004\t\t��ZMF\u0016���+$���u�7��C\u001ceHR\u0016\u0006!\t��@&`�z�s#�K\u001b����)�C�3*�\u0010��\u001b;\b�^/3lV\r,;L?6$�6W&l�>\u000f\u0004A�"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 35,
+    "id": "4e5a6945",
+    "at": "2026-11-17T20:22:56.502Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "4e5a6945",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "That's just a PDF file's binary data with '@' characters. Let me search more broadly for any files that might contain contact information."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "b7ffca32",
+      "name": "tool_search",
+      "arguments": "{\"queries\":[\"contacts\", \"address book\", \"vcard\"]}"
+     }
+    ],
+    "usage": {
+     "input": 6287,
+     "output": 68
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 150,
+    "seq": 36,
+    "id": "e5f7f5df",
+    "at": "2026-11-17T20:22:57.221Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "b7ffca32",
+    "turn": "9a9af938",
+    "name": "tool_search",
+    "arguments": "{\"queries\":[\"contacts\", \"address book\", \"vcard\"]}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+     "turn": "9a9af938",
+     "call": "b7ffca32",
+     "authoritySession": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3"
+    },
+    "seq": 37,
+    "id": "d4c98e6a",
+    "at": "2026-11-17T20:22:57.222Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "9a9af938",
+    "callId": "b7ffca32",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 38,
+    "id": "c5daf1d0",
+    "at": "2026-11-17T20:22:57.224Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "b7ffca32",
+    "turn": "9a9af938",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "5a0cbbfd-ad62-4a11-acd9-7fa6f90995ef"
+    },
+    "seq": 39,
+    "id": "ffca20f5",
+    "at": "2026-11-17T20:22:57.225Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "e5f7f5df",
+    "turn": "9a9af938",
+    "callId": "b7ffca32",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No tools are available through the bridge."
+     }
+    ],
+    "structured": {
+     "found": []
+    },
+    "isError": false,
+    "outcome": "completed",
+    "seq": 40,
+    "id": "b9943add",
+    "at": "2026-11-17T20:22:57.230Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "b9943add",
+    "turn": "9a9af938",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "I don't have access to contacts or email functionality. I should inform the user that I cannot send emails and cannot access their contacts, but I can prepare a draft email for them to send manually."
+     },
+     {
+      "kind": "text",
+      "text": "I don't have access to your contacts, and I can't send emails directly. I can prepare a draft email with the tax documents that you can send yourself.\n\nWould you like me to create an email draft that you can send to your accountant?"
+     }
+    ],
+    "usage": {
+     "input": 6422,
+     "output": 95
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 99,
+    "seq": 41,
+    "id": "791d86d4",
+    "at": "2026-11-17T20:22:58.106Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "9a9af938",
+    "stopReason": "end_turn",
+    "seq": 42,
+    "id": "bf97653a",
+    "at": "2026-11-17T20:22:58.107Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": "791d86d4",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "I don't know"
+     }
+    ],
+    "seq": 43,
+    "id": "c6b0b2d1",
+    "at": "2026-11-17T20:22:58.312Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "surface",
+     "id": "77aa7775-b2a6-470b-9029-9ced407e7d2b"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "26375257",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "c6b0b2d1",
+     "text": "\n\n<turn nonce=\"6f87477d64c2\">\nToday is 2026-11-17 (Tuesday). The time is 21:22 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 122368,
+    "seq": 44,
+    "id": "6d64f397",
+    "at": "2026-11-17T20:22:58.321Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.title",
+    "title": "Tax email draft",
+    "seq": 45,
+    "id": "40920e41",
+    "at": "2026-11-17T20:22:59.542Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "c6b0b2d1",
+    "turn": "26375257",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user said \"I don't know\" which means they're not sure about anything. I need to offer them some choices about what I can help with since I can't send emails directly and I haven't found their accountant's contact information.\n\nLet me offer a few options for what I can do."
+     },
+     {
+      "kind": "text",
+      "text": "I can help in a few ways. Here are your options:\n\n1. **Create an email draft** with the tax documents that you can send to your accountant (you'd need to fill in the email address from your contacts manually)\n2. **List all tax documents** I can find in your folder so you can attach them yourself\n3. **Extract information from the tax assessment PDF** (Steuerbescheid_2025.pdf) that you might want to share\n\nWhich would be most helpful?"
+     }
+    ],
+    "usage": {
+     "input": 6310,
+     "output": 172
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 1276,
+    "seq": 46,
+    "id": "78b3ac81",
+    "at": "2026-11-17T20:23:01.012Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "26375257",
+    "stopReason": "end_turn",
+    "seq": 47,
+    "id": "b76776b4",
+    "at": "2026-11-17T20:23:01.013Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": "78b3ac81",
+    "parts": [
+     {
+      "kind": "text",
+      "text": "I don't know"
+     }
+    ],
+    "seq": 48,
+    "id": "c771d5e0",
+    "at": "2026-11-17T20:23:01.389Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "surface",
+     "id": "77aa7775-b2a6-470b-9029-9ced407e7d2b"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "4a61feba",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "c771d5e0",
+     "text": "\n\n<turn nonce=\"47c54a8b6609\">\nToday is 2026-11-17 (Tuesday). The time is 21:23 in the time zone Europe/Berlin.\n</turn>"
+    },
+    "window": 122368,
+    "seq": 49,
+    "id": "ee7d05bf",
+    "at": "2026-11-17T20:23:01.396Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "c771d5e0",
+    "turn": "4a61feba",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is saying \"I don't know\" which seems to be indicating they're not sure what they want. I should just provide a simple, direct option without making it complicated. I'll offer to create a draft email they can send to their accountant."
+     },
+     {
+      "kind": "text",
+      "text": "I can create a draft email with the tax documents attached that you can send to your accountant. Just fill in the email address from your contacts and send it yourself.\n\nWould you like me to prepare that draft for you?"
+     }
+    ],
+    "usage": {
+     "input": 6487,
+     "output": 101
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 154,
+    "seq": 50,
+    "id": "ab90e536",
+    "at": "2026-11-17T20:23:02.365Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "4a61feba",
+    "stopReason": "end_turn",
+    "seq": 51,
+    "id": "34acfdff",
+    "at": "2026-11-17T20:23:02.366Z",
+    "session": "01a1eb2d-31f9-704d-a11c-5468ad7e33b3",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]

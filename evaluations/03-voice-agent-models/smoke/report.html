@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench: smoke</title>
+<style>
+:root { --bg: #ffffff; --fg: #1d1d1f; --dim: #6e6e73; --line: #d2d2d7; --pass: #1a7f37; --fail: #c62828; --infra: #9a6700; --none: #8e8e93; --head: #f5f5f7; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161618; --fg: #f5f5f7; --dim: #a1a1a6; --line: #3a3a3c; --pass: #3fb950; --fail: #f85149; --infra: #d29922; --none: #8e8e93; --head: #1f1f22; }
+}
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 1200px; padding: 24px 16px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 17px; margin: 32px 0 8px; }
+a { color: inherit; }
+.dim { color: var(--dim); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; margin: 8px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; white-space: nowrap; }
+th { background: var(--head); font-weight: 600; }
+table.facts td:first-child { color: var(--dim); }
+table.facts td { white-space: normal; }
+code { font-size: 12px; word-break: break-all; }
+.headline { display: flex; flex-wrap: wrap; gap: 24px; margin: 8px 0 16px; }
+.headline div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.headline strong { display: block; font-size: 20px; }
+.cell.pass { color: var(--pass); } .cell.fail { color: var(--fail); font-weight: 600; } .cell.infra { color: var(--infra); } .cell.none { color: var(--none); }
+</style>
+</head>
+<body>
+<h1>Agent benchmark: hearthy on Qwen 3.5 4B</h1>
+<div class="scroll"><table class="facts"><tbody><tr><td>Label</td><td>smoke</td></tr><tr><td>Date</td><td>2026-11-17T13:41:27.158Z</td></tr><tr><td>Platform commit</td><td>f6b1180dcb376a6410c9405c63bc653ac3205d6a</td></tr><tr><td>Uncommitted changes</td><td>?? apps/inference/hearthd/examples/</td></tr><tr><td>Platform build</td><td>2026-11-16T19:18:21.117Z</td></tr><tr><td>App</td><td>hearthy 0.13.0</td></tr><tr><td>Model card</td><td>hearthd/qwen/qwen3.5-4b</td></tr><tr><td>Model</td><td>Qwen 3.5 4B</td></tr><tr><td>Quantisation</td><td>Q4_K_M</td></tr><tr><td>Context</td><td>62976 tokens</td></tr><tr><td>Card facts</td><td>tools, reasoning, 4.2 B parameters</td></tr><tr><td>Thinking</td><td>the platform's default, of none, low, medium, high, max</td></tr><tr><td>Server settings</td><td><code>{&quot;load&quot;:{&quot;flashAttention&quot;:true}}</code></td></tr><tr><td>Server</td><td>0.5.0</td></tr><tr><td>Machine</td><td>Windows_NT 10.0.26300 x64; AMD Ryzen 9 5900X 12-Core Processor (24 threads); NVIDIA GeForce RTX 3080 (10 GB); 32 GB RAM</td></tr><tr><td>Set</td><td>full: 2 tasks, 1 trials each</td></tr></tbody></table></div>
+<h2>Headline</h2>
+<div class="headline">
+<div>pass@1 (95 %)<strong>100.0 % <span class="dim">(100.0 % to 100.0 %)</span></strong></div>
+
+<div>Format errors per 100 calls<strong>0.0</strong></div>
+<div>Questions with a card<strong>0</strong></div>
+<div>Questions in a reply<strong>0</strong></div>
+<div>Median time per trial<strong>40.7 s</strong></div>
+<div>Total trial time<strong>81.4 s</strong></div>
+<div>Infrastructure failures<strong>0</strong></div>
+</div>
+<h2>By category</h2>
+<div class="scroll"><table class=""><thead><tr><th>Category</th><th>Tasks</th><th>pass@1 (95 %)</th><th>Rounds per trial</th><th>Tokens per trial</th><th>Median time</th></tr></thead><tbody><tr><td>commands</td><td>1</td><td>100.0 % <span class="dim">(100.0 % to 100.0 %)</span></td><td>9.0</td><td>72520</td><td>56.8 s</td></tr><tr><td>files</td><td>1</td><td>100.0 % <span class="dim">(100.0 % to 100.0 %)</span></td><td>5.0</td><td>40083</td><td>24.6 s</td></tr></tbody></table></div>
+<h2>Format errors, before any repair</h2>
+<div class="scroll"><table class=""><thead><tr><th>Kind</th><th>Count</th><th>Per 100 calls</th></tr></thead><tbody><tr><td>badJson</td><td>0</td><td>0.0</td></tr><tr><td>unknownTool</td><td>0</td><td>0.0</td></tr><tr><td>schema</td><td>0</td><td>0.0</td></tr><tr><td>textCall</td><td>0</td><td>0.0</td></tr><tr><td>cutCall</td><td>0</td><td>0.0</td></tr><tr><td>repeat</td><td>0</td><td>0.0</td></tr><tr><td>dropped</td><td>0</td><td>0.0</td></tr></tbody></table></div>
+<p class="dim">17 tool calls in 2 graded trials.</p>
+<h2>Tasks</h2>
+<div class="scroll"><table class=""><thead><tr><th>Task</th><th>Category</th><th>Language</th><th>Trial 1</th><th>Rounds</th><th>Calls</th><th>Questions (card / reply)</th><th>Prompt tokens</th><th>Completion tokens</th><th>Reasoning tokens</th><th>Median time</th><th>Median round</th></tr></thead><tbody><tr><td>commands-disk-space</td><td>commands</td><td>de</td><td><span class="cell pass" title=""><a href="traces/commands-disk-space.1.md">pass</a></span></td><td>9.0</td><td>8.0</td><td>0 / 0</td><td>71559</td><td>961</td><td>0</td><td>56.8 s</td><td>3.1 s</td></tr><tr><td>files-find-car-insurance</td><td>files</td><td>de</td><td><span class="cell pass" title=""><a href="traces/files-find-car-insurance.1.md">pass</a></span></td><td>5.0</td><td>9.0</td><td>0 / 0</td><td>39348</td><td>735</td><td>0</td><td>24.6 s</td><td>4.1 s</td></tr></tbody></table></div>
+<h2>Worst tasks</h2>
+<p>Every graded task passed every trial.</p>
+
+</body>
+</html>

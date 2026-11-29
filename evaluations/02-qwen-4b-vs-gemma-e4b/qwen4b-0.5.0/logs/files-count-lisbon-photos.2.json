@@ -1,0 +1,554 @@
+[
+ {
+  "session": {
+   "id": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+   "app": "ash",
+   "appVersion": "6.3.0",
+   "agent": "agent",
+   "title": "New conversation",
+   "preview": "how many photos did i take in lisbon this summer?",
+   "createdAt": "2026-11-17T20:58:15.934Z",
+   "updatedAt": "2026-11-17T20:58:20.722Z",
+   "status": "idle",
+   "stopReason": "end_turn",
+   "leaf": "439d823d",
+   "entries": 23,
+   "bytes": 9810,
+   "pinned": false,
+   "archived": false,
+   "rank": 1794949095934,
+   "authoritySession": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+   "spent": {
+    "tokens": 11383,
+    "rounds": 2
+   },
+   "roots": [],
+   "lastTurn": {
+    "id": "f8d5ed6a",
+    "stopReason": "end_turn"
+   },
+   "cells": [],
+   "processes": [],
+   "agentName": "Ash",
+   "effective": {
+    "card": "hearthd/qwen/qwen3.5-4b",
+    "source": "app"
+   }
+  },
+  "entries": [
+   {
+    "type": "session.created",
+    "app": "ash",
+    "appVersion": "6.3.0",
+    "agent": "agent",
+    "authoritySession": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "seq": 1,
+    "id": "8b5a9e2d",
+    "at": "2026-11-17T20:58:15.934Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "surface",
+     "id": "6d36ea5a-2e77-4187-9b62-b03fca2c1796"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "user.message",
+    "parent": null,
+    "parts": [
+     {
+      "kind": "text",
+      "text": "how many photos did i take in lisbon this summer?"
+     }
+    ],
+    "seq": 2,
+    "id": "9233edf7",
+    "at": "2026-11-17T20:58:15.938Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "surface",
+     "id": "6d36ea5a-2e77-4187-9b62-b03fca2c1796"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "session.level",
+    "level": "skip",
+    "seq": 3,
+    "id": "d6b1b633",
+    "at": "2026-11-17T20:58:15.957Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.started",
+    "turn": "f8d5ed6a",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "location": "local",
+    "revision": "6.3.0+0",
+    "block": {
+     "after": "9233edf7",
+     "text": "\n\n<turn nonce=\"8460a6f0da5e\">\nToday is 2026-11-17 (Tuesday). The time is 21:58 in the time zone Europe/Berlin.\nThe file index holds no place yet, so file_search reads nothing: search the person's files with grep for words and find for names.\n</turn>"
+    },
+    "window": 144640,
+    "seq": 4,
+    "id": "e530a7e7",
+    "at": "2026-11-17T20:58:15.957Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "9233edf7",
+    "turn": "f8d5ed6a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "The user is asking about photos they took in Lisbon this summer. I need to search their files for photo-related content, particularly looking for summer 2026 photos (since today is 2026-11-17, \"this summer\" would be summer 2026).\n\nLet me start by searching for photo files and any files related to Lisbon or summer."
+     }
+    ],
+    "toolCalls": [
+     {
+      "id": "d798d19d",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/*.jpg\"}"
+     },
+     {
+      "id": "2762de5e",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/*.png\"}"
+     },
+     {
+      "id": "36385323",
+      "name": "find",
+      "arguments": "{\"root\":\"home\",\"query\":\"**/*.jpeg\"}"
+     },
+     {
+      "id": "1b20bd9c",
+      "name": "grep",
+      "arguments": "{\"root\":\"home\",\"pattern\":\"Lisbon|lisa\",\"literal\":false}"
+     }
+    ],
+    "usage": {
+     "input": 5117,
+     "output": 249
+    },
+    "stop": "tool_calls",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 470,
+    "seq": 5,
+    "id": "0ba85a9e",
+    "at": "2026-11-17T20:58:18.228Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "d798d19d",
+    "turn": "f8d5ed6a",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/*.jpg\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+     "turn": "f8d5ed6a",
+     "call": "d798d19d",
+     "authoritySession": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef"
+    },
+    "seq": 6,
+    "id": "871e78dd",
+    "at": "2026-11-17T20:58:18.229Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "2762de5e",
+    "turn": "f8d5ed6a",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/*.png\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+     "turn": "f8d5ed6a",
+     "call": "2762de5e",
+     "authoritySession": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef"
+    },
+    "seq": 7,
+    "id": "e5093aea",
+    "at": "2026-11-17T20:58:18.230Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "36385323",
+    "turn": "f8d5ed6a",
+    "name": "find",
+    "arguments": "{\"root\":\"home\",\"query\":\"**/*.jpeg\"}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+     "turn": "f8d5ed6a",
+     "call": "36385323",
+     "authoritySession": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef"
+    },
+    "seq": 8,
+    "id": "cc08e508",
+    "at": "2026-11-17T20:58:18.233Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.prepared",
+    "callId": "1b20bd9c",
+    "turn": "f8d5ed6a",
+    "name": "grep",
+    "arguments": "{\"root\":\"home\",\"pattern\":\"Lisbon|lisa\",\"literal\":false}",
+    "context": {
+     "principal": {
+      "kind": "app",
+      "id": "ash"
+     },
+     "origin": "agent",
+     "chain": [
+      {
+       "kind": "app",
+       "id": "ash"
+      }
+     ],
+     "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+     "turn": "f8d5ed6a",
+     "call": "1b20bd9c",
+     "authoritySession": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef"
+    },
+    "seq": 9,
+    "id": "a22bac59",
+    "at": "2026-11-17T20:58:18.236Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f8d5ed6a",
+    "callId": "d798d19d",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 10,
+    "id": "27bfbbc3",
+    "at": "2026-11-17T20:58:18.252Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f8d5ed6a",
+    "callId": "2762de5e",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 11,
+    "id": "51d6c8e7",
+    "at": "2026-11-17T20:58:18.264Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f8d5ed6a",
+    "callId": "36385323",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 12,
+    "id": "fccf812c",
+    "at": "2026-11-17T20:58:18.278Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "consent.decision",
+    "turn": "f8d5ed6a",
+    "callId": "1b20bd9c",
+    "decision": "run",
+    "decidedBy": "level",
+    "seq": 13,
+    "id": "a38a1f07",
+    "at": "2026-11-17T20:58:18.290Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "d798d19d",
+    "turn": "f8d5ed6a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "98f24ea7-f906-438d-a4ae-bd82f7dd058b"
+    },
+    "seq": 14,
+    "id": "f5b2c2f9",
+    "at": "2026-11-17T20:58:18.291Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "2762de5e",
+    "turn": "f8d5ed6a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "98f24ea7-f906-438d-a4ae-bd82f7dd058b"
+    },
+    "seq": 15,
+    "id": "9c14c88c",
+    "at": "2026-11-17T20:58:18.305Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "36385323",
+    "turn": "f8d5ed6a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "98f24ea7-f906-438d-a4ae-bd82f7dd058b"
+    },
+    "seq": 16,
+    "id": "79b6678f",
+    "at": "2026-11-17T20:58:18.319Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "call.dispatched",
+    "callId": "1b20bd9c",
+    "turn": "f8d5ed6a",
+    "executor": {
+     "principal": {
+      "kind": "core"
+     },
+     "instance": "98f24ea7-f906-438d-a4ae-bd82f7dd058b"
+    },
+    "seq": 17,
+    "id": "e6a820db",
+    "at": "2026-11-17T20:58:18.330Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "0ba85a9e",
+    "turn": "f8d5ed6a",
+    "callId": "d798d19d",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Downloads/IMG_2087.jpg\nPictures/profilbild.jpg\nPictures/2026-08 Lissabon/IMG_1931.jpg\nPictures/2026-08 Lissabon/IMG_1932.jpg\nPictures/2026-08 Lissabon/IMG_1933.jpg\nPictures/2026-08 Lissabon/IMG_1934.jpg\nPictures/2026-08 Lissabon/IMG_1935.jpg\nPictures/2026-08 Lissabon/IMG_1936.jpg\nPictures/2025-12 Weihnachten/IMG_0611.jpg\nPictures/2025-12 Weihnachten/IMG_0612.jpg"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 18,
+    "id": "863387e7",
+    "at": "2026-11-17T20:58:18.399Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "863387e7",
+    "turn": "f8d5ed6a",
+    "callId": "1b20bd9c",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No line under home matches /Lisbon|lisa/."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 19,
+    "id": "2bbf7a75",
+    "at": "2026-11-17T20:58:18.405Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "2bbf7a75",
+    "turn": "f8d5ed6a",
+    "callId": "36385323",
+    "content": [
+     {
+      "kind": "text",
+      "text": "No file or folder under home matches \"**/*.jpeg\"."
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 20,
+    "id": "d7bd8ce7",
+    "at": "2026-11-17T20:58:18.430Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "tool.result",
+    "parent": "d7bd8ce7",
+    "turn": "f8d5ed6a",
+    "callId": "2762de5e",
+    "content": [
+     {
+      "kind": "text",
+      "text": "Pictures/Screenshots/Screenshot 2026-10-02 101544.png"
+     }
+    ],
+    "isError": false,
+    "outcome": "completed",
+    "seq": 21,
+    "id": "ccc0afa4",
+    "at": "2026-11-17T20:58:18.438Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "agent.message",
+    "parent": "ccc0afa4",
+    "turn": "f8d5ed6a",
+    "parts": [
+     {
+      "kind": "reasoning",
+      "text": "Great! I found several JPEG files. Looking at the search results, I can see there's a folder specifically named \"Pictures/2026-08 Lissabon/\" which contains 6 photos (IMG_1931 through IMG_1936). This folder is from August 2026, which would be summer in the Northern Hemisphere. The grep search for \"Lisbon\" didn't find anything, which is odd, but the folder name clearly indicates Lisbon photos.\n\nSo the user took 6 photos in Lisbon this summer (August 2026)."
+     },
+     {
+      "kind": "text",
+      "text": "I found **6 photos** you took in Lisbon this summer. They're stored in the folder:\n\n`Pictures/2026-08 Lissabon/`\n\nThe photos are:\n- IMG_1931.jpg\n- IMG_1932.jpg\n- IMG_1933.jpg\n- IMG_1934.jpg\n- IMG_1935.jpg\n- IMG_1936.jpg"
+     }
+    ],
+    "usage": {
+     "input": 5792,
+     "output": 225
+    },
+    "stop": "end_turn",
+    "model": "hearthd/qwen/qwen3.5-4b",
+    "provider": "hearthd",
+    "firstTokenMs": 284,
+    "seq": 22,
+    "id": "439d823d",
+    "at": "2026-11-17T20:58:20.721Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   },
+   {
+    "type": "turn.finished",
+    "turn": "f8d5ed6a",
+    "stopReason": "end_turn",
+    "seq": 23,
+    "id": "9b31b21a",
+    "at": "2026-11-17T20:58:20.722Z",
+    "session": "01a1eb4d-a1fb-76d5-af89-afe7a7a1e4ef",
+    "by": {
+     "kind": "core"
+    },
+    "origin": "user"
+   }
+  ]
+ }
+]
